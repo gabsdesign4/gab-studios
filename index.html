@@ -61,7 +61,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .hero>svg{position:absolute;inset:0;width:100%;height:100%}
 .hero .copy{position:relative;width:100%;padding:110px max(5vw,16px) 124px}
 .hero h1{margin-bottom:26px}
-.hero h1 img{display:block;width:clamp(260px,36vw,560px);height:auto}
+.hero h1 img{display:block;width:clamp(190px,21vw,320px);height:auto}
 .hero p{font-size:clamp(18px,1.7vw,23px);max-width:25em;margin-bottom:28px}
 
 .light{background:#f1f1ee;color:#0b0b0b}
@@ -106,7 +106,12 @@ select{width:100%;min-height:50px;padding:12px 14px;font:16px/1.4 Figtree,system
 .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:40px clamp(28px,5vw,72px);margin:44px 0 36px}
 .three h3{font-size:30px;margin-bottom:12px}
 .three ul{list-style:none;margin:18px 0}
-.three li{padding:9px 0;border-top:1px solid #8f7600}
+.three li{border-top:1px solid #8f7600}
+.lead{font-size:20px;margin-top:14px}
+.pick{width:100%;min-height:52px;padding:10px 0;color:inherit;font-size:17px;justify-content:space-between;gap:12px;text-align:left;border-radius:0}
+.pick::after{content:"\2192";font-size:22px;transition:transform .2s}
+.pick:hover{text-decoration:underline;text-underline-offset:5px}
+.pick:hover::after{transform:translateX(5px)}
 
 .book .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
 .book h2{margin-bottom:18px}
@@ -172,6 +177,35 @@ dialog .row{margin-top:20px}
 /* angled section edges */
 .services{position:relative;z-index:1;--cut:clamp(24px,5vw,72px);padding-block:calc(clamp(56px,8vw,112px) + var(--cut)*.6);margin-bottom:calc(var(--cut)*-1);clip-path:polygon(0 var(--cut),100% 0,100% calc(100% - var(--cut)),0 100%)}
 .services+section{padding-top:calc(clamp(56px,8vw,112px) + 5vw)}
+
+.how{margin:36px 0 14px}
+.steps{list-style:none;margin:0 0 16px;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 22px 60px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;display:grid;place-items:center;background:var(--accent);color:#0b0b0b;font:800 18px/1 var(--head);border-radius:50%}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:18px;top:44px;bottom:6px;width:2px;background:#4a4a46}
+.steps b{display:block;font-size:18px}
+.steps span{color:var(--soft)}
+#picked{background:var(--accent);color:#0b0b0b;font-weight:600;padding:12px 16px;border-radius:3px;margin-bottom:22px}
+#b-head:focus{outline:0}
+
+/* phone action bar */
+#bar{display:none}
+@media(max-width:820px){
+  header>.btn{display:none}
+  #bar{position:fixed;inset:auto 0 0;z-index:6;display:flex;gap:6px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#0b0b0b;border-top:1px solid #4a4a46;transition:transform .25s,visibility .25s}
+  #bar a{flex:1 1 0;padding-inline:10px;white-space:nowrap}
+  #bar.away{transform:translateY(100%);visibility:hidden}
+  footer{padding-bottom:100px!important}
+}
+
+/* white and yellow headlines */
+.two span{display:block;color:var(--accent)}
+.hero .big{font:800 clamp(30px,3.4vw,58px)/1.1 var(--head);letter-spacing:-.02em;max-width:none;margin-bottom:16px}
+@media(max-width:820px),(max-aspect-ratio:4/3){
+  .hero{display:block;min-height:0}
+  .hero>svg{position:static;height:clamp(300px,46vh,460px)}
+  .hero .copy{padding-block:24px 110px}
+}
 
 /* featured banner */
 #work{position:relative;background:#0b0b0b}
@@ -242,7 +276,8 @@ dialog .row{margin-top:20px}
   </svg>
   <div class="copy">
     <h1><img src="assets/logo-white.png" alt="GAB Studios" width="1198" height="667"></h1>
-    <p>Design, photography and film, made under one roof.</p>
+    <p class="big two">Designed, shot and filmed. <span>All under one roof.</span></p>
+    <p>Brand design, photography and film for people with something to show.</p>
     <div class="row"><a class="btn main" href="#book">Book a session</a><a class="btn line" href="#work">See the work</a></div>
   </div>
 </section>
@@ -279,7 +314,7 @@ dialog .row{margin-top:20px}
 </section>
 
 <section class="band"><div class="in">
-  <div class="top"><h2>All work</h2>
+  <div class="top"><h2 class="two">See the work. <span>Picture yours.</span></h2>
     <div class="row filters" role="group" aria-label="Filter work"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Design</button><button type="button" aria-pressed="false">Photo</button><button type="button" aria-pressed="false">Film</button></div>
   </div>
   <div id="grid"></div>
@@ -287,13 +322,14 @@ dialog .row{margin-top:20px}
 </div></section>
 
 <section class="band services" id="services"><div class="in">
-  <h2>Services</h2>
+  <h2>What do you need today?</h2>
+  <p class="lead">Pick a service and we'll start your request.</p>
   <div class="three">
-    <div><h3>Design</h3><p class="soft">Identity and graphics that hold together wherever they appear.</p><ul><li>Logos and brand identity</li><li>Posters, print and packaging</li><li>Social and web graphics</li></ul></div>
-    <div><h3>Photography</h3><p class="soft">Lit, directed and edited, in the studio or on location.</p><ul><li>Portraits and headshots</li><li>Products and campaigns</li><li>Events</li></ul></div>
-    <div><h3>Film</h3><p class="soft">Short pieces taken from first idea to final cut.</p><ul><li>Brand and promo films</li><li>Music videos</li><li>Editing and colour</li></ul></div>
+    <div><h3>Design</h3><p class="soft">Identity and graphics that hold together wherever they appear.</p><ul><li><button type="button" class="pick" data-s="Design">Logos and brand identity</button></li><li><button type="button" class="pick" data-s="Design">Posters, print and packaging</button></li><li><button type="button" class="pick" data-s="Design">Social and web graphics</button></li></ul></div>
+    <div><h3>Photography</h3><p class="soft">Lit, directed and edited, in the studio or on location.</p><ul><li><button type="button" class="pick" data-s="Photography">Portraits and headshots</button></li><li><button type="button" class="pick" data-s="Photography">Products and campaigns</button></li><li><button type="button" class="pick" data-s="Photography">Events</button></li></ul></div>
+    <div><h3>Film</h3><p class="soft">Short pieces taken from first idea to final cut.</p><ul><li><button type="button" class="pick" data-s="Film">Brand and promo films</button></li><li><button type="button" class="pick" data-s="Film">Music videos</button></li><li><button type="button" class="pick" data-s="Film">Editing and colour</button></li></ul></div>
   </div>
-  <a class="btn main" href="#book">Request a quote</a>
+  <a class="btn main" href="#book">Not sure? Tell us about it</a>
   <p class="note" style="margin-top:16px">Draft service list. Prices have not been set yet.</p>
 </div></section>
 
@@ -304,8 +340,17 @@ dialog .row{margin-top:20px}
 </div></section>
 
 <section class="band book" id="book"><div class="in">
-  <div><h2>Book a session</h2><p class="soft">Choose what you need and when. We'll turn it into a message you can send to the studio. Your date is confirmed once the studio replies.</p></div>
+  <div><h2 id="b-head" class="two" tabindex="-1">Book a session. <span>Bring the idea.</span></h2><p class="soft">Choose what you need and when. We'll turn it into a message you can send to the studio. Your date is confirmed once the studio replies.</p>
+    <h3 class="how">How it works</h3>
+    <ol class="steps">
+      <li><b>Tell us what you need</b><span>Send your idea, your date and any examples you like.</span></li>
+      <li><b>Agree the plan and price</b><span>We talk it through and settle both before work starts.</span></li>
+      <li><b>We design, shoot or film</b><span>In the studio or on location.</span></li>
+      <li><b>Review and receive</b><span>You look it over, then get the finished files.</span></li>
+    </ol>
+    <p class="note">Draft steps, to be confirmed by the studio.</p></div>
   <div>
+    <p id="picked" role="status" hidden></p>
     <form id="form">
       <fieldset class="full"><legend>What do you need?</legend><div class="chips">
         <label><input type="radio" name="service" id="s-design" value="Design" required><span>Design</span></label>
@@ -323,7 +368,7 @@ dialog .row{margin-top:20px}
       <div class="full"><button class="main">Prepare my request</button></div>
     </form>
     <div id="done" tabindex="-1" hidden><h3>Your request is ready to send</h3><pre id="msg"></pre>
-      <div class="row"><a class="btn main" id="mail">Open in email</a><button type="button" class="line" id="copy">Copy message</button></div>
+      <div class="row"><a class="btn main" id="wa" hidden>Send on WhatsApp</a><a class="btn main" id="mail">Open in email</a><button type="button" class="line" id="copy">Copy message</button></div>
       <p class="note" style="margin-top:14px" id="hint" role="status"></p></div>
   </div>
 </div></section>
@@ -333,12 +378,14 @@ dialog .row{margin-top:20px}
   <dl>
     <div><dt>Email</dt><dd><a id="c-mail"></a></dd></div>
     <div><dt>Phone</dt><dd><a id="c-tel"></a></dd></div>
+    <div id="c-wa" hidden><dt>WhatsApp</dt><dd><a id="c-walink">Message us</a></dd></div>
     <div><dt>Instagram</dt><dd id="c-ig"></dd></div>
     <div><dt>Studio</dt><dd id="c-place"></dd></div>
   </dl>
   <p class="note">Placeholder contact details, to be replaced before launch.</p>
 </div></section>
 </main>
+<nav id="bar" aria-label="Quick actions"><a class="btn line" id="b-call" hidden>Call</a><a class="btn line" id="b-wa" hidden>WhatsApp</a><a class="btn line" id="b-work" href="#work">See the work</a><a class="btn main" href="#book">Book</a></nav>
 <footer><div class="in">
   <div><a href="#home"><img src="assets/logo-yellow.png" alt="GAB Studios, back to top" width="1198" height="667"></a></div>
   <div><h3>Explore</h3><a href="#about">About</a><a href="#work">Work</a><a href="#services">Services</a><a href="#flyers">Flyers</a></div>
@@ -351,7 +398,9 @@ dialog .row{margin-top:20px}
 <script>
 {
 /* ---- Edit these ---- */
-const studio={email:'hello@example.com',phone:'555 0142',instagram:'Handle to be added',place:'Address to be added'};
+/* whatsapp: full number with country code, digits only, for example 233200000000.
+   phoneReady: change to true once phone is the real number, to show the Call button on phones. */
+const studio={whatsapp:'',phoneReady:false,email:'hello@example.com',phone:'555 0142',instagram:'Handle to be added',place:'Address to be added'};
 
 /* For a film, add film:"https://youtu.be/..." to its line and a Watch button appears. */
 /* To use a real picture, set art to: '<img src="photo.jpg" alt="" ...>' */
@@ -392,25 +441,28 @@ $("back").onclick=()=>slide(-1);$("fwd").onclick=()=>slide(1);
 const top_=()=>document.querySelector("header").classList.toggle("solid",scrollY>40);
 addEventListener("scroll",top_,{passive:true});top_();
 
+const choose=s=>{for(const r of document.querySelectorAll("[name=service]"))if(r.value===s)r.click()};
 $("quick").onsubmit=e=>{e.preventDefault();
-  for(const r of document.querySelectorAll("[name=service]"))if(r.value===$("q-service").value)r.click();
+  choose($("q-service").value);$("picked").hidden=true;
   $("day").value=$("q-day").value;$("day").dispatchEvent(new Event("input",{bubbles:true}));
   $("book").scrollIntoView();$("who").focus({preventScroll:true})};
 
-/* Featured banner: choose projects by title */
-const feat=["One Take","Profile in Yellow","Last Exit"].map(n=>work.findIndex(w=>w.t===n));
-let cur=0,timer=0;
-const stage=i=>{cur=(i+feat.length)%feat.length;const w=work[feat[cur]];
-  $("s-art").innerHTML=svg(w);$("s-kind").textContent=w.k;$("s-title").textContent=w.t;$("s-text").textContent=w.d;
-  $("stage").setAttribute("aria-labelledby","tab"+cur);
-  [...$("tabs").children].forEach((b,n)=>{b.setAttribute("aria-selected",n===cur);b.tabIndex=n===cur?0:-1})};
-const play=on=>{clearInterval(timer);timer=on?setInterval(()=>{if(!document.hidden&&!view.open&&!$("work").matches(":hover"))stage(cur+1)},6000):0;$("s-play").textContent=on?"Pause":"Play"};
-$("tabs").innerHTML=feat.map((n,i)=>`<button type="button" role="tab" id="tab${i}" aria-controls="stage">${work[n].t}</button>`).join("");
-$("tabs").onclick=e=>{const b=e.target.closest("button");if(b){stage(+b.id.slice(3));play(false)}};
-$("tabs").onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){stage(cur+d);play(false);$("tab"+cur).focus()}};
-$("s-open").onclick=()=>{list=work;show(feat[cur]);view.showModal()};
-$("s-play").onclick=()=>play(!timer);
-stage(0);play(!matchMedia("(prefers-reduced-motion:reduce)").matches);
+/* Service shortcuts fill in the booking form */
+let auto="";
+document.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{
+  choose(b.dataset.s);
+  const n="I need: "+b.textContent+".",br=$("brief");
+  if(!br.value.trim()||br.value===auto){br.value=auto=n;br.dispatchEvent(new Event("input",{bubbles:true}))}
+  $("picked").textContent="Your request: "+b.textContent+". Now choose a date.";$("picked").hidden=false;
+  (innerWidth>820?$("book"):$("picked")).scrollIntoView();$("b-head").focus({preventScroll:true})});
+
+/* Contact buttons appear once the real numbers are set */
+const wa=text=>`https://wa.me/${studio.whatsapp}`+(text?"?text="+encodeURIComponent(text):"");
+if(studio.whatsapp){for(const i of["b-wa","wa","c-wa"])$(i).hidden=false;$("b-wa").href=$("c-walink").href=wa("Hello GAB Studios, I would like to ask about a project.");$("mail").className="btn line"}
+if(studio.phoneReady){$("b-call").hidden=false;$("b-call").href="tel:"+studio.phone.replace(/\s/g,"")}
+if(studio.whatsapp||studio.phoneReady)$("b-work").hidden=true;
+const seeForm=new IntersectionObserver(es=>$("bar").classList.toggle("away",es[0].isIntersecting),{rootMargin:"-30% 0px -20% 0px"});
+seeForm.observe($("book"));
 
 const now=new Date(),two=n=>String(n).padStart(2,'0');
 $('day').min=`${now.getFullYear()}-${two(now.getMonth()+1)}-${two(now.getDate())}`;
@@ -426,6 +478,7 @@ $('form').onsubmit=e=>{e.preventDefault();
   const text=`Hi GAB Studios,\n\nI'd like to book: ${f.service}\nPreferred date: ${date}, ${f.time.toLowerCase()}\nName: ${f.who}\nContact: ${f.reach}`+(f.brief.trim()?`\n\n${f.brief.trim()}`:'');
   $('msg').textContent=text;
   $('mail').href=`mailto:${studio.email}?subject=${encodeURIComponent('Booking request: '+f.service)}&body=${encodeURIComponent(text)}`;
+  if(studio.whatsapp)$('wa').href=wa(text);
   $('hint').textContent=`Nothing has been sent yet. Send this to ${studio.email}.`;
   $('done').hidden=false;$('done').focus();$('done').scrollIntoView({block:'center'})};
 $('form').oninput=()=>{$('done').hidden=true};
