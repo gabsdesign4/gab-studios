@@ -105,7 +105,7 @@ header nav a:hover{color:var(--yellow)}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:16px}
 #grid button{display:flex;flex-direction:column;overflow:hidden;transition:border-color .2s}
 #grid button:hover{border-color:var(--yellow)}
-#grid svg,#grid img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+#grid img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 #grid span{display:block;padding:18px 20px 20px}
 #grid small{color:var(--tag);font-size:15px;font-weight:600}
 #grid b{display:block;font:800 22px/1.2 var(--head);margin:2px 0 4px}
@@ -123,8 +123,8 @@ header nav a:hover{color:var(--yellow)}
 
 /* featured project */
 .case{display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden}
-#c-art svg,#c-art img{width:100%;height:100%;min-height:260px;object-fit:cover}
-.case>div:last-child{padding:clamp(24px,3.4vw,44px)}
+#c-art{position:relative;min-height:clamp(360px,38vw,500px)}#c-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.case>div:last-child{align-self:center;padding:clamp(24px,3.4vw,44px)}
 .case h3{font-size:clamp(27px,2.8vw,36px);margin:6px 0 10px}
 .case dl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-block:1px solid var(--line);padding:20px 0;margin:22px 0}
 .case dt{color:var(--yellow);font:800 17px var(--head)}
@@ -132,9 +132,8 @@ header nav a:hover{color:var(--yellow)}
 
 /* flyers */
 #reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;scrollbar-color:#8a8578 transparent}
-#reel figure{flex:0 0 clamp(236px,25vw,300px);scroll-snap-align:start}
-#reel svg{width:100%;height:auto;border-radius:12px}
-#reel text{font-family:var(--head);font-weight:800}
+#reel figure{flex:none;scroll-snap-align:start}
+#reel img{height:clamp(290px,29vw,370px);width:auto;border-radius:12px}
 #reel figcaption{margin-top:10px;font-weight:600}
 
 /* steps */
@@ -196,7 +195,7 @@ footer li a:hover{color:#fff;text-decoration:underline}
 
 dialog{border-radius:14px;width:min(960px,94vw);max-height:92vh;padding:0;border:0;overflow:auto}
 dialog::backdrop{background:#1D1D1De8}
-dialog svg,dialog img{width:100%;height:auto;max-height:60vh}
+dialog img{width:100%;height:auto;max-height:66vh;object-fit:contain;background:#141414}
 dialog div.txt{padding:24px}
 dialog h3{font-size:32px;margin-bottom:8px}
 dialog .row{margin-top:20px}
@@ -314,7 +313,6 @@ dialog .row{margin-top:20px}
   <div class="top"><h2 class="two">See the work. <span>Picture yours.</span></h2>
     <div class="row filters" role="group" aria-label="Filter work"><button type="button" class="btn line" aria-pressed="true">All</button><button type="button" class="btn line" aria-pressed="false">Photo</button><button type="button" class="btn line" aria-pressed="false">Film</button><button type="button" class="btn line" aria-pressed="false">Design</button></div></div>
   <div id="grid"></div>
-  <p class="note">Sample projects with drawn stand-ins, until the studio's own work is added.</p>
 </div></section>
 
 <section class="band k"><div class="in">
@@ -331,15 +329,13 @@ dialog .row{margin-top:20px}
 <section class="band k alt"><div class="in">
   <div class="top"><h2>Featured project</h2><a class="btn line" href="#work">All work</a></div>
   <div class="card case"><div id="c-art"></div><div><p class="soft" id="c-kind"></p><h3 id="c-title"></h3><p id="c-text"></p>
-    <dl><div><dt>Challenge</dt><dd id="c-1"></dd></div><div><dt>Solution</dt><dd id="c-2"></dd></div><div><dt>Outcome</dt><dd id="c-3"></dd></div></dl>
+    <dl><div><dt>Setting</dt><dd id="c-1"></dd></div><div><dt>Light</dt><dd id="c-2"></dd></div><div><dt>Details</dt><dd id="c-3"></dd></div></dl>
     <button type="button" class="btn main" id="c-open">View the project</button></div></div>
-  <p class="note">Sample story showing the layout, until a real project is added.</p>
 </div></section>
 
 <section class="band k" id="flyers"><div class="in">
   <div class="top"><h2>Flyers and posters</h2><div class="row"><button type="button" class="btn line" id="back">Previous</button><button type="button" class="btn line" id="fwd">Next</button></div></div>
   <div id="reel" tabindex="0" role="region" aria-label="Flyers, scroll sideways"></div>
-  <p class="note" style="margin-top:0">Sample flyers for made-up businesses, until real ones are added.</p>
 </div></section>
 
 <section class="band k alt"><div class="in">
@@ -416,36 +412,34 @@ dialog .row{margin-top:20px}
    phoneReady: change to true once phone is the real number, to show the Call button on phones. */
 const studio={whatsapp:'233543790909',phoneReady:true,email:'gabsdesign4@gmail.com',phone:'+233 54 379 0909',instagram:'gabstudios7',tiktok:'gabs_studios7'};
 
-/* Drawn scenes from the brand guidelines, standing in for real pictures */
-const Y='#FED020',K='#1D1D1D',W='#fff',T='#DDA200';
-const portrait=`<rect width="276" height="336" fill="${Y}"/><circle cx="205" cy="70" r="46" fill="#FFE88A"/><path d="M30 336C34 246 78 214 136 212C196 214 236 246 242 336Z" fill="${W}"/><path d="M30 336C34 246 78 214 130 212C104 250 98 290 100 336Z" fill="#D9D2C0"/><path d="M112 176H162V216C158 236 118 236 112 216Z" fill="#6E4029"/><circle cx="136" cy="104" r="66" fill="${K}"/><path d="M96 118C96 78 178 78 178 118C178 160 160 192 137 192C114 192 96 160 96 118Z" fill="#8E5637"/><path d="M96 118C96 92 120 86 134 88C112 110 112 160 132 192C112 190 96 158 96 118Z" fill="#6E4029"/><path d="M111 128Q119 121 127 128M147 128Q155 121 163 128" stroke="${K}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M124 160Q140 174 154 158Q140 163 124 160Z" fill="${W}"/>`;
-const desk=`<rect width="276" height="336" fill="#E9E3D4"/><path d="M150 0H276V180H150Z" fill="${W}"/><path d="M192 0V180M150 70H276" stroke="#CFC7B4" stroke-width="5"/><circle cx="100" cy="92" r="27" fill="#5B3524"/><path d="M73 88C72 54 128 54 127 88C112 78 92 76 73 88Z" fill="${K}"/><path d="M50 210C50 150 70 126 100 126C132 126 148 150 150 210Z" fill="${K}"/><path d="M132 150L186 176L180 190L124 176Z" fill="${K}"/><circle cx="188" cy="184" r="9" fill="#5B3524"/><path d="M0 206H276V336H0Z" fill="${T}"/><path d="M0 206H276V222H0Z" fill="${Y}"/><path d="M176 146H250L242 206H168Z" fill="${K}"/><path d="M30 206L40 186H84L80 206Z" fill="${W}"/>`;
-const couple=`<rect width="276" height="336" fill="${T}"/><circle cx="196" cy="96" r="72" fill="${Y}"/><path d="M0 226Q140 190 276 230V336H0Z" fill="${K}"/><path d="M84 250C80 180 92 146 116 144C140 146 146 180 142 250Z" fill="#3B3B3B"/><circle cx="118" cy="118" r="22" fill="#6E4029"/><path d="M96 114C96 88 140 88 140 112Z" fill="${K}"/><path d="M128 254C140 200 138 160 160 156C184 160 186 206 210 254Z" fill="${W}"/><path d="M128 254C140 200 138 160 158 156C150 196 154 230 156 254Z" fill="#DCD5C4"/><circle cx="158" cy="130" r="20" fill="#8E5637"/><path d="M142 122C146 102 184 100 180 134C182 150 188 160 194 176C176 168 172 146 168 124Z" fill="${K}"/>`;
-const bare=s=>s.replace(/^<rect[^>]*>/,""),ground="M0 226Q140 190 276 230V336H0Z";
 /* Picture on the Photography slide */
 const profile=`<rect width="800" height="500" fill="#55554f"/><circle cx="470" cy="210" r="210" fill="#FED020"/><path d="M210 500q10-110 130-136l20-60h110l14 60q120 24 136 136Z" fill="#1D1D1D"/><path d="M330 190q0-112 102-112 96 0 98 106 0 60-28 96-20 44-74 44-30 0-40-26l-38-4q-12-2-8-20l-6-18-20-8q-8-4 0-16Z" fill="#1D1D1D"/><path d="M332 180q4-102 100-102" fill="none" stroke="#fff3b8" stroke-width="6" stroke-linecap="round"/><path d="M330 196l-16 30q-8 12 0 16l20 8 6 18q-4 18 8 20l38 4" fill="none" stroke="#fff3b8" stroke-width="5" stroke-linejoin="round"/>`;
 
-/* For a film, add film:"https://youtu.be/..." to its line and a Watch button appears. */
-/* To use a real picture, set art to: '<img src="photo.jpg" alt="">' */
+/* The studio's own work. img is a file in assets; at moves the crop on the card (0% top, 100% bottom).
+   For a film, add film:"https://youtu.be/..." to its line and a Watch button appears. */
 const work=[
- {t:'Side Light',k:'Photo',d:'A studio portrait lit from a single side.',art:`<rect width="800" height="500" fill="${Y}"/><g transform="translate(190 -8) scale(1.52)">${bare(portrait)}</g>`},
- {t:'The Morning Shift',k:'Film',d:'A short company film about the people at the desk.',art:`<g transform="translate(0 -130) scale(2.9)">${desk}</g>`},
- {t:'Night Market',k:'Design',wide:1,d:'A poster series for an after-dark food market.',art:`<rect width="800" height="500" fill="#2b2b2b"/><path d="M0 410h800v90H0Z" fill="#161615"/><g><path d="M112 72h172v270H112Z" fill="#1D1D1D" opacity=".5"/><path d="M100 60h172v270H100Z" fill="#FED020"/><circle cx="186" cy="165" r="62" fill="#ffffff"/><path d="M100 250q86-60 172 0v80H100Z" fill="#3d3d3a"/></g><g><path d="M326 52h172v310H326Z" fill="#1D1D1D" opacity=".5"/><path d="M314 40h172v310H314Z" fill="#ffffff"/><path d="M340 180h120q0 70-60 70t-60-70Z" fill="#FED020"/><path d="M372 160q-16-24 0-46t0-44M404 160q-16-24 0-46t0-44M436 160q-16-24 0-46t0-44" fill="none" stroke="#3d3d3a" stroke-width="8" stroke-linecap="round"/><path d="M340 290h120v10H340ZM340 312h76v10h-76Z" fill="#3d3d3a"/></g><g><path d="M540 72h172v270H540Z" fill="#1D1D1D" opacity=".5"/><path d="M528 60h172v270H528Z" fill="#3d3d3a"/><path d="M528 100q86 60 172 0" fill="none" stroke="#ffffff" stroke-width="4"/><g fill="#FFE88A"><ellipse cx="566" cy="150" rx="22" ry="28"/><ellipse cx="614" cy="164" rx="22" ry="28"/><ellipse cx="662" cy="150" rx="22" ry="28"/></g><path d="M552 270h124v12H552Z" fill="#ffffff"/></g>`},
- {t:'First Dance',k:'Photo',d:'A wedding, photographed from getting ready to last song.',art:`<rect width="800" height="500" fill="${T}"/><g transform="translate(190 -8) scale(1.52)">${bare(couple).replace(ground,"M-130 236Q-60 240 0 226Q140 190 276 230Q340 246 410 236V340H-130Z")}</g>`},
- {t:'One Take',k:'Film',wide:1,d:'A live performance captured in a single shot.',art:`<rect width="800" height="500" fill="#161615"/><path d="M190 0h50l190 420H60ZM560 0h50l130 420H370Z" fill="#FED020" opacity=".55"/><path d="M385 0h30l130 420H255Z" fill="#fff3b8" opacity=".6"/><path d="M0 400h800v100H0Z" fill="#1D1D1D"/><ellipse cx="400" cy="408" rx="150" ry="16" fill="#FFE88A"/><g fill="#1D1D1D"><circle cx="400" cy="206" r="25"/><path d="M372 238h56l8 84 18 86h-28l-26-76-26 76h-28l18-86Z"/><path d="M374 240l-46 32 34 22 8-12-18-10 30-16Z"/><path d="M426 240l54-58 10 9-56 76Z"/></g><path d="M0 500v-38q20-34 44-6 22-40 50 0 26-34 52 2 24-42 54 0 28-32 50 2 30-40 56 0 26-30 50 0 30-42 56 0 24-32 52 0 28-40 54 0 26-34 52 0 28-42 56 0 24-32 50 0 30-36 54 4 24-34 70 0v36Z" fill="#050505"/>`},
- {t:'Low Tide',k:'Design',d:'Sleeve and label design for a vinyl release.',art:`<rect width="800" height="500" fill="#FED020"/><circle cx="500" cy="262" r="172" fill="#2a2a28" opacity=".5"/><circle cx="490" cy="250" r="170" fill="#1D1D1D"/><g fill="none" stroke="#3a3a38" stroke-width="3"><circle cx="490" cy="250" r="145"/><circle cx="490" cy="250" r="120"/><circle cx="490" cy="250" r="95"/></g><circle cx="490" cy="250" r="56" fill="#FFE88A"/><circle cx="490" cy="250" r="8" fill="#1D1D1D"/><path d="M162 92h340v340H162Z" fill="#2a2a28" opacity=".5"/><path d="M150 80h340v340H150Z" fill="#ffffff"/><circle cx="320" cy="210" r="70" fill="#FED020"/><path d="M150 250q85-40 170 0t170 0v170H150Z" fill="#3d3d3a"/><path d="M150 310q85-40 170 0t170 0v110H150Z" fill="#2b2b2b"/>`},
+ {t:'Garden light',k:'Photo',d:'An outdoor portrait under the trees.',img:'photo-garden',w:800,h:1200,at:'58%',alt:'A woman in white glasses and a cream dress standing under green trees'},
+ {t:'Over the shoulder',k:'Photo',d:'A studio portrait with a turn and a smile.',img:'photo-shoulder',w:800,h:1200,at:'26%',alt:'A woman in glasses smiling back over her shoulder against a warm brown backdrop'},
+ {t:'A rose for graduation',k:'Photo',d:'A night-time graduation portrait.',img:'photo-rose',w:800,h:1200,at:'42%',alt:'A graduate in a striped stole holding a red rose, with street lights blurred behind'},
+ {t:'Filming the choir',k:'Film',d:'Behind the camera while a choir performs.',img:'film-choir',w:1200,h:800,alt:'A camera operator watching a choir on a phone mounted on a tripod'},
+ {t:'Blue and lace',k:'Photo',d:'A studio portrait against a dark backdrop.',img:'photo-lace',w:800,h:1200,at:'36%',alt:'A woman in a blue beaded top with lace sleeves, one hand raised to her hair'},
+ {t:'Communion service',k:'Design',d:'An event flyer for GNAAS UCC.',img:'flyer-communion',w:1200,h:1200,alt:'Communion Service flyer with a silver cup, bread and wheat'},
+ {t:'White shirt, purple tie',k:'Photo',d:'A clean headshot for work and profiles.',img:'photo-tie',w:800,h:1200,at:'52%',alt:'A smiling man in a white shirt and purple tie with his arms folded'},
+ {t:'Out with Virtus Foundation',k:'Photo',d:'Event coverage for Virtus Foundation.',img:'photo-virtus',w:1200,h:800,alt:'A group in Virtus Foundation T-shirts standing together outdoors'},
+ {t:'PCM Overview',k:'Design',d:'A flyer for an online talk.',img:'flyer-pcm',w:1200,h:1200,alt:'PCM Overview flyer in pink, purple and blue with a smiling speaker'},
+ {t:'Looking up',k:'Photo',d:'A relaxed full-length studio portrait.',img:'photo-looking-up',w:800,h:1200,at:'52%',alt:'A woman sitting cross-legged in jeans, smiling upwards'},
+ {t:'The GAB hoodie',k:'Photo',d:'A portrait in our own embroidered hoodie.',img:'photo-hoodie',w:767,h:1200,at:'48%',alt:'A young man in a cream hoodie with the GAB logo stitched on the chest'},
+ {t:'Take a seat',k:'Photo',d:'A posed studio portrait in warm light.',img:'photo-pink',w:960,h:1200,at:'40%',alt:'A woman in a pink dress sitting sideways on a folding chair'},
 ];
 
 /* Featured project: the title must match one in the list above */
-const story={t:"The Morning Shift",who:"Sample client",c:["New customers couldn't see who was behind the service.","One day of filming with the team, at their own desks.","A short film for the website, with cuts for social."]};
+const story={t:"A rose for graduation",who:"Night shoot",c:["Outdoors, after dark.","Soft on the face, with street lamps blurred behind.","The graduation stole and a single red rose."]};
 
 const flyers=[
- {t:"Bakery opening",a:`<rect width="400" height="500" fill="#FED020"/><text x="30" y="82" font-size="54">FRESH</text><text x="30" y="136" font-size="54">BREAD</text><path d="M0 410h400v90H0Z" fill="#1D1D1D"/><path d="M50 340q0-120 150-120t150 120q0 50-50 50H100q-50 0-50-50Z" fill="#DDA200"/><path d="M50 326q10-106 150-106t150 106q-60-50-150-50T50 326Z" fill="#fff3b8"/><path d="M130 250l26 46M190 238l18 50M252 246l10 46" stroke="#DDA200" stroke-width="9" stroke-linecap="round"/><text x="30" y="466" font-size="25" fill="#fff">Opening Saturday</text>`},
- {t:"Live concert",a:`<rect width="400" height="500" fill="#1D1D1D"/><path d="M60 0h50l130 400H-40ZM290 0h50l100 400H160Z" fill="#FED020" opacity=".5"/><path d="M176 176q0-36 34-36t34 36v60q0 36-34 36t-34-36Z" fill="#fff"/><path d="M158 222v16q0 52 52 52t52-52v-16M210 290v82M170 374h80" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M176 196h68M176 218h68" stroke="#1D1D1D" stroke-width="5"/><text x="30" y="82" font-size="50" fill="#fff">LIVE</text><text x="30" y="440" font-size="38" fill="#FED020">ONE NIGHT</text><text x="30" y="474" font-size="22" fill="#fff">Doors at 7pm</text>`},
- {t:"Phone repair",a:`<rect width="400" height="500" fill="#fff"/><path d="M200 0h200v500H120Z" fill="#FED020"/><g transform="rotate(10 270 280)"><rect x="180" y="130" width="172" height="310" rx="22" fill="#1D1D1D"/><rect x="192" y="152" width="148" height="262" fill="#3d3d3a"/><path d="M192 220l58 24-20 40 60 18 50 60M250 244l50-50M230 284l-38 30" fill="none" stroke="#fff" stroke-width="4"/></g><text x="28" y="72" font-size="42">CRACKED</text><text x="28" y="116" font-size="42">SCREEN?</text><text x="28" y="430" font-size="24">Fixed</text><text x="28" y="460" font-size="24">today</text>`},
- {t:"Graduation shoot",a:`<rect width="400" height="500" fill="#3d3d3a"/><circle cx="200" cy="270" r="150" fill="#FED020"/><path d="M90 440q6-84 110-84t110 84v60H90Z" fill="#1D1D1D"/><circle cx="200" cy="292" r="56" fill="#1D1D1D"/><path d="M200 176l126 50-126 50-126-50Z" fill="#fff"/><path d="M144 250v34q56 28 112 0v-34l-56 22Z" fill="#c9c9c2"/><path d="M306 232v66" stroke="#fff" stroke-width="5"/><circle cx="306" cy="304" r="9" fill="#fff"/><text x="28" y="76" font-size="46" fill="#fff">CLASS OF</text><text x="28" y="126" font-size="46" fill="#fff">2027</text><text x="200" y="474" font-size="21" fill="#fff" text-anchor="middle">Book your portrait</text>`},
- {t:"Sneaker drop",a:`<rect width="400" height="500" fill="#FED020"/><circle cx="200" cy="262" r="136" fill="#fff"/><path d="M56 220q30 18 62-6l22-22q50 56 104 66 92 10 98 54v20H56Z" fill="#1D1D1D"/><path d="M50 326h298v16q0 14-14 14H64q-14 0-14-14Z" fill="#3d3d3a"/><path d="M166 226l22-18M190 244l20-20M216 256l18-20" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M70 296q70 14 130-24-40 46-130 42Z" fill="#FED020"/><text x="28" y="84" font-size="58">NEW</text><text x="28" y="448" font-size="46">DROP</text><text x="28" y="478" font-size="21">This Friday, noon</text>`}];
-
+ {t:"Graduate with us",img:'flyer-graduate',w:900,h:1200,alt:'Graduation photo packages flyer by GABs and Don Cyrus Media'},
+ {t:"Communion service",img:'flyer-communion',w:1200,h:1200,alt:'Communion Service flyer with a silver cup, bread and wheat'},
+ {t:"PCM Overview",img:'flyer-pcm',w:1200,h:1200,alt:'PCM Overview flyer in pink, purple and blue with a smiling speaker'},
+ {t:"Onward in Sacrifice",img:'flyer-quote',w:1200,h:1200,alt:'Daily quote design for the Coastal Ignite Pathfinder Club camp'}];
 /* Cards under "What do you need today?" */
 const needs=[
  ["Take my portrait","Headshots, graduation and personal shoots.","Photography","Book a portrait",'<circle cx="12" cy="8" r="4.5"/><path d="M3.5 21.5c1-5 4.5-7 8.5-7s7.500 2 8.500 7"/>'],
@@ -457,11 +451,11 @@ const needs=[
 
 const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)];
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const svg=w=>w.art.startsWith('<img')?w.art:`<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${w.art}</svg>`;
+const svg=w=>w.img?`<img src="assets/${w.img}.jpg" width="${w.w}" height="${w.h}" alt="${w.alt}" loading="lazy" style="object-position:50% ${w.at||"50%"}">`:`<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${w.art}</svg>`;
 
 $("needs").innerHTML=needs.map(n=>`<button type="button" class="card" data-s="${n[2]}" data-n="${n[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${n[4]}</svg><b>${n[0]}</b><span>${n[1]}</span><i>${n[3]} &rarr;</i></button>`).join("");
 $("p-art").innerHTML=svg({art:profile});
-$("reel").innerHTML=flyers.map(f=>`<figure><svg viewBox="0 0 400 500" role="img" aria-label="${f.t} flyer">${f.a}</svg><figcaption>${f.t}</figcaption></figure>`).join("");
+$("reel").innerHTML=flyers.map(f=>`<figure>${svg(f)}<figcaption>${f.t}</figcaption></figure>`).join("");
 
 /* work grid and pop-up */
 let shown=work,list=work,at=0;
