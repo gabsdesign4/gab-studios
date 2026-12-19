@@ -4,149 +4,157 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GAB Studios</title>
-<meta name="claude:search" content="Website for GAB Studios, a design, photography and film studio. Visitors pick what they need from service cards, browse and filter a portfolio and flyers, see how the studio works and prepare a booking request. Dark look in black, white and bright yellow with an illustrated three-slide opening banner. Also: creative agency site, studio portfolio, landing page.">
-<meta name="description" content="GAB Studios: design, photography and film.">
+<meta name="claude:search" content="Website for GAB Studios, a photography and video production company that also offers design. Visitors pick what they need from service cards, browse and filter a portfolio and flyers, see how the studio works and prepare a booking request. Bold yellow, black and paper look with pictures framed in a large comma. Also: photographer site, film studio portfolio, landing page.">
+<meta name="description" content="GAB Studios: photography and cinematic video for people and companies.">
 <!-- Remove this line when the site is ready for Google -->
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Outfit:wght@500;800&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='709 220 340 340'%3E%3Crect x='709' y='220' width='340' height='340' fill='%23FED020'/%3E%3Cpath fill='%231D1D1D' fill-rule='evenodd' d='M879 224.3C962 224.3 1017 290 1017 367C1017 421 990 468 946 500C905 532 860 549 806 556C843 541 868 524 876 504.5C800 504 741 443 741 365C741 287 802 224.3 879 224.3ZM881.34 277.78C833.06 277.78 791.70 317.62 791.70 367.61C791.70 416.20 831.01 457.78 882.46 457.78C930.77 457.78 971.85 416.58 971.85 367.15C971.85 358.02 970.99 345 960.21 345C953.25 345 945.87 349.83 938.49 349.83C915.49 349.83 899.59 331.54 899.59 308.74C899.59 300.78 904.67 296.90 904.67 289.10C904.67 284.22 900.69 279.77 895.02 278.77C890.75 278.02 886.69 277.78 881.34 277.78ZM959.1 304.7C959.1 315.53 950.33 324.30 939.5 324.30C928.67 324.30 919.90 315.53 919.90 304.7C919.90 293.87 928.67 285.10 939.5 285.10C950.33 285.10 959.1 293.87 959.1 304.7Z'/%3E%3C/svg%3E">
 <style>
-/* Brand colours: change these to restyle the whole site */
+/* Colours from the GAB Studios brand guidelines */
 :root{
-  color-scheme:dark;
-  --bg:#0b0b0b;      /* page */
-  --alt:#141413;     /* alternate sections */
-  --card:#1e1e1c;    /* cards */
-  --line:#383834;    /* card edges */
-  --accent:#f8cc00;  /* brand yellow */
-  --ink:#ffffff;
-  --soft:#c4c4bc;
-  --head:Montserrat,"Arial Black",Arial,sans-serif;
+  --yellow:#FED020;   /* Flash Yellow */
+  --black:#1D1D1D;    /* Body Black */
+  --paper:#F5F2EA;    /* Print Paper */
+  --head:Outfit,system-ui,sans-serif;
+  --body:Figtree,system-ui,sans-serif;
 }
+.y{--bg:var(--yellow);--ink:var(--black);--soft:var(--black);--line:#1D1D1D66;--card:#fff;--mbg:var(--black);--mfg:#fff;--tag:var(--black)}
+.k{--bg:var(--black);--ink:#fff;--soft:#D9D2C0;--line:#ffffff40;--card:#2b2b2b;--mbg:var(--yellow);--mfg:var(--black);--tag:var(--yellow);color-scheme:dark}
+.p{--bg:var(--paper);--ink:var(--black);--soft:#514c40;--line:#1D1D1D33;--card:#fff;--mbg:var(--black);--mfg:#fff;--tag:var(--black)}
+.alt{--bg:#272727;--card:#333}
+.y,.k,.p{background:var(--bg);color:var(--ink)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--black);color:var(--black);font:17px/1.55 var(--body);overflow-x:clip}
 a{color:inherit}
 h1,h2,h3,p,ul,ol,dl,dd,fieldset,figure{margin:0;padding:0}
 ul,ol{list-style:none}
-h2,h3{font-family:var(--head);font-weight:800;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:clamp(31px,4.1vw,50px)}
-h3{font-size:21px}
+p{max-width:62ch}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(33px,4.4vw,54px)}
+h3{font-size:22px;letter-spacing:-.01em}
 svg,img{display:block}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .band{padding:clamp(56px,7.5vw,104px) max(5vw,16px)}
-.alt{background:var(--alt)}
 .in{max-width:1240px;margin:auto}
 .soft,.note{color:var(--soft)}
 .note{font-size:14px;margin-top:18px}
-.two span{color:var(--accent)}
+.k .two span{color:var(--yellow)}
 .row{display:flex;flex-wrap:wrap;gap:12px}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:32px}
-.top>p{max-width:24em;color:var(--soft)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:34px}
+.top>p{max-width:25em;color:var(--soft)}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
-.btn{font:600 16px/1.2 Figtree,system-ui,sans-serif;min-height:48px;padding:12px 22px;border:1px solid transparent;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;white-space:nowrap;transition:background .2s}
-.main{background:var(--accent);color:#0b0b0b}.main:hover{background:#ffe169}
-.line{border-color:#6b6b64;background:#1e1e1ccc}.line:hover{background:#383834}
-.dark{background:#0b0b0b;color:#fff}.dark:hover{background:#383834}
+.btn{font:500 17px/1.2 var(--head);min-height:50px;padding:13px 22px;border:2px solid transparent;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.main{background:var(--mbg);color:var(--mfg)}.main:hover{background:var(--ink);color:var(--bg)}
+.y .main:hover,.p .main:hover{background:#3b3b3b;color:#fff}
+.line{border-color:#8a8578;color:var(--ink)}.line:hover{background:var(--ink);color:var(--bg)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px}
 
 /* top strip and header */
-#strip{background:#050505;font-size:15px;padding:8px max(5vw,16px);display:flex;justify-content:space-between;gap:20px}
-#strip a{text-decoration:none;padding-block:3px}
-#strip a:hover{text-decoration:underline}
-#strip b{color:var(--accent);font-weight:600}
+#strip{font-size:15px;padding:8px max(5vw,16px);display:flex;justify-content:space-between;gap:20px}
+#strip{background:#141414}
+#strip a{text-decoration:none;padding-block:3px;white-space:nowrap}
+#strip b{color:var(--yellow);font-weight:600}
 #strip div{display:flex;gap:24px;color:var(--soft)}
-header{position:sticky;top:0;z-index:5;background:var(--alt);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px)}
-header img{height:48px;width:auto}
+header{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px)}
+header svg{color:var(--yellow);width:112px;height:auto;aspect-ratio:1191/502}
 header nav{display:flex;gap:clamp(4px,1.6vw,22px);margin:0 auto}
-header nav a{text-decoration:none;padding:10px 8px;font-weight:600;font-size:16px}
-header nav a:hover{color:var(--accent)}
+header nav a{text-decoration:none;padding:10px 8px;font:500 17px var(--head)}
+header nav a:hover{color:var(--yellow)}
 #menu{display:none}
 
 /* opening banner */
-.hero{position:relative;background:#0b0b0b;overflow:hidden}
-#slides{display:grid}
-.slide{grid-area:1/1;position:relative;min-height:clamp(500px,calc(100vh - 260px),640px);display:flex;align-items:center;visibility:hidden;opacity:0;transition:opacity .6s,visibility .6s}
+#slides{display:grid;overflow:hidden}
+.slide{grid-area:1/1;position:relative;min-height:clamp(500px,calc(100vh - 260px),660px);display:flex;align-items:center;visibility:hidden;opacity:0;transition:opacity .6s,visibility .6s}
 .slide.on{visibility:visible;opacity:1}
-.art{position:absolute;inset:0 0 0 40%}
-.art svg{width:100%;height:100%}
-.art::after{content:"";position:absolute;inset:-2px;background:linear-gradient(90deg,#0b0b0b,#0b0b0b00 42%)}
-.slide .copy{position:relative;padding:48px max(5vw,16px);width:min(100%,calc(46vw + 5vw))}
-.slide h2{font-size:clamp(36px,4.5vw,66px);line-height:1.08;margin:10px 0 18px}
-.slide .kind{color:var(--accent);font-weight:600}
-.slide p:not(.kind){font-size:19px;max-width:29em;color:#e4e4dd}
+.art{position:absolute;inset:0 0 0 38%}
+.art svg,.art img{width:100%;height:100%;object-fit:cover}
+.art::after{content:"";position:absolute;inset:-2px;background:linear-gradient(90deg,var(--black),#1D1D1D00 46%)}
+.slide .copy{position:relative;padding:48px max(5vw,16px);width:min(100%,calc(47vw + 5vw))}
+.slide .kind{color:var(--yellow);font-weight:600}
+.slide h2{font-size:clamp(46px,6.4vw,96px);line-height:1;letter-spacing:-.035em;margin:10px 0 18px}
+.slide.long h2{font-size:clamp(37px,4.6vw,68px)}
+.slide p:not(.kind){font-size:clamp(18px,1.5vw,20px);max-width:29em}
 .slide .row{margin-top:28px}
-#tabs{position:relative;border-top:1px solid var(--line);background:#0b0b0b;padding:0 max(5vw,16px);display:flex;align-items:center;gap:12px}
+#tabs small{display:block;font:600 14px/1.3 var(--body);color:var(--yellow)}
+#tabs{padding:0 max(5vw,16px);display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
 #tabs div{display:flex;flex:1}
-#tabs [role=tab]{flex:1;min-height:66px;margin-top:-1px;border-top:3px solid transparent;font-weight:600;color:var(--soft)}
-#tabs [aria-selected=true]{border-color:var(--accent);color:#fff}
-#play{min-height:44px;padding:0 10px;font-weight:600;color:var(--soft)}
+#tabs [role=tab]{flex:1;min-height:64px;border-top:4px solid transparent;font:500 17px var(--head);color:var(--soft)}
+#tabs [aria-selected=true]{border-color:var(--yellow);color:#fff}
+#play{min-height:44px;padding:0 10px;color:var(--soft)}
 
 /* quick booking strip */
-#quick{background:var(--card);border-block:1px solid var(--line);padding:24px max(5vw,16px)}
+#quick{--bg:#272727;border-block:1px solid var(--line);padding:24px max(5vw,16px)}
 #quick .in{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:18px;align-items:end}
-#quick h2{font-size:24px;align-self:center}
+#quick h2{font-size:26px;align-self:center}
 
 /* need cards */
-#needs,.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px}
-#needs button{display:grid;grid-template-columns:52px 1fr;gap:4px 18px;padding:24px;align-content:start;transition:border-color .2s,transform .2s}
-#needs button:hover{border-color:var(--accent);transform:translateY(-3px)}
-#needs svg{grid-row:1/4;width:52px;height:52px;padding:13px;border-radius:11px;background:#33300f;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#needs b{font:800 19px/1.25 var(--head);letter-spacing:-.01em}
-#needs span{color:var(--soft);font-size:16px}
-#needs i{font-style:normal;font-weight:600;color:var(--accent);margin-top:6px}
+#needs,.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}
+#needs button{display:grid;grid-template-columns:54px 1fr;gap:4px 18px;padding:24px;align-content:start;transition:border-color .2s,transform .2s}
+#needs button:hover{border-color:var(--yellow);transform:translateY(-3px)}
+#needs svg{grid-row:1/4;width:54px;height:54px;padding:13px;border-radius:11px;background:var(--yellow);fill:none;stroke:var(--black);stroke-width:2}
+#needs b{font:800 20px/1.2 var(--head);letter-spacing:-.01em}
+#needs span{font-size:16px}
+#needs i{font-style:normal;font-weight:600;margin-top:6px;color:var(--yellow)}
 
 /* work */
-.filters .btn[aria-pressed=true]{background:#fff;color:#0b0b0b}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:14px}
-#grid button{overflow:hidden;transition:border-color .2s}
-#grid button:hover{border-color:var(--accent)}
+.filters .btn[aria-pressed=true]{background:#fff;color:var(--black)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:16px}
+#grid button{display:flex;flex-direction:column;overflow:hidden;transition:border-color .2s}
+#grid button:hover{border-color:var(--yellow)}
 #grid svg,#grid img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
 #grid span{display:block;padding:18px 20px 20px}
-#grid small{color:var(--accent);font-size:15px;font-weight:600}
-#grid b{display:block;font:800 21px/1.25 var(--head);margin:2px 0 4px}
+#grid small{color:var(--tag);font-size:15px;font-weight:600}
+#grid b{display:block;font:800 22px/1.2 var(--head);margin:2px 0 4px}
 #grid em{font-style:normal;color:var(--soft);font-size:16px}
 
 /* services */
 .trio .card{padding:26px 24px 12px}
-.trio h3{font-size:25px;margin-bottom:8px}
-.trio p{color:var(--soft);font-size:16px;margin-bottom:16px}
-.pick{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);font-weight:500}
-.pick::after{content:"\2192";color:var(--accent);font-size:20px;transition:transform .2s}
-.pick:hover{color:var(--accent)}.pick:hover::after{transform:translateX(5px)}
-.ask{margin-top:14px;background:var(--accent);color:#0b0b0b;border-radius:14px;padding:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.trio h3{font-size:28px;margin-bottom:8px}
+.trio p{font-size:16px;margin-bottom:16px}
+.pick{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);font-weight:600}
+.pick::after{content:"\2192";color:var(--yellow);font-size:20px;transition:transform .2s}
+.pick:hover{text-decoration:underline;text-underline-offset:4px}.pick:hover::after{transform:translateX(5px)}
+.ask{margin-top:16px;border-radius:14px;padding:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.ask h3{margin-bottom:6px}
 
 /* featured project */
 .case{display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden}
 #c-art svg,#c-art img{width:100%;height:100%;min-height:260px;object-fit:cover}
 .case>div:last-child{padding:clamp(24px,3.4vw,44px)}
-.case h3{font-size:clamp(25px,2.6vw,33px);margin:4px 0 10px}
+.case h3{font-size:clamp(27px,2.8vw,36px);margin:6px 0 10px}
 .case dl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-block:1px solid var(--line);padding:20px 0;margin:22px 0}
-.case dt{color:var(--accent);font-weight:600}
+.case dt{color:var(--yellow);font:800 17px var(--head)}
 .case dd{font-size:15px;line-height:1.5;color:var(--soft)}
 
 /* flyers */
-#reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;scrollbar-color:#6b6b64 transparent}
+#reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;scrollbar-color:#8a8578 transparent}
 #reel figure{flex:0 0 clamp(236px,25vw,300px);scroll-snap-align:start}
 #reel svg{width:100%;height:auto;border-radius:12px}
 #reel text{font-family:var(--head);font-weight:800}
 #reel figcaption{margin-top:10px;font-weight:600}
 
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;counter-reset:s;margin-top:36px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;counter-reset:s;margin-top:38px}
 .steps li{counter-increment:s;position:relative}
-.steps li::before{content:counter(s);width:50px;height:50px;display:grid;place-items:center;border:2px solid var(--accent);border-radius:50%;color:var(--accent);font:800 19px/1 var(--head);margin-bottom:18px}
-.steps li:first-child::before{background:var(--accent);color:#0b0b0b}
-.steps li:not(:last-child)::after{content:"";position:absolute;left:62px;right:-14px;top:25px;border-top:2px dashed #55554f}
-.steps b{display:block;font:800 18px/1.3 var(--head);margin-bottom:4px}
+.steps li::before{content:counter(s);width:50px;height:50px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--yellow);color:var(--yellow);font:800 20px/1 var(--head);margin-bottom:18px}
+.steps li:first-child::before{background:var(--yellow);color:var(--black)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:62px;right:-14px;top:24px;border-top:2px dashed #8a8578}
+.steps b{display:block;font:800 19px/1.25 var(--head);margin-bottom:4px}
 .steps span{color:var(--soft);font-size:16px}
 
-/* story */
-.story{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,76px);align-items:center}
-.story p{margin-top:16px}.story .row{margin-top:24px}
-.panel{background:var(--accent);border-radius:14px;display:grid;place-items:center;padding:clamp(40px,8vw,110px) 24px}
-.panel img{width:min(100%,430px);height:auto;filter:brightness(0)}
+/* about */
+.story{display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,5vw,76px);align-items:center}
+.panel{background:var(--yellow);border-radius:14px;padding:clamp(28px,4vw,52px)}
+.panel svg{width:100%;height:clamp(240px,28vw,380px)}
+.story p{margin-top:16px}.story>div>p:first-of-type{font-size:clamp(18px,1.6vw,21px)}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}
+.who p{margin-top:6px}
+@keyframes look{0%,55%,100%{transform:none}65%,80%{transform:translateX(-26px)}}
+.look{animation:look 4.5s ease-in-out infinite}
 
 /* booking */
 .book .in{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,90px)}
@@ -154,46 +162,43 @@ header nav a:hover{color:var(--accent)}
 form.card{display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;padding:clamp(18px,3vw,34px)}
 .full{grid-column:1/-1}
 label,legend{font-weight:600;font-size:16px;margin-bottom:8px;display:block;padding:0}
-input:not([type=radio]),textarea,select{width:100%;min-height:50px;padding:12px 14px;font:16px/1.4 Figtree,system-ui,sans-serif;color:var(--ink);background:#0b0b0b;border:1px solid #77776f;border-radius:9px}
+input:not([type=radio]),textarea,select{width:100%;min-height:50px;padding:12px 14px;font:16px/1.4 var(--body);color:#fff;background:var(--black);border:1px solid #8a8578;border-radius:9px}
 textarea{min-height:110px;resize:vertical}
 fieldset{border:0}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips label{position:relative;margin:0;font-weight:500}
+.chips label{position:relative;margin:0}
 .chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.chips span{display:flex;align-items:center;min-height:46px;padding:8px 18px;border:1px solid #77776f;border-radius:9px}
-.chips input:checked+span{background:#fff;color:#0b0b0b;border-color:#fff}
-.chips input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
-#picked{background:var(--accent);color:#0b0b0b;font-weight:600;padding:12px 16px;border-radius:9px;margin-bottom:14px}
+.chips span{display:flex;align-items:center;min-height:46px;padding:8px 18px;border:1px solid #8a8578;border-radius:9px}
+.chips input:checked+span{background:var(--yellow);color:var(--black);border-color:var(--yellow)}
+.chips input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+#picked{border-radius:9px;font-weight:600;padding:12px 16px;margin-bottom:14px;max-width:none}
 #done{padding:24px;margin-top:14px}
-#done pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 Figtree,system-ui,sans-serif;margin:14px 0 20px}
+#done pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 var(--body);margin:14px 0 20px}
 
-/* contact band */
-.contact{background:var(--accent);color:#0b0b0b}
+/* contact */
 .contact .in{display:grid;grid-template-columns:1.2fr 1fr;gap:32px clamp(32px,6vw,90px);align-items:center}
-.contact h2{margin-bottom:22px}
+.contact h2{margin-bottom:24px}
 .contact dl{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.contact dt{font-weight:600}
+.contact dt{font:800 18px var(--head)}
 .contact dd{font-size:19px;overflow-wrap:anywhere}
-.contact .note{color:#0b0b0b}
-.contact :focus-visible,.ask :focus-visible{outline-color:#0b0b0b}
 
-footer{background:#050505;padding:52px max(5vw,16px) 28px}
+footer{--bg:#141414!important;padding:56px max(5vw,16px) 28px}
 footer .in{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:34px}
-footer img{width:150px;height:auto;margin-bottom:16px}
-footer h3{font-size:17px;margin-bottom:8px}
+footer .in svg{width:190px;height:auto;aspect-ratio:1191/662;color:var(--yellow);margin-bottom:20px}
+footer h3{font-size:18px;margin-bottom:8px}
 footer li a{display:inline-flex;align-items:center;min-height:38px;text-decoration:none;color:var(--soft)}
 footer li a:hover{color:#fff;text-decoration:underline}
-#help{position:fixed;right:22px;bottom:22px;z-index:4;background:#050505;border-color:var(--line);color:#fff}
-#help:hover{background:#383834}
+#help{position:fixed;right:22px;bottom:22px;z-index:4;border-color:#fff}
+#help:hover{background:#fff;color:var(--black)}
 #bar{display:none}
 .away{transform:translateY(160%);visibility:hidden}
 #help,#bar{transition:transform .25s,visibility .25s,background .2s}
 
-dialog{width:min(960px,94vw);max-height:92vh;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);overflow:auto}
-dialog::backdrop{background:#050505e8}
+dialog{border-radius:14px;width:min(960px,94vw);max-height:92vh;padding:0;border:0;overflow:auto}
+dialog::backdrop{background:#1D1D1De8}
 dialog svg,dialog img{width:100%;height:auto;max-height:60vh}
 dialog div.txt{padding:24px}
-dialog h3{font-size:30px;margin-bottom:8px}
+dialog h3{font-size:32px;margin-bottom:8px}
 dialog .row{margin-top:20px}
 
 @media(max-width:900px){
@@ -201,12 +206,12 @@ dialog .row{margin-top:20px}
   header{justify-content:space-between}
   header .btn:not(#menu){display:none}
   #menu{display:inline-flex}
-  header nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--alt);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px;flex-direction:column;gap:0}
+  header nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--black);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px;flex-direction:column;gap:0}
   header nav.open{display:flex}
-  header nav a{padding:13px 0;font-size:18px;border-bottom:1px solid var(--line)}
+  header nav a{padding:13px 0;font-size:20px;border-bottom:1px solid var(--line)}
   .slide{display:block;min-height:0}
-  .art{position:relative;inset:auto;height:clamp(230px,38vh,380px)}
-  .art::after{background:linear-gradient(#0b0b0b00 62%,#0b0b0b)}
+  .art{position:relative;inset:auto;height:clamp(230px,38vh,400px)}
+  .art::after{background:linear-gradient(#1D1D1D00 60%,var(--black))}
   .slide .copy{width:100%;padding-block:14px 34px}
   #quick .in{grid-template-columns:1fr 1fr}
   #quick h2,#quick .btn{grid-column:1/-1}
@@ -214,108 +219,116 @@ dialog .row{margin-top:20px}
   .steps{grid-template-columns:1fr;gap:0}
   .steps li{padding:0 0 28px 70px;min-height:84px}
   .steps li::before{position:absolute;left:0;top:0}
-  .steps li:not(:last-child)::after{left:24px;right:auto;top:56px;bottom:6px;border-top:0;border-left:2px dashed #55554f}
+  .steps li:not(:last-child)::after{left:24px;right:auto;top:50px;bottom:0;border-top:0;border-left:2px dashed #8a8578}
   #help{display:none}
-  #bar{position:fixed;inset:auto 0 0;z-index:6;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#0b0b0b;border-top:1px solid var(--line)}
+  #bar{position:fixed;inset:auto 0 0;z-index:6;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
   #bar a{flex:1;padding-inline:8px}
   footer{padding-bottom:104px}
 }
 @media(max-width:560px){
-  form.card,#quick .in,.contact dl,.case dl{grid-template-columns:minmax(0,1fr)}
+  #strip{font-size:14px}
+  form.card,#quick .in,.contact dl,.case dl,.who{grid-template-columns:minmax(0,1fr)}
   footer .in{grid-template-columns:1fr 1fr}
   footer .in>div:first-child{grid-column:1/-1}
   .slide .btn{flex:1}
-  #tabs [role=tab]{font-size:15px;min-height:58px}
+  #tabs [role=tab]{font-size:16px;min-height:58px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div id="strip"><a href="#book">Got a project in mind? <b>Start a booking &rarr;</b></a><div><span>Design</span><span>Photography</span><span>Film</span></div></div>
-<header>
-  <a href="#home"><img src="assets/logo-yellow.png" alt="GAB Studios" width="1198" height="667"></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 1191 662"><path fill="currentColor" d="M459.40 93.10L364.70 168.80C342.40 139.91 299.92 119.94 259.76 119.94C184.08 119.94 128.05 177.76 128.05 250.93C128.05 323.71 183.98 382.16 259.86 382.16C304.59 382.16 349.04 357.05 364.80 319.50L259.30 319.50L259.30 207.40L423.40 207.40L496.70 8.80L641.80 8.80L820.20 493.40L683.30 493.40L657.60 417.70L478.90 417.70L453.20 493.40L320.80 493.40C300.79 498.47 277.48 502.13 255.82 502.13C108.78 502.13 -0.11 391.04 -0.11 251.75C-0.11 106.40 113.42 0.04 256.87 0.04C336.56 0.04 418.92 36.13 459.40 93.10ZM618.6 301.8L568.1 153L517.8 301.8ZM785.40 4.40L1015.64 4.40C1089.97 4.40 1145.46 69.55 1145.46 144.85C1145.46 177.12 1131.99 212.41 1113.60 233.40C1155.82 262.76 1187.89 308.19 1187.89 367.04C1187.89 435.05 1137.33 500 1069.86 500L946.50 500C985.81 469.74 1017.08 421.72 1017.08 367.49C1017.08 289.87 958.91 224.16 878.19 224.16C846.24 224.16 809.29 238.36 785.40 255.10L785.40 4.40ZM881.34 277.78C833.06 277.78 791.70 317.62 791.70 367.61C791.70 416.20 831.01 457.78 882.46 457.78C930.77 457.78 971.85 416.58 971.85 367.15C971.85 358.02 970.99 345 960.21 345C953.25 345 945.87 349.83 938.49 349.83C915.49 349.83 899.59 331.54 899.59 308.74C899.59 300.78 904.67 296.90 904.67 289.10C904.67 284.22 900.69 279.77 895.02 278.77C890.75 278.02 886.69 277.78 881.34 277.78ZM959.1 304.7C959.1 315.53 950.33 324.30 939.5 324.30C928.67 324.30 919.90 315.53 919.90 304.7C919.90 293.87 928.67 285.10 939.5 285.10C950.33 285.10 959.1 293.87 959.1 304.7ZM18.06 643.20L23.60 635.80C33.81 645.75 45.97 651.77 60.87 651.77C75.96 651.77 90.62 643.59 90.62 630.21C90.62 615.17 72.75 609.02 59.92 606.74C42.59 603.66 21.09 593.86 21.09 573.89C21.09 555.01 41.17 543.82 60.05 543.82C74.69 543.82 87.44 550.10 95.60 558.20L90.40 565.60C83.32 557.91 70.94 553.10 60.34 553.10C46.19 553.10 31.69 561.15 31.69 573.54C31.69 587.67 49.02 594.78 61.95 596.73C79.63 599.38 101.34 610.82 101.34 629.08C101.34 650.20 80.22 661.05 59.80 661.05C44.07 661.05 28.35 654.03 18.06 643.20ZM188.94 546.03L275.84 546.03L275.84 555.59L237.42 555.59L237.42 658.97L227.18 658.97L227.18 555.59L188.94 555.59ZM374.45 546.03L374.45 617.08C374.45 641.83 395.70 661.21 419.96 661.21C444.49 661.21 465.39 641.36 465.39 617.04L465.39 546.03L455.17 546.03L455.17 617.01C455.17 636.24 438.89 651.17 420.16 651.17C400.63 651.17 384.75 635.69 384.75 617.03L384.75 546.03L374.45 546.03ZM573.02 546.03L616.22 546.03C648.19 546.03 673.41 570.32 673.41 602.54C673.41 634.68 648.56 658.97 615.71 658.97L573.02 658.97L573.02 546.03ZM583.12 555.59L583.12 649.41L614.72 649.41C642.95 649.41 662.88 630.03 662.88 601.26C662.88 576.10 643.31 555.59 614.87 555.59L583.12 555.59ZM777.99 546.03L788.07 546.03L788.07 658.97L777.99 658.97ZM1000.21 602.52C1000.21 575.70 978.51 553.96 951.73 553.96C924.95 553.96 903.25 575.70 903.25 602.52C903.25 629.35 924.95 651.09 951.73 651.09C978.51 651.09 1000.21 629.35 1000.21 602.52ZM1010.62 602.52C1010.62 634.77 984.27 660.91 951.75 660.91C919.23 660.91 892.88 634.77 892.88 602.52C892.88 570.27 919.23 544.13 951.75 544.13C984.27 544.13 1010.62 570.27 1010.62 602.52ZM1108 643.20L1113.54 635.80C1123.75 645.75 1135.91 651.77 1150.81 651.77C1165.90 651.77 1180.56 643.59 1180.56 630.21C1180.56 615.17 1162.69 609.02 1149.86 606.74C1132.53 603.66 1111.03 593.86 1111.03 573.89C1111.03 555.01 1131.11 543.82 1149.99 543.82C1164.63 543.82 1177.38 550.10 1185.54 558.20L1180.34 565.60C1173.26 557.91 1160.88 553.10 1150.28 553.10C1136.13 553.10 1121.63 561.15 1121.63 573.54C1121.63 587.67 1138.96 594.78 1151.89 596.73C1169.57 599.38 1191.28 610.82 1191.28 629.08C1191.28 650.20 1170.16 661.05 1149.74 661.05C1134.01 661.05 1118.29 654.03 1108 643.20Z"/></symbol>
+<symbol id="word" viewBox="0 0 1191 502"><path fill="currentColor" d="M459.40 93.10L364.70 168.80C342.40 139.91 299.92 119.94 259.76 119.94C184.08 119.94 128.05 177.76 128.05 250.93C128.05 323.71 183.98 382.16 259.86 382.16C304.59 382.16 349.04 357.05 364.80 319.50L259.30 319.50L259.30 207.40L423.40 207.40L496.70 8.80L641.80 8.80L820.20 493.40L683.30 493.40L657.60 417.70L478.90 417.70L453.20 493.40L320.80 493.40C300.79 498.47 277.48 502.13 255.82 502.13C108.78 502.13 -0.11 391.04 -0.11 251.75C-0.11 106.40 113.42 0.04 256.87 0.04C336.56 0.04 418.92 36.13 459.40 93.10ZM618.6 301.8L568.1 153L517.8 301.8ZM785.40 4.40L1015.64 4.40C1089.97 4.40 1145.46 69.55 1145.46 144.85C1145.46 177.12 1131.99 212.41 1113.60 233.40C1155.82 262.76 1187.89 308.19 1187.89 367.04C1187.89 435.05 1137.33 500 1069.86 500L946.50 500C985.81 469.74 1017.08 421.72 1017.08 367.49C1017.08 289.87 958.91 224.16 878.19 224.16C846.24 224.16 809.29 238.36 785.40 255.10L785.40 4.40ZM881.34 277.78C833.06 277.78 791.70 317.62 791.70 367.61C791.70 416.20 831.01 457.78 882.46 457.78C930.77 457.78 971.85 416.58 971.85 367.15C971.85 358.02 970.99 345 960.21 345C953.25 345 945.87 349.83 938.49 349.83C915.49 349.83 899.59 331.54 899.59 308.74C899.59 300.78 904.67 296.90 904.67 289.10C904.67 284.22 900.69 279.77 895.02 278.77C890.75 278.02 886.69 277.78 881.34 277.78ZM959.1 304.7C959.1 315.53 950.33 324.30 939.5 324.30C928.67 324.30 919.90 315.53 919.90 304.7C919.90 293.87 928.67 285.10 939.5 285.10C950.33 285.10 959.1 293.87 959.1 304.7Z"/></symbol>
+<symbol id="eye" viewBox="709 220 340 340"><path fill="currentColor" fill-rule="evenodd" d="M879 224.3C962 224.3 1017 290 1017 367C1017 421 990 468 946 500C905 532 860 549 806 556C843 541 868 524 876 504.5C800 504 741 443 741 365C741 287 802 224.3 879 224.3ZM881.34 277.78C833.06 277.78 791.70 317.62 791.70 367.61C791.70 416.20 831.01 457.78 882.46 457.78C930.77 457.78 971.85 416.58 971.85 367.15C971.85 358.02 970.99 345 960.21 345C953.25 345 945.87 349.83 938.49 349.83C915.49 349.83 899.59 331.54 899.59 308.74C899.59 300.78 904.67 296.90 904.67 289.10C904.67 284.22 900.69 279.77 895.02 278.77C890.75 278.02 886.69 277.78 881.34 277.78ZM959.1 304.7C959.1 315.53 950.33 324.30 939.5 324.30C928.67 324.30 919.90 315.53 919.90 304.7C919.90 293.87 928.67 285.10 939.5 285.10C950.33 285.10 959.1 293.87 959.1 304.7Z"/></symbol>
+<path id="com" d="M879 224.3C962 224.3 1017 290 1017 367C1017 421 990 468 946 500C905 532 860 549 806 556C843 541 868 524 876 504.5C800 504 741 443 741 365C741 287 802 224.3 879 224.3Z"/><path id="len" d="M881.34 277.78C833.06 277.78 791.70 317.62 791.70 367.61C791.70 416.20 831.01 457.78 882.46 457.78C930.77 457.78 971.85 416.58 971.85 367.15C971.85 358.02 970.99 345 960.21 345C953.25 345 945.87 349.83 938.49 349.83C915.49 349.83 899.59 331.54 899.59 308.74C899.59 300.78 904.67 296.90 904.67 289.10C904.67 284.22 900.69 279.77 895.02 278.77C890.75 278.02 886.69 277.78 881.34 277.78ZM959.1 304.7C959.1 315.53 950.33 324.30 939.5 324.30C928.67 324.30 919.90 315.53 919.90 304.7C919.90 293.87 928.67 285.10 939.5 285.10C950.33 285.10 959.1 293.87 959.1 304.7Z"/>
+<clipPath id="cc"><use href="#com"/></clipPath>
+</defs></svg>
+<div id="strip" class="k"><a href="#book">Talk to GAB Studios. <b>Plan a shoot &rarr;</b></a><div><span>Photography</span><span>Film</span><span>Design</span></div></div>
+<header class="k">
+  <a href="#home" aria-label="GAB Studios, home"><svg aria-hidden="true"><use href="#word"/></svg></a>
   <nav id="nav" aria-label="Main"><a href="#services">Services</a><a href="#work">Work</a><a href="#flyers">Flyers</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <a class="btn line" href="#contact">Contact</a><a class="btn main" href="#book">Book a session</a>
   <button type="button" class="btn line" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 
 <main>
-<section class="hero" id="home" aria-label="What we do"><h1 class="sr">GAB Studios: design, photography and film</h1>
-  <div id="slides">
-    <div class="slide on" id="sl0" role="tabpanel" aria-labelledby="tab0"><div class="art"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="A film camera on a tripod in front of a glowing yellow studio light">
+<section id="home" aria-label="What we do"><h1 class="sr">GAB Studios: photography and cinematic video</h1>
+  <div id="slides" class="k">
+    <div class="slide long on" id="sl0" role="tabpanel" aria-labelledby="tab0"><div class="art"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="A film camera on a tripod in front of a glowing yellow studio light">
     <defs>
-      <radialGradient id="wall" cx=".74" cy=".44" r=".72"><stop offset="0" stop-color="#55554f"/><stop offset=".45" stop-color="#2a2a28"/><stop offset="1" stop-color="#0b0b0b"/></radialGradient>
-      <linearGradient id="disc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe169"/><stop offset="1" stop-color="#f8cc00"/></linearGradient>
-      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c29"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
+      <radialGradient id="wall" cx=".74" cy=".44" r=".72"><stop offset="0" stop-color="#55554f"/><stop offset=".45" stop-color="#2a2a28"/><stop offset="1" stop-color="#1D1D1D"/></radialGradient>
+      <linearGradient id="disc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE88A"/><stop offset="1" stop-color="#FED020"/></linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c29"/><stop offset="1" stop-color="#1D1D1D"/></linearGradient>
       <linearGradient id="beam" x1="0" y1="0" x2="1" y2=".7"><stop offset="0" stop-color="#ffffff" stop-opacity=".5"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
-      <linearGradient id="left" x1="0" x2="1"><stop offset="0" stop-color="#0b0b0b" stop-opacity=".9"/><stop offset=".55" stop-color="#0b0b0b" stop-opacity="0"/></linearGradient>
+      <linearGradient id="left" x1="0" x2="1"><stop offset="0" stop-color="#1D1D1D" stop-opacity=".9"/><stop offset=".55" stop-color="#1D1D1D" stop-opacity="0"/></linearGradient>
     </defs>
     <rect width="1600" height="900" fill="url(#wall)"/>
     <path d="M0 720Q800 655 1600 720V900H0Z" fill="url(#floor)"/>
     <circle cx="1210" cy="400" r="292" fill="url(#disc)"/>
-    <ellipse cx="1210" cy="775" rx="330" ry="34" fill="#f8cc00" opacity=".4"/>
+    <ellipse cx="1210" cy="775" rx="330" ry="34" fill="#FED020" opacity=".4"/>
     <path d="M905 150L1000 60 1600 520V760H1130Z" fill="url(#beam)"/>
     <!-- softbox -->
-    <g fill="#0b0b0b"><path d="M868 130L850 800h12L882 130Z"/><path d="M856 700L790 806h13L860 716 920 806h13Z"/><path d="M818 120L872 60 985 48 905 170Z"/></g>
+    <g fill="#1D1D1D"><path d="M868 130L850 800h12L882 130Z"/><path d="M856 700L790 806h13L860 716 920 806h13Z"/><path d="M818 120L872 60 985 48 905 170Z"/></g>
     <path d="M985 48L1010 72 922 188 905 170Z" fill="#ffffff"/>
     <!-- tripod -->
-    <g fill="#0b0b0b"><path d="M1192 500L1050 812h20L1214 540Z"/><path d="M1204 500h24l8 318h-20Z"/><path d="M1240 500L1392 812h-20L1218 540Z"/><path d="M1122 668h190v9H1122Z"/><path d="M1160 478h112l-14 34h-84Z"/><path d="M1262 492l118 62-5 10-120-56Z"/></g>
+    <g fill="#1D1D1D"><path d="M1192 500L1050 812h20L1214 540Z"/><path d="M1204 500h24l8 318h-20Z"/><path d="M1240 500L1392 812h-20L1218 540Z"/><path d="M1122 668h190v9H1122Z"/><path d="M1160 478h112l-14 34h-84Z"/><path d="M1262 492l118 62-5 10-120-56Z"/></g>
     <!-- camera -->
-    <g fill="#0b0b0b"><circle cx="1160" cy="238" r="76"/><circle cx="1300" cy="226" r="88"/><path d="M1108 310h230q14 0 14 14v142q0 14-14 14H1108q-14 0-14-14V324q0-14 14-14Z"/><path d="M1034 346h62v98h-62Z"/><path d="M944 306l92 34v110l-92 36Z"/><path d="M1350 348l64-14v54l-64 2Z"/></g>
+    <g fill="#1D1D1D"><circle cx="1160" cy="238" r="76"/><circle cx="1300" cy="226" r="88"/><path d="M1108 310h230q14 0 14 14v142q0 14-14 14H1108q-14 0-14-14V324q0-14 14-14Z"/><path d="M1034 346h62v98h-62Z"/><path d="M944 306l92 34v110l-92 36Z"/><path d="M1350 348l64-14v54l-64 2Z"/></g>
     <g fill="#33332f"><circle cx="1160" cy="238" r="50"/><circle cx="1300" cy="226" r="60"/><path d="M1120 336h122v118H1120Z"/></g>
-    <g fill="#0b0b0b"><circle cx="1160" cy="238" r="17"/><circle cx="1300" cy="226" r="20"/><circle cx="1160" cy="207" r="9"/><circle cx="1133" cy="254" r="9"/><circle cx="1187" cy="254" r="9"/><circle cx="1300" cy="187" r="11"/><circle cx="1266" cy="246" r="11"/><circle cx="1334" cy="246" r="11"/><circle cx="1181" cy="395" r="38"/></g>
+    <g fill="#1D1D1D"><circle cx="1160" cy="238" r="17"/><circle cx="1300" cy="226" r="20"/><circle cx="1160" cy="207" r="9"/><circle cx="1133" cy="254" r="9"/><circle cx="1187" cy="254" r="9"/><circle cx="1300" cy="187" r="11"/><circle cx="1266" cy="246" r="11"/><circle cx="1334" cy="246" r="11"/><circle cx="1181" cy="395" r="38"/></g>
     <g fill="none" stroke="#fff3b8" stroke-width="5" stroke-linecap="round"><path d="M1087 222A76 76 0 0 1 1146 164"/><path d="M1222 186A88 88 0 0 1 1290 139"/><path d="M1108 312H1228"/><path d="M945 308l88 33"/><path d="M1038 348h52"/></g>
     <circle cx="1300" cy="352" r="8" fill="#ffffff"/>
     <path d="M1262 372h66M1262 392h66M1262 412h44" stroke="#6b6b64" stroke-width="7"/>
-    <path d="M1335 470C1420 560 1330 720 1470 800S1600 850 1600 850" fill="none" stroke="#0b0b0b" stroke-width="8"/>
+    <path d="M1335 470C1420 560 1330 720 1470 800S1600 850 1600 850" fill="none" stroke="#1D1D1D" stroke-width="8"/>
     <rect width="1600" height="900" fill="url(#left)"/>
   </svg></div><div class="copy"><p class="kind">Film</p><h2 class="two">Your story, shot and cut <span>to be watched.</span></h2><p>Promo films, music videos and event coverage, from first idea to final cut.</p><div class="row"><button type="button" class="btn main" data-s="Film" data-n="A film">Plan a film</button><a class="btn line" href="#work">See the work</a></div></div></div>
-    <div class="slide" id="sl1" role="tabpanel" aria-labelledby="tab1"><div class="art" id="p-art"></div><div class="copy"><p class="kind">Photography</p><h2 class="two">Pictures with presence. <span>People will look twice.</span></h2><p>Portraits, products and events, lit and directed in the studio or on location.</p><div class="row"><button type="button" class="btn main" data-s="Photography" data-n="A photo shoot">Book a shoot</button><a class="btn line" href="#work">See the work</a></div></div></div>
-    <div class="slide" id="sl2" role="tabpanel" aria-labelledby="tab2"><div class="art"><svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A design desk with a screen, a camera and a lamp">
-      <rect width="800" height="520" fill="#f8cc00"/><path d="M0 410h800v110H0Z" fill="#0b0b0b"/>
-      <path d="M640 96L770 410H430Z" fill="#ffe169"/>
-      <path d="M190 92h330q12 0 12 12v212q0 12-12 12H190q-12 0-12-12V104q0-12 12-12Z" fill="#0b0b0b"/><path d="M194 108h322v190H194Z" fill="#fff"/>
+    <div class="slide long" id="sl1" role="tabpanel" aria-labelledby="tab1"><div class="art" id="p-art"></div><div class="copy"><p class="kind">Photography</p><h2 class="two">Pictures with presence. <span>People will look twice.</span></h2><p>Portraits, products and events, lit and directed in the studio or on location.</p><div class="row"><button type="button" class="btn main" data-s="Photography" data-n="A photo shoot">Book a shoot</button><a class="btn line" href="#work">See the work</a></div></div></div>
+    <div class="slide long" id="sl2" role="tabpanel" aria-labelledby="tab2"><div class="art"><svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A design desk with a screen, a camera and a lamp">
+      <rect width="800" height="520" fill="#FED020"/><path d="M0 410h800v110H0Z" fill="#1D1D1D"/>
+      <path d="M640 96L770 410H430Z" fill="#FFE88A"/>
+      <path d="M190 92h330q12 0 12 12v212q0 12-12 12H190q-12 0-12-12V104q0-12 12-12Z" fill="#1D1D1D"/><path d="M194 108h322v190H194Z" fill="#fff"/>
       <path d="M326 328h58l12 70h44v12H270v-12h44Z" fill="#2a2a28"/>
-      <path d="M194 298V250q80-70 160-10t162-30v88Z" fill="#3d3d3a"/><circle cx="440" cy="162" r="28" fill="#f8cc00"/>
-      <path d="M216 130h92v12h-92ZM216 152h60v9h-60Z" fill="#0b0b0b"/>
-      <path d="M560 310h34l10-18h52l10 18h36q10 0 10 10v80q0 10-10 10H560q-10 0-10-10v-80q0-10 10-10Z" fill="#0b0b0b"/><circle cx="630" cy="358" r="37" fill="#fff"/><circle cx="630" cy="358" r="28" fill="#2a2a28"/><circle cx="640" cy="347" r="8" fill="#fff"/><path d="M564 322h22v9h-22Z" fill="#f8cc00"/>
-      <path d="M748 410V250L648 84" fill="none" stroke="#0b0b0b" stroke-width="10" stroke-linejoin="round"/><path d="M610 108q4-52 56-56l28 34-66 48Z" fill="#0b0b0b"/><path d="M712 400h72v10h-72Z" fill="#0b0b0b"/>
-      <path d="M64 330h68v80H64Z" fill="#fff"/><path d="M76 330L62 238h9l17 92ZM98 330V222h9v108ZM116 330l18-84 9 2-17 82Z" fill="#0b0b0b"/>
+      <path d="M194 298V250q80-70 160-10t162-30v88Z" fill="#3d3d3a"/><circle cx="440" cy="162" r="28" fill="#FED020"/>
+      <path d="M216 130h92v12h-92ZM216 152h60v9h-60Z" fill="#1D1D1D"/>
+      <path d="M560 310h34l10-18h52l10 18h36q10 0 10 10v80q0 10-10 10H560q-10 0-10-10v-80q0-10 10-10Z" fill="#1D1D1D"/><circle cx="630" cy="358" r="37" fill="#fff"/><circle cx="630" cy="358" r="28" fill="#2a2a28"/><circle cx="640" cy="347" r="8" fill="#fff"/><path d="M564 322h22v9h-22Z" fill="#FED020"/>
+      <path d="M748 410V250L648 84" fill="none" stroke="#1D1D1D" stroke-width="10" stroke-linejoin="round"/><path d="M610 108q4-52 56-56l28 34-66 48Z" fill="#1D1D1D"/><path d="M712 400h72v10h-72Z" fill="#1D1D1D"/>
+      <path d="M64 330h68v80H64Z" fill="#fff"/><path d="M76 330L62 238h9l17 92ZM98 330V222h9v108ZM116 330l18-84 9 2-17 82Z" fill="#1D1D1D"/>
       <path d="M212 440h230l26 34H186Z" fill="#3d3d3a"/><path d="M500 458q0-14 18-14t18 14v14q0 12-18 12t-18-12Z" fill="#fff"/>
     </svg></div><div class="copy"><p class="kind">Design</p><h2 class="two">Look like the business <span>you want to be.</span></h2><p>Logos, flyers, packaging and social graphics that hold together wherever they appear.</p><div class="row"><button type="button" class="btn main" data-s="Design" data-n="Design work">Start a design</button><a class="btn line" href="#flyers">See flyers</a></div></div></div>
   </div>
-  <div id="tabs"><div role="tablist" aria-label="Services"><button type="button" role="tab" id="tab0" aria-controls="sl0">Film</button><button type="button" role="tab" id="tab1" aria-controls="sl1">Photography</button><button type="button" role="tab" id="tab2" aria-controls="sl2">Design</button></div><button type="button" id="play">Pause</button></div>
+  <div id="tabs" class="k"><div role="tablist" aria-label="Opening banner"><button type="button" role="tab" id="tab0" aria-controls="sl0"><small>01</small>Film</button><button type="button" role="tab" id="tab1" aria-controls="sl1"><small>02</small>Photography</button><button type="button" role="tab" id="tab2" aria-controls="sl2"><small>03</small>Design</button></div><button type="button" id="play">Pause</button></div>
 </section>
 
-<form id="quick"><div class="in"><h2>Plan your session</h2>
-  <div><label for="q-service">Service</label><select id="q-service"><option>Design</option><option selected>Photography</option><option>Film</option><option>A mix</option></select></div>
+<form id="quick" class="k"><div class="in"><h2>Plan your session</h2>
+  <div><label for="q-service">Service</label><select id="q-service"><option selected>Photography</option><option>Film</option><option>Design</option><option>A mix</option></select></div>
   <div><label for="q-day">Date</label><input type="date" id="q-day" required></div>
   <button class="btn main">Continue</button></div></form>
 
-<section class="band" id="services"><div class="in">
+<section class="band k" id="services"><div class="in">
   <div class="top"><h2>What do you need today?</h2><p>Pick one and we'll start your request with it filled in.</p></div>
   <div id="needs"></div>
 </div></section>
 
-<section class="band alt" id="work"><div class="in">
+<section class="band k alt" id="work"><div class="in">
   <div class="top"><h2 class="two">See the work. <span>Picture yours.</span></h2>
-    <div class="row filters" role="group" aria-label="Filter work"><button type="button" class="btn line" aria-pressed="true">All</button><button type="button" class="btn line" aria-pressed="false">Design</button><button type="button" class="btn line" aria-pressed="false">Photo</button><button type="button" class="btn line" aria-pressed="false">Film</button></div></div>
+    <div class="row filters" role="group" aria-label="Filter work"><button type="button" class="btn line" aria-pressed="true">All</button><button type="button" class="btn line" aria-pressed="false">Photo</button><button type="button" class="btn line" aria-pressed="false">Film</button><button type="button" class="btn line" aria-pressed="false">Design</button></div></div>
   <div id="grid"></div>
-  <p class="note">Sample projects with illustrated stand-ins, until the studio's own work is added.</p>
+  <p class="note">Sample projects with drawn stand-ins, until the studio's own work is added.</p>
 </div></section>
 
-<section class="band"><div class="in">
-  <div class="top"><h2 class="two">One studio for <span>your whole brand.</span></h2><p>From the logo to the launch film, made by people who know how it should all look.</p></div>
+<section class="band k"><div class="in">
+  <div class="top"><h2 class="two">One studio, <span>start to finish.</span></h2><p>Clear plans, plain words and no surprises on the day.</p></div>
   <div class="trio">
-    <div class="card"><h3>Design</h3><p>The look people remember you by.</p><ul><li><button type="button" class="pick" data-s="Design">Logos and brand identity</button></li><li><button type="button" class="pick" data-s="Design">Posters, print and packaging</button></li><li><button type="button" class="pick" data-s="Design">Social and web graphics</button></li></ul></div>
-    <div class="card"><h3>Photography</h3><p>Lit, directed and edited with care.</p><ul><li><button type="button" class="pick" data-s="Photography">Portraits and headshots</button></li><li><button type="button" class="pick" data-s="Photography">Products and campaigns</button></li><li><button type="button" class="pick" data-s="Photography">Event photography</button></li></ul></div>
-    <div class="card"><h3>Film</h3><p>Short pieces people watch to the end.</p><ul><li><button type="button" class="pick" data-s="Film">Brand and promo films</button></li><li><button type="button" class="pick" data-s="Film">Music videos</button></li><li><button type="button" class="pick" data-s="Film">Editing and colour</button></li></ul></div>
+    <div class="card"><h3>Photography</h3><p>One clear light, real shadows, honest skin tones.</p><ul><li><button type="button" class="pick" data-s="Photography">Portraits and headshots</button></li><li><button type="button" class="pick" data-s="Photography">Weddings and events</button></li><li><button type="button" class="pick" data-s="Photography">Products and campaigns</button></li></ul></div>
+    <div class="card"><h3>Film</h3><p>Open wide, move close, then hold.</p><ul><li><button type="button" class="pick" data-s="Film">Company and promo films</button></li><li><button type="button" class="pick" data-s="Film">Music videos</button></li><li><button type="button" class="pick" data-s="Film">Editing and colour</button></li></ul></div>
+    <div class="card"><h3>Design</h3><p>The words and shapes around the pictures.</p><ul><li><button type="button" class="pick" data-s="Design">Flyers and posters</button></li><li><button type="button" class="pick" data-s="Design">Logos and brand identity</button></li><li><button type="button" class="pick" data-s="Design">Social and web graphics</button></li></ul></div>
   </div>
-  <div class="ask"><div><h3>Need more than one of these?</h3><p>Tell us the goal and we'll suggest the right mix.</p></div><button type="button" class="btn dark" data-s="A mix" data-n="A mix of services">Plan a mix</button></div>
+  <div class="ask y"><div><h3>Need more than one of these?</h3><p>Tell us what it's for and we'll suggest the right mix.</p></div><button type="button" class="btn main" data-s="A mix" data-n="A mix of services">Plan a mix</button></div>
   <p class="note">Draft service list. Prices have not been set yet.</p>
 </div></section>
 
-<section class="band alt"><div class="in">
+<section class="band k alt"><div class="in">
   <div class="top"><h2>Featured project</h2><a class="btn line" href="#work">All work</a></div>
   <div class="card case"><div id="c-art"></div><div><p class="soft" id="c-kind"></p><h3 id="c-title"></h3><p id="c-text"></p>
     <dl><div><dt>Challenge</dt><dd id="c-1"></dd></div><div><dt>Solution</dt><dd id="c-2"></dd></div><div><dt>Outcome</dt><dd id="c-3"></dd></div></dl>
@@ -323,40 +336,39 @@ dialog .row{margin-top:20px}
   <p class="note">Sample story showing the layout, until a real project is added.</p>
 </div></section>
 
-<section class="band" id="flyers"><div class="in">
+<section class="band k" id="flyers"><div class="in">
   <div class="top"><h2>Flyers and posters</h2><div class="row"><button type="button" class="btn line" id="back">Previous</button><button type="button" class="btn line" id="fwd">Next</button></div></div>
   <div id="reel" tabindex="0" role="region" aria-label="Flyers, scroll sideways"></div>
   <p class="note" style="margin-top:0">Sample flyers for made-up businesses, until real ones are added.</p>
 </div></section>
 
-<section class="band alt"><div class="in">
+<section class="band k alt"><div class="in">
   <h2 class="two">Clear from first message <span>to finished files.</span></h2>
   <ol class="steps">
-    <li><b>Tell us what you need</b><span>Send your idea, your date and any examples you like.</span></li>
+    <li><b>Tell us what it's for</b><span>Send your idea, your date and any examples you like.</span></li>
     <li><b>Agree the plan and price</b><span>We talk it through and settle both before work starts.</span></li>
-    <li><b>We design, shoot or film</b><span>In the studio or on location.</span></li>
+    <li><b>We shoot, film or design</b><span>In the studio or on location.</span></li>
     <li><b>Review and receive</b><span>You look it over, then get the finished files.</span></li>
   </ol>
   <p class="note">Draft steps, to be confirmed by the studio.</p>
 </div></section>
 
-<section class="band" id="about"><div class="in story">
-  <div><h2>Your brand, pictures and film from one studio</h2>
-    <p class="soft">GAB Studios designs the look, shoots the pictures and cuts the film, so everything you put out belongs together.</p>
-    <p class="note">Draft introduction, until the studio adds its own story.</p>
-    <div class="row"><a class="btn line" href="#contact">Get in touch</a></div></div>
-  <div class="panel"><img src="assets/logo-white.png" alt="" width="1198" height="667"></div>
+<section class="band k" id="about"><div class="in story">
+  <div><h2 class="two">To gab <span>is to talk.</span></h2>
+    <p>GAB began as initials. It is also a word, and it describes what we want a picture to do. We make high-quality photography and cinematic video with feeling in the work and order in the job.</p>
+    <div class="who"><div><h3>For individuals</h3><p>You're marking something that matters to you. If you've never hired a photographer, we'll explain how it works.</p></div><div><h3>For companies</h3><p>You need to be understood quickly. We start with who is watching and what they should take away.</p></div></div></div>
+  <div class="panel"><svg viewBox="735 218 288 344" aria-hidden="true"><use href="#com" fill="#1D1D1D"/><g class="look"><use href="#len" fill="#FED020"/></g></svg></div>
 </div></section>
 
-<section class="band alt book" id="book"><div class="in">
+<section class="band k alt book" id="book"><div class="in">
   <div><h2 id="b-head" class="two" tabindex="-1">Book a session. <span>Bring the idea.</span></h2><p class="soft" style="margin-top:18px">Choose what you need and when. We'll turn it into a message you can send to the studio. Your date is confirmed once the studio replies.</p></div>
   <div>
-    <p id="picked" role="status" hidden></p>
+    <p id="picked" class="y" role="status" hidden></p>
     <form id="form" class="card">
       <fieldset class="full"><legend>What do you need?</legend><div class="chips">
-        <label><input type="radio" name="service" id="s-design" value="Design" required><span>Design</span></label>
-        <label><input type="radio" name="service" id="s-photo" value="Photography" checked><span>Photography</span></label>
+        <label><input type="radio" name="service" id="s-photo" value="Photography" checked required><span>Photography</span></label>
         <label><input type="radio" name="service" id="s-film" value="Film"><span>Film</span></label>
+        <label><input type="radio" name="service" id="s-design" value="Design"><span>Design</span></label>
         <label><input type="radio" name="service" id="s-mix" value="A mix"><span>A mix</span></label></div></fieldset>
       <div class="full"><label for="day">Preferred date</label><input type="date" id="day" name="day" required></div>
       <fieldset class="full"><legend>Time of day</legend><div class="chips">
@@ -374,8 +386,8 @@ dialog .row{margin-top:20px}
   </div>
 </div></section>
 
-<section class="band contact" id="contact"><div class="in">
-  <div><h2>Tell us what you need. We'll make it look good.</h2><div class="row"><a class="btn dark" id="k-wa" hidden>WhatsApp us</a><a class="btn dark" href="#book">Book a session</a></div></div>
+<section class="band y contact" id="contact"><div class="in">
+  <div><h2>What would you like to say?</h2><div class="row"><a class="btn main" id="k-wa" hidden>WhatsApp us</a><a class="btn main" href="#book">Book a session</a></div></div>
   <div><dl>
     <div><dt>Email</dt><dd><a id="c-mail"></a></dd></div>
     <div><dt>Phone</dt><dd><a id="c-tel"></a></dd></div>
@@ -385,16 +397,16 @@ dialog .row{margin-top:20px}
 </div></section>
 </main>
 
-<footer><div class="in">
-  <div><a href="#home"><img src="assets/logo-yellow.png" alt="GAB Studios, back to top" width="1198" height="667"></a><p class="soft">Design, photography and film, all under one roof.</p></div>
+<footer class="k"><div class="in">
+  <div><a href="#home" aria-label="GAB Studios, back to top"><svg aria-hidden="true"><use href="#logo"/></svg></a><p style="font:800 24px/1.1 var(--head)">Pictures that talk.</p></div>
   <div><h3>Explore</h3><ul><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#flyers">Flyers</a></li><li><a href="#about">About</a></li></ul></div>
   <div><h3>Start a project</h3><ul><li><a href="#book">Book a session</a></li><li><a href="#contact">Contact</a></li></ul></div>
   </div><p class="note" style="max-width:1240px;margin:30px auto 0">&copy; <span id="yr"></span> GAB Studios</p></footer>
 
-<a class="btn" id="help" href="#book">Need help?</a>
-<nav id="bar" aria-label="Quick actions"><a class="btn line" id="b-call" hidden>Call</a><a class="btn line" id="b-wa" hidden>WhatsApp</a><a class="btn line" id="b-work" href="#work">See the work</a><a class="btn main" href="#book">Book</a></nav>
+<a class="btn k" id="help" href="#book">Need help?</a>
+<nav id="bar" class="k" aria-label="Quick actions"><a class="btn line" id="b-call" hidden>Call</a><a class="btn line" id="b-wa" hidden>WhatsApp</a><a class="btn line" id="b-work" href="#work">See the work</a><a class="btn main" href="#book">Book</a></nav>
 
-<dialog id="view" aria-labelledby="v-title"><div id="v-art"></div><div class="txt"><h3 id="v-title"></h3><p class="soft" id="v-text"></p>
+<dialog id="view" class="k" aria-labelledby="v-title"><div id="v-art"></div><div class="txt"><h3 id="v-title"></h3><p class="soft" id="v-text"></p>
   <div class="row"><a class="btn main" id="watch" hidden>Watch the film</a><button type="button" class="btn line" id="prev">Previous</button><button type="button" class="btn line" id="next">Next</button><button type="button" class="btn main" id="shut">Close</button></div></div></dialog>
 
 <script>
@@ -404,41 +416,51 @@ dialog .row{margin-top:20px}
    phoneReady: change to true once phone is the real number, to show the Call button on phones. */
 const studio={whatsapp:'',phoneReady:false,email:'hello@example.com',phone:'555 0142',instagram:'Handle to be added',place:'Address to be added'};
 
+/* Drawn scenes from the brand guidelines, standing in for real pictures */
+const Y='#FED020',K='#1D1D1D',W='#fff',T='#DDA200';
+const portrait=`<rect width="276" height="336" fill="${Y}"/><circle cx="205" cy="70" r="46" fill="#FFE88A"/><path d="M30 336C34 246 78 214 136 212C196 214 236 246 242 336Z" fill="${W}"/><path d="M30 336C34 246 78 214 130 212C104 250 98 290 100 336Z" fill="#D9D2C0"/><path d="M112 176H162V216C158 236 118 236 112 216Z" fill="#6E4029"/><circle cx="136" cy="104" r="66" fill="${K}"/><path d="M96 118C96 78 178 78 178 118C178 160 160 192 137 192C114 192 96 160 96 118Z" fill="#8E5637"/><path d="M96 118C96 92 120 86 134 88C112 110 112 160 132 192C112 190 96 158 96 118Z" fill="#6E4029"/><path d="M111 128Q119 121 127 128M147 128Q155 121 163 128" stroke="${K}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M124 160Q140 174 154 158Q140 163 124 160Z" fill="${W}"/>`;
+const desk=`<rect width="276" height="336" fill="#E9E3D4"/><path d="M150 0H276V180H150Z" fill="${W}"/><path d="M192 0V180M150 70H276" stroke="#CFC7B4" stroke-width="5"/><circle cx="100" cy="92" r="27" fill="#5B3524"/><path d="M73 88C72 54 128 54 127 88C112 78 92 76 73 88Z" fill="${K}"/><path d="M50 210C50 150 70 126 100 126C132 126 148 150 150 210Z" fill="${K}"/><path d="M132 150L186 176L180 190L124 176Z" fill="${K}"/><circle cx="188" cy="184" r="9" fill="#5B3524"/><path d="M0 206H276V336H0Z" fill="${T}"/><path d="M0 206H276V222H0Z" fill="${Y}"/><path d="M176 146H250L242 206H168Z" fill="${K}"/><path d="M30 206L40 186H84L80 206Z" fill="${W}"/>`;
+const couple=`<rect width="276" height="336" fill="${T}"/><circle cx="196" cy="96" r="72" fill="${Y}"/><path d="M0 226Q140 190 276 230V336H0Z" fill="${K}"/><path d="M84 250C80 180 92 146 116 144C140 146 146 180 142 250Z" fill="#3B3B3B"/><circle cx="118" cy="118" r="22" fill="#6E4029"/><path d="M96 114C96 88 140 88 140 112Z" fill="${K}"/><path d="M128 254C140 200 138 160 160 156C184 160 186 206 210 254Z" fill="${W}"/><path d="M128 254C140 200 138 160 158 156C150 196 154 230 156 254Z" fill="#DCD5C4"/><circle cx="158" cy="130" r="20" fill="#8E5637"/><path d="M142 122C146 102 184 100 180 134C182 150 188 160 194 176C176 168 172 146 168 124Z" fill="${K}"/>`;
+const bare=s=>s.replace(/^<rect[^>]*>/,""),ground="M0 226Q140 190 276 230V336H0Z";
+/* Picture on the Photography slide */
+const profile=`<rect width="800" height="500" fill="#55554f"/><circle cx="470" cy="210" r="210" fill="#FED020"/><path d="M210 500q10-110 130-136l20-60h110l14 60q120 24 136 136Z" fill="#1D1D1D"/><path d="M330 190q0-112 102-112 96 0 98 106 0 60-28 96-20 44-74 44-30 0-40-26l-38-4q-12-2-8-20l-6-18-20-8q-8-4 0-16Z" fill="#1D1D1D"/><path d="M332 180q4-102 100-102" fill="none" stroke="#fff3b8" stroke-width="6" stroke-linecap="round"/><path d="M330 196l-16 30q-8 12 0 16l20 8 6 18q-4 18 8 20l38 4" fill="none" stroke="#fff3b8" stroke-width="5" stroke-linejoin="round"/>`;
+
 /* For a film, add film:"https://youtu.be/..." to its line and a Watch button appears. */
 /* To use a real picture, set art to: '<img src="photo.jpg" alt="">' */
 const work=[
- {t:'Night Market',k:'Design',wide:1,d:'A poster series for an after-dark food market.',art:`<rect width="800" height="500" fill="#1f1f1e"/><path d="M0 410h800v90H0Z" fill="#161615"/><g><path d="M112 72h172v270H112Z" fill="#0b0b0b" opacity=".5"/><path d="M100 60h172v270H100Z" fill="#f8cc00"/><circle cx="186" cy="165" r="62" fill="#ffffff"/><path d="M100 250q86-60 172 0v80H100Z" fill="#3d3d3a"/></g><g><path d="M326 52h172v310H326Z" fill="#0b0b0b" opacity=".5"/><path d="M314 40h172v310H314Z" fill="#ffffff"/><path d="M340 180h120q0 70-60 70t-60-70Z" fill="#f8cc00"/><path d="M372 160q-16-24 0-46t0-44M404 160q-16-24 0-46t0-44M436 160q-16-24 0-46t0-44" fill="none" stroke="#3d3d3a" stroke-width="8" stroke-linecap="round"/><path d="M340 290h120v10H340ZM340 312h76v10h-76Z" fill="#3d3d3a"/></g><g><path d="M540 72h172v270H540Z" fill="#0b0b0b" opacity=".5"/><path d="M528 60h172v270H528Z" fill="#3d3d3a"/><path d="M528 100q86 60 172 0" fill="none" stroke="#ffffff" stroke-width="4"/><g fill="#ffe169"><ellipse cx="566" cy="150" rx="22" ry="28"/><ellipse cx="614" cy="164" rx="22" ry="28"/><ellipse cx="662" cy="150" rx="22" ry="28"/></g><path d="M552 270h124v12H552Z" fill="#ffffff"/></g>`},
- {t:'Profile in Yellow',k:'Photo',d:'Studio portraits lit from a single side.',art:`<rect width="800" height="500" fill="#55554f"/><circle cx="470" cy="210" r="210" fill="#f8cc00"/><path d="M210 500q10-110 130-136l20-60h110l14 60q120 24 136 136Z" fill="#0b0b0b"/><path d="M330 190q0-112 102-112 96 0 98 106 0 60-28 96-20 44-74 44-30 0-40-26l-38-4q-12-2-8-20l-6-18-20-8q-8-4 0-16Z" fill="#0b0b0b"/><path d="M332 180q4-102 100-102" fill="none" stroke="#fff3b8" stroke-width="6" stroke-linecap="round"/><path d="M330 196l-16 30q-8 12 0 16l20 8 6 18q-4 18 8 20l38 4" fill="none" stroke="#fff3b8" stroke-width="5" stroke-linejoin="round"/>`},
- {t:'Last Exit',k:'Film',d:'A short road film shot between dusk and dark.',art:`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f1f1e"/><stop offset="1" stop-color="#f8cc00"/></linearGradient></defs><rect width="800" height="500" fill="url(#sk)"/><circle cx="400" cy="268" r="62" fill="#ffffff"/><path d="M0 250q120-60 230 0t220 0 350-20v270H0Z" fill="#2a2a28"/><path d="M0 300h800v200H0Z" fill="#161615"/><path d="M385 300h30l230 200H155Z" fill="#333331"/><path d="M397 312h6l3 24h-12ZM393 356h14l5 40h-24ZM386 420h28l8 80h-44Z" fill="#ffffff"/><path d="M0 0h800v46H0ZM0 454h800v46H0Z" fill="#050505"/>`},
- {t:'Low Tide',k:'Design',d:'Sleeve and label design for a vinyl release.',art:`<rect width="800" height="500" fill="#f8cc00"/><circle cx="500" cy="262" r="172" fill="#2a2a28" opacity=".5"/><circle cx="490" cy="250" r="170" fill="#0b0b0b"/><g fill="none" stroke="#3a3a38" stroke-width="3"><circle cx="490" cy="250" r="145"/><circle cx="490" cy="250" r="120"/><circle cx="490" cy="250" r="95"/></g><circle cx="490" cy="250" r="56" fill="#ffe169"/><circle cx="490" cy="250" r="8" fill="#0b0b0b"/><path d="M162 92h340v340H162Z" fill="#2a2a28" opacity=".5"/><path d="M150 80h340v340H150Z" fill="#ffffff"/><circle cx="320" cy="210" r="70" fill="#f8cc00"/><path d="M150 250q85-40 170 0t170 0v170H150Z" fill="#3d3d3a"/><path d="M150 310q85-40 170 0t170 0v110H150Z" fill="#1f1f1e"/>`},
- {t:'Table Study',k:'Photo',d:'Still life for a ceramics collection.',art:`<rect width="800" height="500" fill="#2a2a28"/><path d="M470 0h330v360H300Z" fill="#3d3d3a"/><path d="M0 350h800v150H0Z" fill="#161615"/><path d="M230 408h460l-60 22H260Z" fill="#0b0b0b"/><path d="M290 130h50v60q60 40 60 120 0 100-85 100t-85-100q0-80 60-120Z" fill="#ffffff"/><path d="M290 130v60q-60 40-60 120 0 100 85 100-50-30-45-110 0-70 45-110v-60Z" fill="#c9c9c2"/><path d="M430 320h170q0 92-85 92t-85-92Z" fill="#f8cc00"/><path d="M430 320h50q0 70 35 92-85 0-85-92Z" fill="#b39300"/><ellipse cx="515" cy="320" rx="85" ry="13" fill="#3d3d3a"/>`},
- {t:'One Take',k:'Film',wide:1,d:'A live performance captured in a single shot.',art:`<rect width="800" height="500" fill="#161615"/><path d="M190 0h50l190 420H60ZM560 0h50l130 420H370Z" fill="#f8cc00" opacity=".55"/><path d="M385 0h30l130 420H255Z" fill="#fff3b8" opacity=".6"/><path d="M0 400h800v100H0Z" fill="#0b0b0b"/><ellipse cx="400" cy="408" rx="150" ry="16" fill="#ffe169"/><g fill="#0b0b0b"><circle cx="400" cy="206" r="25"/><path d="M372 238h56l8 84 18 86h-28l-26-76-26 76h-28l18-86Z"/><path d="M374 240l-46 32 34 22 8-12-18-10 30-16Z"/><path d="M426 240l54-58 10 9-56 76Z"/></g><path d="M0 500v-38q20-34 44-6 22-40 50 0 26-34 52 2 24-42 54 0 28-32 50 2 30-40 56 0 26-30 50 0 30-42 56 0 24-32 52 0 28-40 54 0 26-34 52 0 28-42 56 0 24-32 50 0 30-36 54 4 24-34 70 0v36Z" fill="#050505"/>`}];
+ {t:'Side Light',k:'Photo',d:'A studio portrait lit from a single side.',art:`<rect width="800" height="500" fill="${Y}"/><g transform="translate(190 -8) scale(1.52)">${bare(portrait)}</g>`},
+ {t:'The Morning Shift',k:'Film',d:'A short company film about the people at the desk.',art:`<g transform="translate(0 -130) scale(2.9)">${desk}</g>`},
+ {t:'Night Market',k:'Design',wide:1,d:'A poster series for an after-dark food market.',art:`<rect width="800" height="500" fill="#2b2b2b"/><path d="M0 410h800v90H0Z" fill="#161615"/><g><path d="M112 72h172v270H112Z" fill="#1D1D1D" opacity=".5"/><path d="M100 60h172v270H100Z" fill="#FED020"/><circle cx="186" cy="165" r="62" fill="#ffffff"/><path d="M100 250q86-60 172 0v80H100Z" fill="#3d3d3a"/></g><g><path d="M326 52h172v310H326Z" fill="#1D1D1D" opacity=".5"/><path d="M314 40h172v310H314Z" fill="#ffffff"/><path d="M340 180h120q0 70-60 70t-60-70Z" fill="#FED020"/><path d="M372 160q-16-24 0-46t0-44M404 160q-16-24 0-46t0-44M436 160q-16-24 0-46t0-44" fill="none" stroke="#3d3d3a" stroke-width="8" stroke-linecap="round"/><path d="M340 290h120v10H340ZM340 312h76v10h-76Z" fill="#3d3d3a"/></g><g><path d="M540 72h172v270H540Z" fill="#1D1D1D" opacity=".5"/><path d="M528 60h172v270H528Z" fill="#3d3d3a"/><path d="M528 100q86 60 172 0" fill="none" stroke="#ffffff" stroke-width="4"/><g fill="#FFE88A"><ellipse cx="566" cy="150" rx="22" ry="28"/><ellipse cx="614" cy="164" rx="22" ry="28"/><ellipse cx="662" cy="150" rx="22" ry="28"/></g><path d="M552 270h124v12H552Z" fill="#ffffff"/></g>`},
+ {t:'First Dance',k:'Photo',d:'A wedding, photographed from getting ready to last song.',art:`<rect width="800" height="500" fill="${T}"/><g transform="translate(190 -8) scale(1.52)">${bare(couple).replace(ground,"M-130 236Q-60 240 0 226Q140 190 276 230Q340 246 410 236V340H-130Z")}</g>`},
+ {t:'One Take',k:'Film',wide:1,d:'A live performance captured in a single shot.',art:`<rect width="800" height="500" fill="#161615"/><path d="M190 0h50l190 420H60ZM560 0h50l130 420H370Z" fill="#FED020" opacity=".55"/><path d="M385 0h30l130 420H255Z" fill="#fff3b8" opacity=".6"/><path d="M0 400h800v100H0Z" fill="#1D1D1D"/><ellipse cx="400" cy="408" rx="150" ry="16" fill="#FFE88A"/><g fill="#1D1D1D"><circle cx="400" cy="206" r="25"/><path d="M372 238h56l8 84 18 86h-28l-26-76-26 76h-28l18-86Z"/><path d="M374 240l-46 32 34 22 8-12-18-10 30-16Z"/><path d="M426 240l54-58 10 9-56 76Z"/></g><path d="M0 500v-38q20-34 44-6 22-40 50 0 26-34 52 2 24-42 54 0 28-32 50 2 30-40 56 0 26-30 50 0 30-42 56 0 24-32 52 0 28-40 54 0 26-34 52 0 28-42 56 0 24-32 50 0 30-36 54 4 24-34 70 0v36Z" fill="#050505"/>`},
+ {t:'Low Tide',k:'Design',d:'Sleeve and label design for a vinyl release.',art:`<rect width="800" height="500" fill="#FED020"/><circle cx="500" cy="262" r="172" fill="#2a2a28" opacity=".5"/><circle cx="490" cy="250" r="170" fill="#1D1D1D"/><g fill="none" stroke="#3a3a38" stroke-width="3"><circle cx="490" cy="250" r="145"/><circle cx="490" cy="250" r="120"/><circle cx="490" cy="250" r="95"/></g><circle cx="490" cy="250" r="56" fill="#FFE88A"/><circle cx="490" cy="250" r="8" fill="#1D1D1D"/><path d="M162 92h340v340H162Z" fill="#2a2a28" opacity=".5"/><path d="M150 80h340v340H150Z" fill="#ffffff"/><circle cx="320" cy="210" r="70" fill="#FED020"/><path d="M150 250q85-40 170 0t170 0v170H150Z" fill="#3d3d3a"/><path d="M150 310q85-40 170 0t170 0v110H150Z" fill="#2b2b2b"/>`},
+];
 
 /* Featured project: the title must match one in the list above */
-const story={t:"Night Market",who:"Sample client",c:["A new market needed to stand out on busy streets after dark.","Three bold posters sharing one palette and one simple idea each.","A set that reads from across the road and works on social too."]};
+const story={t:"The Morning Shift",who:"Sample client",c:["New customers couldn't see who was behind the service.","One day of filming with the team, at their own desks.","A short film for the website, with cuts for social."]};
 
 const flyers=[
- {t:"Bakery opening",a:`<rect width="400" height="500" fill="#f8cc00"/><text x="30" y="82" font-size="54">FRESH</text><text x="30" y="136" font-size="54">BREAD</text><path d="M0 410h400v90H0Z" fill="#0b0b0b"/><path d="M50 340q0-120 150-120t150 120q0 50-50 50H100q-50 0-50-50Z" fill="#b39300"/><path d="M50 326q10-106 150-106t150 106q-60-50-150-50T50 326Z" fill="#fff3b8"/><path d="M130 250l26 46M190 238l18 50M252 246l10 46" stroke="#b39300" stroke-width="9" stroke-linecap="round"/><text x="30" y="466" font-size="25" fill="#fff">Opening Saturday</text>`},
- {t:"Live concert",a:`<rect width="400" height="500" fill="#0b0b0b"/><path d="M60 0h50l130 400H-40ZM290 0h50l100 400H160Z" fill="#f8cc00" opacity=".5"/><path d="M176 176q0-36 34-36t34 36v60q0 36-34 36t-34-36Z" fill="#fff"/><path d="M158 222v16q0 52 52 52t52-52v-16M210 290v82M170 374h80" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M176 196h68M176 218h68" stroke="#0b0b0b" stroke-width="5"/><text x="30" y="82" font-size="50" fill="#fff">LIVE</text><text x="30" y="440" font-size="38" fill="#f8cc00">ONE NIGHT</text><text x="30" y="474" font-size="22" fill="#fff">Doors at 7pm</text>`},
- {t:"Phone repair",a:`<rect width="400" height="500" fill="#fff"/><path d="M200 0h200v500H120Z" fill="#f8cc00"/><g transform="rotate(10 270 280)"><rect x="180" y="130" width="172" height="310" rx="22" fill="#0b0b0b"/><rect x="192" y="152" width="148" height="262" fill="#3d3d3a"/><path d="M192 220l58 24-20 40 60 18 50 60M250 244l50-50M230 284l-38 30" fill="none" stroke="#fff" stroke-width="4"/></g><text x="28" y="72" font-size="42">CRACKED</text><text x="28" y="116" font-size="42">SCREEN?</text><text x="28" y="430" font-size="24">Fixed</text><text x="28" y="460" font-size="24">today</text>`},
- {t:"Graduation shoot",a:`<rect width="400" height="500" fill="#3d3d3a"/><circle cx="200" cy="270" r="150" fill="#f8cc00"/><path d="M90 440q6-84 110-84t110 84v60H90Z" fill="#0b0b0b"/><circle cx="200" cy="292" r="56" fill="#0b0b0b"/><path d="M200 176l126 50-126 50-126-50Z" fill="#fff"/><path d="M144 250v34q56 28 112 0v-34l-56 22Z" fill="#c9c9c2"/><path d="M306 232v66" stroke="#fff" stroke-width="5"/><circle cx="306" cy="304" r="9" fill="#fff"/><text x="28" y="76" font-size="46" fill="#fff">CLASS OF</text><text x="28" y="126" font-size="46" fill="#fff">2027</text><text x="200" y="474" font-size="21" fill="#fff" text-anchor="middle">Book your portrait</text>`},
- {t:"Sneaker drop",a:`<rect width="400" height="500" fill="#f8cc00"/><circle cx="200" cy="262" r="136" fill="#fff"/><path d="M56 220q30 18 62-6l22-22q50 56 104 66 92 10 98 54v20H56Z" fill="#0b0b0b"/><path d="M50 326h298v16q0 14-14 14H64q-14 0-14-14Z" fill="#3d3d3a"/><path d="M166 226l22-18M190 244l20-20M216 256l18-20" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M70 296q70 14 130-24-40 46-130 42Z" fill="#f8cc00"/><text x="28" y="84" font-size="58">NEW</text><text x="28" y="448" font-size="46">DROP</text><text x="28" y="478" font-size="21">This Friday, noon</text>`}];
+ {t:"Bakery opening",a:`<rect width="400" height="500" fill="#FED020"/><text x="30" y="82" font-size="54">FRESH</text><text x="30" y="136" font-size="54">BREAD</text><path d="M0 410h400v90H0Z" fill="#1D1D1D"/><path d="M50 340q0-120 150-120t150 120q0 50-50 50H100q-50 0-50-50Z" fill="#DDA200"/><path d="M50 326q10-106 150-106t150 106q-60-50-150-50T50 326Z" fill="#fff3b8"/><path d="M130 250l26 46M190 238l18 50M252 246l10 46" stroke="#DDA200" stroke-width="9" stroke-linecap="round"/><text x="30" y="466" font-size="25" fill="#fff">Opening Saturday</text>`},
+ {t:"Live concert",a:`<rect width="400" height="500" fill="#1D1D1D"/><path d="M60 0h50l130 400H-40ZM290 0h50l100 400H160Z" fill="#FED020" opacity=".5"/><path d="M176 176q0-36 34-36t34 36v60q0 36-34 36t-34-36Z" fill="#fff"/><path d="M158 222v16q0 52 52 52t52-52v-16M210 290v82M170 374h80" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M176 196h68M176 218h68" stroke="#1D1D1D" stroke-width="5"/><text x="30" y="82" font-size="50" fill="#fff">LIVE</text><text x="30" y="440" font-size="38" fill="#FED020">ONE NIGHT</text><text x="30" y="474" font-size="22" fill="#fff">Doors at 7pm</text>`},
+ {t:"Phone repair",a:`<rect width="400" height="500" fill="#fff"/><path d="M200 0h200v500H120Z" fill="#FED020"/><g transform="rotate(10 270 280)"><rect x="180" y="130" width="172" height="310" rx="22" fill="#1D1D1D"/><rect x="192" y="152" width="148" height="262" fill="#3d3d3a"/><path d="M192 220l58 24-20 40 60 18 50 60M250 244l50-50M230 284l-38 30" fill="none" stroke="#fff" stroke-width="4"/></g><text x="28" y="72" font-size="42">CRACKED</text><text x="28" y="116" font-size="42">SCREEN?</text><text x="28" y="430" font-size="24">Fixed</text><text x="28" y="460" font-size="24">today</text>`},
+ {t:"Graduation shoot",a:`<rect width="400" height="500" fill="#3d3d3a"/><circle cx="200" cy="270" r="150" fill="#FED020"/><path d="M90 440q6-84 110-84t110 84v60H90Z" fill="#1D1D1D"/><circle cx="200" cy="292" r="56" fill="#1D1D1D"/><path d="M200 176l126 50-126 50-126-50Z" fill="#fff"/><path d="M144 250v34q56 28 112 0v-34l-56 22Z" fill="#c9c9c2"/><path d="M306 232v66" stroke="#fff" stroke-width="5"/><circle cx="306" cy="304" r="9" fill="#fff"/><text x="28" y="76" font-size="46" fill="#fff">CLASS OF</text><text x="28" y="126" font-size="46" fill="#fff">2027</text><text x="200" y="474" font-size="21" fill="#fff" text-anchor="middle">Book your portrait</text>`},
+ {t:"Sneaker drop",a:`<rect width="400" height="500" fill="#FED020"/><circle cx="200" cy="262" r="136" fill="#fff"/><path d="M56 220q30 18 62-6l22-22q50 56 104 66 92 10 98 54v20H56Z" fill="#1D1D1D"/><path d="M50 326h298v16q0 14-14 14H64q-14 0-14-14Z" fill="#3d3d3a"/><path d="M166 226l22-18M190 244l20-20M216 256l18-20" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M70 296q70 14 130-24-40 46-130 42Z" fill="#FED020"/><text x="28" y="84" font-size="58">NEW</text><text x="28" y="448" font-size="46">DROP</text><text x="28" y="478" font-size="21">This Friday, noon</text>`}];
 
 /* Cards under "What do you need today?" */
 const needs=[
- ["Brand my business","A logo and look that fits what you do.","Design","Start a brand",'<path d="M12 19l7-7 3 3-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18zM2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/>'],
- ["Design a flyer","For your event, offer or church programme.","Design","Order a flyer",'<path d="M5 2h14v20H5zM9 7h6M9 11h6M9 15h3"/>'],
  ["Take my portrait","Headshots, graduation and personal shoots.","Photography","Book a portrait",'<circle cx="12" cy="8" r="4.5"/><path d="M3.5 21.5c1-5 4.5-7 8.5-7s7.500 2 8.500 7"/>'],
- ["Photograph my products","Clean pictures for your shop and social pages.","Photography","Book a product shoot",'<path d="M3 8l2-5h14l2 5v13H3zM3 8h18M9 12h6"/>'],
- ["Cover my event","The moments that matter, in pictures or film.","A mix","Book event cover",'<path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5M9 15l2 2 4-4"/>'],
- ["Make a promo video","Short films that show people what you offer.","Film","Plan a video",'<path d="M2 5h14v14H2zM16 10l6-4v12l-6-4z"/>']];
+ ["Cover my wedding or event","The moments that matter, in pictures or film.","A mix","Book event cover",'<path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5M9 15l2 2 4-4"/>'],
+ ["Make a company film","Show the people doing the job.","Film","Plan a film",'<path d="M2 5h14v14H2zM16 10l6-4v12l-6-4z"/>'],
+ ["Photograph my products","Clear pictures for your shop and social pages.","Photography","Book a product shoot",'<path d="M3 8l2-5h14l2 5v13H3zM3 8h18M9 12h6"/>'],
+ ["Film a music video","From the first idea to the final cut.","Film","Plan a video",'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],
+ ["Design a flyer","For your event, offer or church programme.","Design","Order a flyer",'<path d="M5 2h14v20H5zM9 7h6M9 11h6M9 15h3"/>']];
 
 const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)];
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const svg=w=>w.art.startsWith('<img')?w.art:`<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${w.art}</svg>`;
 
 $("needs").innerHTML=needs.map(n=>`<button type="button" class="card" data-s="${n[2]}" data-n="${n[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${n[4]}</svg><b>${n[0]}</b><span>${n[1]}</span><i>${n[3]} &rarr;</i></button>`).join("");
-$("p-art").innerHTML=svg(work[1]);
+$("p-art").innerHTML=svg({art:profile});
 $("reel").innerHTML=flyers.map(f=>`<figure><svg viewBox="0 0 400 500" role="img" aria-label="${f.t} flyer">${f.a}</svg><figcaption>${f.t}</figcaption></figure>`).join("");
 
 /* work grid and pop-up */
@@ -462,7 +484,7 @@ story.c.forEach((x,i)=>$("c-"+(i+1)).textContent=x);
 $("c-open").onclick=()=>{list=work;show(si);view.showModal()};
 
 /* opening banner */
-const slides=all(".slide"),tabs=all("[role=tab]");let cur=0,timer=0;
+const slides=all(".slide"),tabs=all("#tabs [role=tab]");let cur=0,timer=0;
 const go=i=>{cur=(i+slides.length)%slides.length;slides.forEach((s,n)=>s.classList.toggle("on",n===cur));tabs.forEach((b,n)=>{b.setAttribute("aria-selected",n===cur);b.tabIndex=n===cur?0:-1})};
 const play=on=>{clearInterval(timer);timer=on?setInterval(()=>{if(!document.hidden&&!view.open&&!$("slides").matches(":hover,:focus-within"))go(cur+1)},7000):0;$("play").textContent=on?"Pause":"Play"};
 tabs.forEach((b,i)=>b.onclick=()=>{go(i);play(false)});
