@@ -73,6 +73,14 @@ header nav a:hover{color:var(--yellow)}
 .art{position:absolute;inset:0 0 0 38%}
 .art svg,.art img{width:100%;height:100%;object-fit:cover}
 .art::after{content:"";position:absolute;inset:-2px;background:linear-gradient(90deg,var(--black),#1D1D1D00 46%)}
+#p-art img{width:min(100%,900px);margin-left:auto;object-position:50% 22%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+#f-art img{object-position:12% 60%}
+#d-art{background:linear-gradient(90deg,var(--black) 2%,var(--yellow) 46%);overflow:hidden}
+#d-art::after{background:linear-gradient(90deg,var(--black),#1D1D1D00 34%)}
+#d-art img{position:absolute;width:auto;height:62%;border-radius:8px;box-shadow:0 14px 34px #0007}
+#d-art img:nth-child(1){left:11%;top:24%;transform:rotate(-7deg)}
+#d-art img:nth-child(2){right:3%;top:11%;height:78%;transform:rotate(5deg)}
+#d-art img:nth-child(3){left:28%;top:17%;height:66%}
 .slide .copy{position:relative;padding:48px max(5vw,16px);width:min(100%,calc(47vw + 5vw))}
 .slide .kind{color:var(--yellow);font-weight:600}
 .slide h2{font-size:clamp(46px,6.4vw,96px);line-height:1;letter-spacing:-.035em;margin:10px 0 18px}
@@ -213,8 +221,10 @@ dialog .row{margin-top:20px}
   header nav.open{display:flex}
   header nav a{padding:13px 0;font-size:20px;border-bottom:1px solid var(--line)}
   .slide{display:block;min-height:0}
+  #p-art img{-webkit-mask-image:none;mask-image:none}
+  #d-art{background:linear-gradient(var(--yellow) 60%,var(--black))}#d-art img:nth-child(1){left:-12%}#d-art img:nth-child(2){right:1%}#d-art img:nth-child(3){left:8%}
   .art{position:relative;inset:auto;height:clamp(230px,38vh,400px)}
-  .art::after{background:linear-gradient(#1D1D1D00 60%,var(--black))}
+  .art::after,#d-art::after{background:linear-gradient(#1D1D1D00 60%,var(--black))}
   .slide .copy{width:100%;padding-block:14px 34px}
   #quick .in{grid-template-columns:1fr 1fr}
   #quick h2,#quick .btn{grid-column:1/-1}
@@ -258,47 +268,9 @@ dialog .row{margin-top:20px}
 <main>
 <section id="home" aria-label="What we do"><h1 class="sr">GAB Studios: photography and cinematic video</h1>
   <div id="slides" class="k">
-    <div class="slide long on" id="sl0" role="tabpanel" aria-labelledby="tab0"><div class="art"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="A film camera on a tripod in front of a glowing yellow studio light">
-    <defs>
-      <radialGradient id="wall" cx=".74" cy=".44" r=".72"><stop offset="0" stop-color="#55554f"/><stop offset=".45" stop-color="#2a2a28"/><stop offset="1" stop-color="#1D1D1D"/></radialGradient>
-      <linearGradient id="disc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE88A"/><stop offset="1" stop-color="#FED020"/></linearGradient>
-      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c29"/><stop offset="1" stop-color="#1D1D1D"/></linearGradient>
-      <linearGradient id="beam" x1="0" y1="0" x2="1" y2=".7"><stop offset="0" stop-color="#ffffff" stop-opacity=".5"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
-      <linearGradient id="left" x1="0" x2="1"><stop offset="0" stop-color="#1D1D1D" stop-opacity=".9"/><stop offset=".55" stop-color="#1D1D1D" stop-opacity="0"/></linearGradient>
-    </defs>
-    <rect width="1600" height="900" fill="url(#wall)"/>
-    <path d="M0 720Q800 655 1600 720V900H0Z" fill="url(#floor)"/>
-    <circle cx="1210" cy="400" r="292" fill="url(#disc)"/>
-    <ellipse cx="1210" cy="775" rx="330" ry="34" fill="#FED020" opacity=".4"/>
-    <path d="M905 150L1000 60 1600 520V760H1130Z" fill="url(#beam)"/>
-    <!-- softbox -->
-    <g fill="#1D1D1D"><path d="M868 130L850 800h12L882 130Z"/><path d="M856 700L790 806h13L860 716 920 806h13Z"/><path d="M818 120L872 60 985 48 905 170Z"/></g>
-    <path d="M985 48L1010 72 922 188 905 170Z" fill="#ffffff"/>
-    <!-- tripod -->
-    <g fill="#1D1D1D"><path d="M1192 500L1050 812h20L1214 540Z"/><path d="M1204 500h24l8 318h-20Z"/><path d="M1240 500L1392 812h-20L1218 540Z"/><path d="M1122 668h190v9H1122Z"/><path d="M1160 478h112l-14 34h-84Z"/><path d="M1262 492l118 62-5 10-120-56Z"/></g>
-    <!-- camera -->
-    <g fill="#1D1D1D"><circle cx="1160" cy="238" r="76"/><circle cx="1300" cy="226" r="88"/><path d="M1108 310h230q14 0 14 14v142q0 14-14 14H1108q-14 0-14-14V324q0-14 14-14Z"/><path d="M1034 346h62v98h-62Z"/><path d="M944 306l92 34v110l-92 36Z"/><path d="M1350 348l64-14v54l-64 2Z"/></g>
-    <g fill="#33332f"><circle cx="1160" cy="238" r="50"/><circle cx="1300" cy="226" r="60"/><path d="M1120 336h122v118H1120Z"/></g>
-    <g fill="#1D1D1D"><circle cx="1160" cy="238" r="17"/><circle cx="1300" cy="226" r="20"/><circle cx="1160" cy="207" r="9"/><circle cx="1133" cy="254" r="9"/><circle cx="1187" cy="254" r="9"/><circle cx="1300" cy="187" r="11"/><circle cx="1266" cy="246" r="11"/><circle cx="1334" cy="246" r="11"/><circle cx="1181" cy="395" r="38"/></g>
-    <g fill="none" stroke="#fff3b8" stroke-width="5" stroke-linecap="round"><path d="M1087 222A76 76 0 0 1 1146 164"/><path d="M1222 186A88 88 0 0 1 1290 139"/><path d="M1108 312H1228"/><path d="M945 308l88 33"/><path d="M1038 348h52"/></g>
-    <circle cx="1300" cy="352" r="8" fill="#ffffff"/>
-    <path d="M1262 372h66M1262 392h66M1262 412h44" stroke="#6b6b64" stroke-width="7"/>
-    <path d="M1335 470C1420 560 1330 720 1470 800S1600 850 1600 850" fill="none" stroke="#1D1D1D" stroke-width="8"/>
-    <rect width="1600" height="900" fill="url(#left)"/>
-  </svg></div><div class="copy"><p class="kind">Film</p><h2 class="two">Your story, shot and cut <span>to be watched.</span></h2><p>Promo films, music videos and event coverage, from first idea to final cut.</p><div class="row"><button type="button" class="btn main" data-s="Film" data-n="A film">Plan a film</button><a class="btn line" href="#work">See the work</a></div></div></div>
-    <div class="slide long" id="sl1" role="tabpanel" aria-labelledby="tab1"><div class="art" id="p-art"></div><div class="copy"><p class="kind">Photography</p><h2 class="two">Pictures with presence. <span>People will look twice.</span></h2><p>Portraits, products and events, lit and directed in the studio or on location.</p><div class="row"><button type="button" class="btn main" data-s="Photography" data-n="A photo shoot">Book a shoot</button><a class="btn line" href="#work">See the work</a></div></div></div>
-    <div class="slide long" id="sl2" role="tabpanel" aria-labelledby="tab2"><div class="art"><svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A design desk with a screen, a camera and a lamp">
-      <rect width="800" height="520" fill="#FED020"/><path d="M0 410h800v110H0Z" fill="#1D1D1D"/>
-      <path d="M640 96L770 410H430Z" fill="#FFE88A"/>
-      <path d="M190 92h330q12 0 12 12v212q0 12-12 12H190q-12 0-12-12V104q0-12 12-12Z" fill="#1D1D1D"/><path d="M194 108h322v190H194Z" fill="#fff"/>
-      <path d="M326 328h58l12 70h44v12H270v-12h44Z" fill="#2a2a28"/>
-      <path d="M194 298V250q80-70 160-10t162-30v88Z" fill="#3d3d3a"/><circle cx="440" cy="162" r="28" fill="#FED020"/>
-      <path d="M216 130h92v12h-92ZM216 152h60v9h-60Z" fill="#1D1D1D"/>
-      <path d="M560 310h34l10-18h52l10 18h36q10 0 10 10v80q0 10-10 10H560q-10 0-10-10v-80q0-10 10-10Z" fill="#1D1D1D"/><circle cx="630" cy="358" r="37" fill="#fff"/><circle cx="630" cy="358" r="28" fill="#2a2a28"/><circle cx="640" cy="347" r="8" fill="#fff"/><path d="M564 322h22v9h-22Z" fill="#FED020"/>
-      <path d="M748 410V250L648 84" fill="none" stroke="#1D1D1D" stroke-width="10" stroke-linejoin="round"/><path d="M610 108q4-52 56-56l28 34-66 48Z" fill="#1D1D1D"/><path d="M712 400h72v10h-72Z" fill="#1D1D1D"/>
-      <path d="M64 330h68v80H64Z" fill="#fff"/><path d="M76 330L62 238h9l17 92ZM98 330V222h9v108ZM116 330l18-84 9 2-17 82Z" fill="#1D1D1D"/>
-      <path d="M212 440h230l26 34H186Z" fill="#3d3d3a"/><path d="M500 458q0-14 18-14t18 14v14q0 12-18 12t-18-12Z" fill="#fff"/>
-    </svg></div><div class="copy"><p class="kind">Design</p><h2 class="two">Look like the business <span>you want to be.</span></h2><p>Logos, flyers, packaging and social graphics that hold together wherever they appear.</p><div class="row"><button type="button" class="btn main" data-s="Design" data-n="Design work">Start a design</button><a class="btn line" href="#flyers">See flyers</a></div></div></div>
+    <div class="slide long on" id="sl0" role="tabpanel" aria-labelledby="tab0"><div class="art" id="f-art"><img src="assets/slide-film.jpg" width="1600" height="1066" alt="A camera operator watching a choir on a phone mounted on a tripod"></div><div class="copy"><p class="kind">Film</p><h2 class="two">Your story, shot and cut <span>to be watched.</span></h2><p>Promo films, music videos and event coverage, from first idea to final cut.</p><div class="row"><button type="button" class="btn main" data-s="Film" data-n="A film">Plan a film</button><a class="btn line" href="#work">See the work</a></div></div></div>
+    <div class="slide long" id="sl1" role="tabpanel" aria-labelledby="tab1"><div class="art" id="p-art"><img src="assets/slide-photography.jpg" width="853" height="1280" alt="A studio portrait of a woman in a blue beaded top with lace sleeves, looking up"></div><div class="copy"><p class="kind">Photography</p><h2 class="two">Pictures with presence. <span>People will look twice.</span></h2><p>Portraits, products and events, lit and directed in the studio or on location.</p><div class="row"><button type="button" class="btn main" data-s="Photography" data-n="A photo shoot">Book a shoot</button><a class="btn line" href="#work">See the work</a></div></div></div>
+    <div class="slide long" id="sl2" role="tabpanel" aria-labelledby="tab2"><div class="art" id="d-art"><img src="assets/flyer-communion.jpg" width="1200" height="1200" alt="Communion Service flyer"><img src="assets/flyer-graduate.jpg" width="900" height="1200" alt="Graduate with us flyer"><img src="assets/flyer-pcm.jpg" width="1200" height="1200" alt="PCM Overview flyer"></div><div class="copy"><p class="kind">Design</p><h2 class="two">Look like the business <span>you want to be.</span></h2><p>Logos, flyers, packaging and social graphics that hold together wherever they appear.</p><div class="row"><button type="button" class="btn main" data-s="Design" data-n="Design work">Start a design</button><a class="btn line" href="#flyers">See flyers</a></div></div></div>
   </div>
   <div id="tabs" class="k"><div role="tablist" aria-label="Opening banner"><button type="button" role="tab" id="tab0" aria-controls="sl0"><small>01</small>Film</button><button type="button" role="tab" id="tab1" aria-controls="sl1"><small>02</small>Photography</button><button type="button" role="tab" id="tab2" aria-controls="sl2"><small>03</small>Design</button></div><button type="button" id="play">Pause</button></div>
 </section>
@@ -416,9 +388,6 @@ dialog .row{margin-top:20px}
    phoneReady: change to true once phone is the real number, to show the Call button on phones. */
 const studio={whatsapp:'233543790909',phoneReady:true,email:'gabsdesign4@gmail.com',phone:'+233 54 379 0909',instagram:'gabstudios7',tiktok:'gabs_studios7'};
 
-/* Picture on the Photography slide */
-const profile=`<rect width="800" height="500" fill="#55554f"/><circle cx="470" cy="210" r="210" fill="#FED020"/><path d="M210 500q10-110 130-136l20-60h110l14 60q120 24 136 136Z" fill="#1D1D1D"/><path d="M330 190q0-112 102-112 96 0 98 106 0 60-28 96-20 44-74 44-30 0-40-26l-38-4q-12-2-8-20l-6-18-20-8q-8-4 0-16Z" fill="#1D1D1D"/><path d="M332 180q4-102 100-102" fill="none" stroke="#fff3b8" stroke-width="6" stroke-linecap="round"/><path d="M330 196l-16 30q-8 12 0 16l20 8 6 18q-4 18 8 20l38 4" fill="none" stroke="#fff3b8" stroke-width="5" stroke-linejoin="round"/>`;
-
 /* The studio's own photos and films, shown in groups (g). Flyers go in the flyers list below. img is a file in assets; at moves the crop on the card (0% top, 100% bottom).
    For a film, add film:"https://youtu.be/..." to its line and a Watch button appears. */
 const work=[
@@ -457,7 +426,7 @@ const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const svg=w=>w.img?`<img src="assets/${w.img}.jpg" width="${w.w}" height="${w.h}" alt="${w.alt}" loading="lazy" style="object-position:50% ${w.at||"50%"}">`:`<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${w.art}</svg>`;
 
 $("needs").innerHTML=needs.map(n=>`<button type="button" class="card" data-s="${n[2]}" data-n="${n[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${n[4]}</svg><b>${n[0]}</b><span>${n[1]}</span><i>${n[3]} &rarr;</i></button>`).join("");
-$("p-art").innerHTML=svg({art:profile});
+
 $("reel").innerHTML=flyers.map(f=>`<figure>${svg(f)}<figcaption>${f.t}</figcaption></figure>`).join("");
 
 /* work grid and pop-up */
