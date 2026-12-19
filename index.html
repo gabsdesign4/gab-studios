@@ -171,6 +171,14 @@ header nav a:hover{color:var(--yellow)}
 .book .in{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,90px)}
 #b-head:focus{outline:0}
 form.card{display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;padding:clamp(18px,3vw,34px)}
+.book .in{grid-template-rows:auto 1fr;row-gap:36px}
+.book .in>:nth-child(2){grid-column:2;grid-row:1/3}
+.after ol{list-style:none;padding:0;margin-top:16px;counter-reset:n}
+.after li{counter-increment:n;position:relative;padding:0 0 20px 48px}
+.after li::before{content:counter(n);position:absolute;left:0;top:0;width:32px;height:32px;display:grid;place-items:center;border:2px solid var(--yellow);border-radius:50%;color:var(--yellow);font:800 15px/1 var(--head)}
+.after b{display:block;font:800 18px/1.4 var(--head)}
+.after span{color:var(--soft);font-size:16px}
+#done .soft{margin-top:8px}
 .full{grid-column:1/-1}
 label,legend{font-weight:600;font-size:16px;margin-bottom:8px;display:block;padding:0}
 input:not([type=radio]),textarea,select{width:100%;min-height:50px;padding:12px 14px;font:16px/1.4 var(--body);color:#fff;background:var(--black);border:1px solid #8a8578;border-radius:9px}
@@ -231,6 +239,7 @@ dialog .row{margin-top:20px}
   #quick .in{grid-template-columns:1fr 1fr}
   #quick h2,#quick .btn{grid-column:1/-1}
   .case,.story,.book .in,.contact .in{grid-template-columns:minmax(0,1fr)}
+  .book .in>:nth-child(2){grid-column:auto;grid-row:auto}
   .steps{grid-template-columns:1fr;gap:0}
   .steps li{padding:0 0 28px 70px;min-height:84px}
   .steps li::before{position:absolute;left:0;top:0}
@@ -335,7 +344,7 @@ dialog .row{margin-top:20px}
 </div></section>
 
 <section class="band k alt book" id="book"><div class="in">
-  <div><h2 id="b-head" class="two" tabindex="-1">Book a session. <span>Bring the idea.</span></h2><p class="soft" style="margin-top:18px">Choose what you need and when. We'll turn it into a message you can send to the studio. Your date is confirmed once the studio replies.</p></div>
+  <div><h2 id="b-head" class="two" tabindex="-1">Book a session. <span>Bring the idea.</span></h2><p class="soft" style="margin-top:18px">Tell us what you need and when. Your request opens in WhatsApp as a message, ready for you to send.</p></div>
   <div>
     <p id="picked" class="y" role="status" hidden></p>
     <form id="form" class="card">
@@ -344,20 +353,29 @@ dialog .row{margin-top:20px}
         <label><input type="radio" name="service" id="s-film" value="Film"><span>Film</span></label>
         <label><input type="radio" name="service" id="s-design" value="Design"><span>Design</span></label>
         <label><input type="radio" name="service" id="s-mix" value="A mix"><span>A mix</span></label></div></fieldset>
-      <div class="full"><label for="day">Preferred date</label><input type="date" id="day" name="day" required></div>
-      <fieldset class="full"><legend>Time of day</legend><div class="chips">
+      <fieldset class="full" id="kind-box"><legend>What kind?</legend><div class="chips" id="kinds"></div></fieldset>
+      <div class="full"><label for="day" id="day-label">Preferred date</label><input type="date" id="day" name="day" required></div>
+      <fieldset class="full" id="time-box"><legend>Time of day</legend><div class="chips">
         <label><input type="radio" name="time" id="t-am" value="Morning" checked><span>Morning</span></label>
         <label><input type="radio" name="time" id="t-pm" value="Afternoon"><span>Afternoon</span></label>
         <label><input type="radio" name="time" id="t-eve" value="Evening"><span>Evening</span></label></div></fieldset>
+      <fieldset class="full" id="where-box"><legend>Where?</legend><div class="chips">
+        <label><input type="radio" name="where" id="w-studio" value="In the studio" required><span>In the studio</span></label>
+        <label><input type="radio" name="where" id="w-loc" value="On location"><span>On location</span></label>
+        <label><input type="radio" name="where" id="w-unsure" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
+      <div class="full" id="area-box" hidden><label for="area">Which area or venue?</label><input id="area" name="area" disabled required></div>
       <div><label for="who">Your name</label><input id="who" name="who" autocomplete="name" required></div>
       <div><label for="reach">Email or phone</label><input id="reach" name="reach" required></div>
       <div class="full"><label for="brief">About the project (optional)</label><textarea id="brief" name="brief"></textarea></div>
-      <div class="full"><button class="btn main">Prepare my request</button></div>
+      <div class="full row"><button class="btn main" id="go-wa" value="wa">Continue on WhatsApp</button><button class="btn line" id="go-mail" value="mail">Use email instead</button></div>
     </form>
-    <div id="done" class="card" tabindex="-1" hidden><h3>Your request is ready to send</h3><pre id="msg"></pre>
-      <div class="row"><a class="btn main" id="wa" hidden>Send on WhatsApp</a><a class="btn main" id="mail">Open in email</a><button type="button" class="btn line" id="copy">Copy message</button></div>
-      <p class="note" id="hint" role="status"></p></div>
+    <div id="done" class="card" tabindex="-1" hidden><h3 id="done-head"></h3><p id="hint" class="soft" role="status"></p><pre id="msg"></pre>
+      <div class="row"><a class="btn main" id="wa" target="_blank" rel="noopener" hidden>Open WhatsApp</a><a class="btn line" id="mail">Open email</a><button type="button" class="btn line" id="copy">Copy message</button></div></div>
   </div>
+  <div class="after"><h3>What happens next</h3><ol>
+    <li><b>We reply</b><span>We check the date and answer your questions.</span></li>
+    <li><b>We agree the plan and price</b><span>You know the cost before you pay anything.</span></li>
+    <li><b>You pay the deposit</b><span>Your date is held once your deposit is made.</span></li></ol></div>
 </div></section>
 
 <section class="band y contact" id="contact"><div class="in">
@@ -416,18 +434,18 @@ const flyers=[
  {t:"Onward in Sacrifice",img:'flyer-quote',w:1200,h:1200,alt:'Daily quote design for the Coastal Ignite Pathfinder Club camp'}];
 /* Cards under "What do you need today?" */
 const needs=[
- ["Take my portrait","Headshots, graduation and personal shoots.","Photography","Book a portrait",'<circle cx="12" cy="8" r="4.5"/><path d="M3.5 21.5c1-5 4.5-7 8.5-7s7.500 2 8.500 7"/>'],
+ ["Take my portrait","Headshots, graduation and personal shoots.","Photography","Book a portrait|Portraits and headshots",'<circle cx="12" cy="8" r="4.5"/><path d="M3.5 21.5c1-5 4.5-7 8.5-7s7.500 2 8.500 7"/>'],
  ["Cover my wedding or event","The moments that matter, in pictures or film.","A mix","Book event cover",'<path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5M9 15l2 2 4-4"/>'],
- ["Make a company film","Show the people doing the job.","Film","Plan a film",'<path d="M2 5h14v14H2zM16 10l6-4v12l-6-4z"/>'],
- ["Photograph my products","Clear pictures for your shop and social pages.","Photography","Book a product shoot",'<path d="M3 8l2-5h14l2 5v13H3zM3 8h18M9 12h6"/>'],
- ["Film a music video","From the first idea to the final cut.","Film","Plan a video",'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],
- ["Design a flyer","For your event, offer or church programme.","Design","Order a flyer",'<path d="M5 2h14v20H5zM9 7h6M9 11h6M9 15h3"/>']];
+ ["Make a company film","Show the people doing the job.","Film","Plan a film|Company and promo films",'<path d="M2 5h14v14H2zM16 10l6-4v12l-6-4z"/>'],
+ ["Photograph my products","Clear pictures for your shop and social pages.","Photography","Book a product shoot|Products and campaigns",'<path d="M3 8l2-5h14l2 5v13H3zM3 8h18M9 12h6"/>'],
+ ["Film a music video","From the first idea to the final cut.","Film","Plan a video|Music videos",'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],
+ ["Design a flyer","For your event, offer or church programme.","Design","Order a flyer|Flyers and posters",'<path d="M5 2h14v20H5zM9 7h6M9 11h6M9 15h3"/>']];
 
 const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)];
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const svg=w=>w.img?`<img src="assets/${w.img}.jpg" width="${w.w}" height="${w.h}" alt="${w.alt}" loading="lazy" style="object-position:50% ${w.at||"50%"}">`:`<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${w.art}</svg>`;
 
-$("needs").innerHTML=needs.map(n=>`<button type="button" class="card" data-s="${n[2]}" data-n="${n[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${n[4]}</svg><b>${n[0]}</b><span>${n[1]}</span><i>${n[3]} &rarr;</i></button>`).join("");
+$("needs").innerHTML=needs.map(n=>`<button type="button" class="card" data-s="${n[2]}" data-n="${n[0]}" data-k="${n[3].split("|")[1]||""}"><svg viewBox="0 0 24 24" aria-hidden="true">${n[4]}</svg><b>${n[0]}</b><span>${n[1]}</span><i>${n[3].split("|")[0]} &rarr;</i></button>`).join("");
 
 $("reel").innerHTML=flyers.map(f=>`<figure>${svg(f)}<figcaption>${f.t}</figcaption></figure>`).join("");
 
@@ -468,18 +486,32 @@ $("menu").onclick=()=>menu(!$("nav").classList.contains("open"));
 $("nav").onclick=e=>{if(e.target.closest("a"))menu(false)};
 addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
 
+/* booking form: the kinds match the services list; questions change with the job */
+const kinds={Photography:["Portraits and headshots","Weddings and events","Products and campaigns"],Film:["Company and promo films","Music videos","Editing and colour"],Design:["Flyers and posters","Logos and brand identity","Social and web graphics"]};
+const on=n=>(document.querySelector(`[name=${n}]:checked`)||{}).value||"";
+let drawn="";
+const use=(box,yes)=>{box.hidden=!yes;box.disabled=!yes};
+const shape=()=>{const s=on("service");
+  if(s!==drawn){drawn=s;$("kinds").innerHTML=(kinds[s]?[...kinds[s],"Something else"]:[]).map((k,i)=>`<label><input type="radio" name="kind" id="k-${i}" value="${k}" required><span>${k}</span></label>`).join("");use($("kind-box"),!!kinds[s])}
+  const shoot=s!=="Design"&&on("kind")!=="Editing and colour";
+  use($("time-box"),shoot);use($("where-box"),shoot);
+  const loc=shoot&&$("w-loc").checked;$("area-box").hidden=!loc;$("area").disabled=!loc;
+  $("day-label").textContent=shoot?"Preferred date":"When do you need it?"};
+$("form").addEventListener("change",shape);shape();
+
 /* service shortcuts fill in the booking form */
 let auto="";
 const choose=s=>{for(const r of all("[name=service]"))if(r.value===s)r.click()};
 all("[data-s]").forEach(b=>b.onclick=()=>{
-  const name=b.dataset.n||b.textContent,n="I need: "+name+".",br=$("brief");choose(b.dataset.s);
+  const name=b.dataset.n||b.textContent,kind=b.dataset.n?b.dataset.k:name,n=kind?"":"I need: "+name+".",br=$("brief");choose(b.dataset.s);shape();
+  const pick=all("[name=kind]").find(r=>r.value===kind);if(pick){pick.checked=true;shape()}
   if(!br.value.trim()||br.value===auto){br.value=auto=n;br.dispatchEvent(new Event("input",{bubbles:true}))}
-  $("picked").textContent="Your request: "+name+". Now choose a date.";$("picked").hidden=false;
+  $("picked").textContent="Your request: "+name+". Now fill in the rest.";$("picked").hidden=false;
   (innerWidth>900?$("book"):$("picked")).scrollIntoView();$("b-head").focus({preventScroll:true})});
 $("quick").onsubmit=e=>{e.preventDefault();
-  choose($("q-service").value);$("picked").hidden=true;
+  choose($("q-service").value);shape();$("picked").hidden=true;
   $("day").value=$("q-day").value;$("day").dispatchEvent(new Event("input",{bubbles:true}));
-  (innerWidth>900?$("book"):$("form")).scrollIntoView();$("who").focus({preventScroll:true})};
+  (innerWidth>900?$("book"):$("form")).scrollIntoView();($("k-0")||$("who")).focus({preventScroll:true})};
 
 /* contact details; WhatsApp and Call appear once the real numbers are set */
 const wa=text=>`https://wa.me/${studio.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -487,7 +519,7 @@ $('c-mail').textContent=studio.email;$('c-mail').href=$('f-mail').href='mailto:'
 $('c-tt').textContent='@'+studio.tiktok;$('c-tt').href=$('f-tt').href='https://www.tiktok.com/@'+studio.tiktok;
 $('c-tel').textContent=studio.phone;$('c-tel').href='tel:'+studio.phone.replace(/\s/g,'');
 $('c-ig').textContent='@'+studio.instagram;$('c-ig').href=$('f-ig').href='https://www.instagram.com/'+studio.instagram+'/';
-if(studio.whatsapp){for(const i of["b-wa","wa","k-wa"])$(i).hidden=false;$("b-wa").href=$("k-wa").href=$("help").href=wa("Hello GAB Studios, I would like to ask about a project.");$("mail").className="btn line"}
+if(studio.whatsapp){for(const i of["b-wa","wa","k-wa"])$(i).hidden=false;$("b-wa").href=$("k-wa").href=$("help").href=wa("Hello GAB Studios, I would like to ask about a project.")}else{$("go-wa").hidden=true}
 if(studio.phoneReady){$("b-call").hidden=false;$("b-call").href=$('c-tel').href}
 if(studio.whatsapp||studio.phoneReady)$("b-work").hidden=true;
 let atForm=false,past=false;
@@ -500,16 +532,32 @@ float();
 const now=new Date(),two=n=>String(n).padStart(2,'0');
 $('day').min=$('q-day').min=`${now.getFullYear()}-${two(now.getMonth()+1)}-${two(now.getDate())}`;
 $('yr').textContent=now.getFullYear();
+/* the contact box must hold an email address or a phone number: 10 digits starting with 0, or 9 to 15 digits with a country code */
+const isEmail=s=>/^[^\s@,;]+@[^\s@,;.]+(\.[^\s@,;.]+)*\.[a-z]{2,}$/i.test(s);
+const isPhone=s=>{const n=s.replace(/\D/g,'');return /^\+?[\d\s().-]+$/.test(s)&&!/^(\d)\1+$/.test(n)&&(/^0[1-9]/.test(n)?n.length===10:n.length>=9&&n.length<=15)};
+const check=()=>{const who=$('who').value.trim(),r=$('reach').value.trim();
+  $('area').setCustomValidity($('area').value.trim()?'':'Please tell us the area or venue.');
+  $('who').setCustomValidity(/\p{L}/u.test(who)?'':'Please enter your name.');
+  $('reach').setCustomValidity(!r?'Please enter your email or phone number.':isEmail(r)||isPhone(r)?'':r.includes('@')?'That email looks incomplete. Use one like name@example.com.':'Please enter a full phone number, like 054 123 4567, or an email address.')};
+for(const i of ['who','reach'])$(i).addEventListener('change',check);
+$('form').addEventListener('input',check);for(const b of all('#form .btn'))b.addEventListener('click',check);check();
 $('form').onsubmit=e=>{e.preventDefault();
   const f=Object.fromEntries(new FormData(e.target)),[y,m,d]=f.day.split('-').map(Number);
   const date=new Date(y,m-1,d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const text=`Hi GAB Studios,\n\nI'd like to book: ${f.service}\nPreferred date: ${date}, ${f.time.toLowerCase()}\nName: ${f.who}\nContact: ${f.reach}`+(f.brief.trim()?`\n\n${f.brief.trim()}`:'');
+  const kind=f.kind&&f.kind!=='Something else'?f.kind:'',shoot=!!f.time,viaMail=!studio.whatsapp||(e.submitter&&e.submitter.value==='mail');
+  const text=['Hi GAB Studios,','',
+    `I need: ${f.service}${kind?', '+kind.toLowerCase():f.kind?', something else':''}`,
+    shoot?`Preferred date: ${date}, ${f.time.toLowerCase()}`:`Needed by: ${date}`,
+    ...(shoot?[`Where: ${f.where}${f.area?', '+f.area.trim():''}`]:[]),
+    `Name: ${f.who.trim()}`,`Contact: ${f.reach.trim()}`,
+    ...(f.brief.trim()?['',f.brief.trim()]:[])].join('\n');
   $('msg').textContent=text;
-  $('mail').href=`mailto:${studio.email}?subject=${encodeURIComponent('Booking request: '+f.service)}&body=${encodeURIComponent(text)}`;
+  $('mail').href=`mailto:${studio.email}?subject=${encodeURIComponent('Booking request: '+(kind||f.service))}&body=${encodeURIComponent(text)}`;
   if(studio.whatsapp)$('wa').href=wa(text);
-  $('hint').textContent=studio.whatsapp?'Nothing has been sent yet. Choose how to send it.':`Nothing has been sent yet. Send this to ${studio.email}.`;
-  $('done').hidden=false;$('done').focus();$('done').scrollIntoView({block:'center'})};
-$('form').oninput=()=>{$('done').hidden=true};
+  $('done-head').textContent=viaMail?'Now press send in your email':'Now press send in WhatsApp';
+  $('hint').textContent=`Your request reaches us once you press send. If ${viaMail?'your email':'WhatsApp'} didn't open, use a button below.`;
+  $('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center'});
+  $(viaMail?'mail':'wa').click()};$('form').oninput=()=>{$('done').hidden=true};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('hint').textContent=`Copied. Paste it into a message to ${studio.email}.`}catch{$('hint').textContent='Copying was blocked. Select the text above and copy it.'}};
 }
 </script>
