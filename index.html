@@ -392,15 +392,16 @@ dialog .row{margin-top:20px}
     <div><dt>Email</dt><dd><a id="c-mail"></a></dd></div>
     <div><dt>Phone</dt><dd><a id="c-tel"></a></dd></div>
     <div><dt>Instagram</dt><dd id="c-ig"></dd></div>
+    <div><dt>TikTok</dt><dd><a id="c-tt" target="_blank" rel="noopener"></a></dd></div>
     <div><dt>Studio</dt><dd id="c-place"></dd></div>
-  </dl><p class="note">Placeholder contact details, to be replaced before launch.</p></div>
+  </dl><p class="note">Phone, Instagram and studio address are placeholders, to be replaced before launch.</p></div>
 </div></section>
 </main>
 
 <footer class="k"><div class="in">
   <div><a href="#home" aria-label="GAB Studios, back to top"><svg aria-hidden="true"><use href="#logo"/></svg></a><p style="font:800 24px/1.1 var(--head)">Pictures that talk.</p></div>
   <div><h3>Explore</h3><ul><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#flyers">Flyers</a></li><li><a href="#about">About</a></li></ul></div>
-  <div><h3>Start a project</h3><ul><li><a href="#book">Book a session</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  <div><h3>Start a project</h3><ul><li><a href="#book">Book a session</a></li><li><a href="#contact">Contact</a></li><li><a id="f-mail">Email us</a></li><li><a id="f-tt" target="_blank" rel="noopener">TikTok</a></li></ul></div>
   </div><p class="note" style="max-width:1240px;margin:30px auto 0">&copy; <span id="yr"></span> GAB Studios</p></footer>
 
 <a class="btn k" id="help" href="#book">Need help?</a>
@@ -414,7 +415,7 @@ dialog .row{margin-top:20px}
 /* ---- Edit these ----
    whatsapp: full number with country code, digits only, for example 233200000000.
    phoneReady: change to true once phone is the real number, to show the Call button on phones. */
-const studio={whatsapp:'',phoneReady:false,email:'hello@example.com',phone:'555 0142',instagram:'Handle to be added',place:'Address to be added'};
+const studio={whatsapp:'',phoneReady:false,email:'gabsdesign4@gmail.com',phone:'555 0142',instagram:'Handle to be added',tiktok:'gabs_studios7',place:'Address to be added'};
 
 /* Drawn scenes from the brand guidelines, standing in for real pictures */
 const Y='#FED020',K='#1D1D1D',W='#fff',T='#DDA200';
@@ -515,7 +516,8 @@ $("quick").onsubmit=e=>{e.preventDefault();
 
 /* contact details; WhatsApp and Call appear once the real numbers are set */
 const wa=text=>`https://wa.me/${studio.whatsapp}?text=${encodeURIComponent(text)}`;
-$('c-mail').textContent=studio.email;$('c-mail').href='mailto:'+studio.email;
+$('c-mail').textContent=studio.email;$('c-mail').href=$('f-mail').href='mailto:'+studio.email;
+$('c-tt').textContent='@'+studio.tiktok;$('c-tt').href=$('f-tt').href='https://www.tiktok.com/@'+studio.tiktok;
 $('c-tel').textContent=studio.phone;$('c-tel').href='tel:'+studio.phone.replace(/\s/g,'');
 $('c-ig').textContent=studio.instagram;$('c-place').textContent=studio.place;
 if(studio.whatsapp){for(const i of["b-wa","wa","k-wa"])$(i).hidden=false;$("b-wa").href=$("k-wa").href=$("help").href=wa("Hello GAB Studios, I would like to ask about a project.");$("mail").className="btn line"}
