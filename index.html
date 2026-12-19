@@ -149,7 +149,7 @@ header nav a:hover{color:var(--yellow)}
 #reel figcaption{margin-top:10px;font-weight:600}
 
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;counter-reset:s;margin-top:38px}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:26px;counter-reset:s;margin-top:38px}
 .steps li{counter-increment:s;position:relative}
 .steps li::before{content:counter(s);width:50px;height:50px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--yellow);color:var(--yellow);font:800 20px/1 var(--head);margin-bottom:18px}
 .steps li:first-child::before{background:var(--yellow);color:var(--black)}
@@ -212,7 +212,9 @@ dialog div.txt{padding:24px}
 dialog h3{font-size:32px;margin-bottom:8px}
 dialog .row{margin-top:20px}
 
+@media(max-width:1100px){.steps{grid-template-columns:repeat(3,1fr);row-gap:36px}.steps li:nth-child(3)::after{display:none}}
 @media(max-width:900px){
+  .steps li:nth-child(3)::after{display:block}
   #strip div{display:none}
   header{justify-content:space-between}
   header .btn:not(#menu){display:none}
@@ -317,12 +319,13 @@ dialog .row{margin-top:20px}
 <section class="band k alt"><div class="in">
   <h2 class="two">Clear from first message <span>to finished files.</span></h2>
   <ol class="steps">
-    <li><b>Tell us what it's for</b><span>Send your idea, your date and any examples you like.</span></li>
-    <li><b>Agree the plan and price</b><span>We talk it through and settle both before work starts.</span></li>
-    <li><b>We shoot, film or design</b><span>In the studio or on location.</span></li>
-    <li><b>Review and receive</b><span>You look it over, then get the finished files.</span></li>
+    <li><b>Agree the plan and price</b><span>Tell us what it's for and we settle both together.</span></li>
+    <li><b>Pay a deposit</b><span>Work starts once your deposit is made.</span></li>
+    <li><b>We shoot or design</b><span>In the studio or on location.</span></li>
+    <li><b>You review</b><span>Look the work over and tell us what you think.</span></li>
+    <li><b>Make the final payment</b><span>Pay the balance once you've reviewed the work.</span></li>
+    <li><b>Get your final files</b><span>Finished and ready to use.</span></li>
   </ol>
-  <p class="note">Draft steps, to be confirmed by the studio.</p>
 </div></section>
 
 <section class="band k" id="about"><div class="in story">
