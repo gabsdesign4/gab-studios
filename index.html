@@ -102,10 +102,14 @@ header nav a:hover{color:var(--yellow)}
 
 /* work */
 .filters .btn[aria-pressed=true]{background:#fff;color:var(--black)}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:16px}
+.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:16px}
+.set+.set{margin-top:48px}
+.set h3{grid-column:1/-1;font-size:28px}
+.set.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))}
 #grid button{display:flex;flex-direction:column;overflow:hidden;transition:border-color .2s}
 #grid button:hover{border-color:var(--yellow)}
 #grid img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+#grid .wide img{aspect-ratio:3/2}
 #grid span{display:block;padding:18px 20px 20px}
 #grid small{color:var(--tag);font-size:15px;font-weight:600}
 #grid b{display:block;font:800 22px/1.2 var(--head);margin:2px 0 4px}
@@ -311,7 +315,7 @@ dialog .row{margin-top:20px}
 
 <section class="band k alt" id="work"><div class="in">
   <div class="top"><h2 class="two">See the work. <span>Picture yours.</span></h2>
-    <div class="row filters" role="group" aria-label="Filter work"><button type="button" class="btn line" aria-pressed="true">All</button><button type="button" class="btn line" aria-pressed="false">Photo</button><button type="button" class="btn line" aria-pressed="false">Film</button><button type="button" class="btn line" aria-pressed="false">Design</button></div></div>
+    <div class="row filters" role="group" aria-label="Filter work"><button type="button" class="btn line" aria-pressed="true">All</button><button type="button" class="btn line" aria-pressed="false">Studio portraits</button><button type="button" class="btn line" aria-pressed="false">Outdoors and events</button><button type="button" class="btn line" aria-pressed="false">Film</button><a class="btn line" href="#flyers">Flyers &darr;</a></div></div>
   <div id="grid"></div>
 </div></section>
 
@@ -415,21 +419,20 @@ const studio={whatsapp:'233543790909',phoneReady:true,email:'gabsdesign4@gmail.c
 /* Picture on the Photography slide */
 const profile=`<rect width="800" height="500" fill="#55554f"/><circle cx="470" cy="210" r="210" fill="#FED020"/><path d="M210 500q10-110 130-136l20-60h110l14 60q120 24 136 136Z" fill="#1D1D1D"/><path d="M330 190q0-112 102-112 96 0 98 106 0 60-28 96-20 44-74 44-30 0-40-26l-38-4q-12-2-8-20l-6-18-20-8q-8-4 0-16Z" fill="#1D1D1D"/><path d="M332 180q4-102 100-102" fill="none" stroke="#fff3b8" stroke-width="6" stroke-linecap="round"/><path d="M330 196l-16 30q-8 12 0 16l20 8 6 18q-4 18 8 20l38 4" fill="none" stroke="#fff3b8" stroke-width="5" stroke-linejoin="round"/>`;
 
-/* The studio's own work. img is a file in assets; at moves the crop on the card (0% top, 100% bottom).
+/* The studio's own photos and films, shown in groups (g). Flyers go in the flyers list below. img is a file in assets; at moves the crop on the card (0% top, 100% bottom).
    For a film, add film:"https://youtu.be/..." to its line and a Watch button appears. */
 const work=[
- {t:'Garden light',k:'Photo',d:'An outdoor portrait under the trees.',img:'photo-garden',w:800,h:1200,at:'58%',alt:'A woman in white glasses and a cream dress standing under green trees'},
- {t:'Over the shoulder',k:'Photo',d:'A studio portrait with a turn and a smile.',img:'photo-shoulder',w:800,h:1200,at:'26%',alt:'A woman in glasses smiling back over her shoulder against a warm brown backdrop'},
- {t:'A rose for graduation',k:'Photo',d:'A night-time graduation portrait.',img:'photo-rose',w:800,h:1200,at:'42%',alt:'A graduate in a striped stole holding a red rose, with street lights blurred behind'},
- {t:'Filming the choir',k:'Film',d:'Behind the camera while a choir performs.',img:'film-choir',w:1200,h:800,alt:'A camera operator watching a choir on a phone mounted on a tripod'},
- {t:'Blue and lace',k:'Photo',d:'A studio portrait against a dark backdrop.',img:'photo-lace',w:800,h:1200,at:'36%',alt:'A woman in a blue beaded top with lace sleeves, one hand raised to her hair'},
- {t:'Communion service',k:'Design',d:'An event flyer for GNAAS UCC.',img:'flyer-communion',w:1200,h:1200,alt:'Communion Service flyer with a silver cup, bread and wheat'},
- {t:'White shirt, purple tie',k:'Photo',d:'A clean headshot for work and profiles.',img:'photo-tie',w:800,h:1200,at:'52%',alt:'A smiling man in a white shirt and purple tie with his arms folded'},
- {t:'Out with Virtus Foundation',k:'Photo',d:'Event coverage for Virtus Foundation.',img:'photo-virtus',w:1200,h:800,alt:'A group in Virtus Foundation T-shirts standing together outdoors'},
- {t:'PCM Overview',k:'Design',d:'A flyer for an online talk.',img:'flyer-pcm',w:1200,h:1200,alt:'PCM Overview flyer in pink, purple and blue with a smiling speaker'},
- {t:'Looking up',k:'Photo',d:'A relaxed full-length studio portrait.',img:'photo-looking-up',w:800,h:1200,at:'52%',alt:'A woman sitting cross-legged in jeans, smiling upwards'},
- {t:'The GAB hoodie',k:'Photo',d:'A portrait in our own embroidered hoodie.',img:'photo-hoodie',w:767,h:1200,at:'48%',alt:'A young man in a cream hoodie with the GAB logo stitched on the chest'},
- {t:'Take a seat',k:'Photo',d:'A posed studio portrait in warm light.',img:'photo-pink',w:960,h:1200,at:'40%',alt:'A woman in a pink dress sitting sideways on a folding chair'},
+ {t:'Over the shoulder',g:'Studio portraits',k:'Portrait',d:'A studio portrait with a turn and a smile.',img:'photo-shoulder',w:800,h:1200,at:'26%',alt:'A woman in glasses smiling back over her shoulder against a warm brown backdrop'},
+ {t:'Blue and lace',g:'Studio portraits',k:'Portrait',d:'A studio portrait against a dark backdrop.',img:'photo-lace',w:800,h:1200,at:'36%',alt:'A woman in a blue beaded top with lace sleeves, one hand raised to her hair'},
+ {t:'White shirt, purple tie',g:'Studio portraits',k:'Headshot',d:'A clean headshot for work and profiles.',img:'photo-tie',w:800,h:1200,at:'52%',alt:'A smiling man in a white shirt and purple tie with his arms folded'},
+ {t:'Looking up',g:'Studio portraits',k:'Portrait',d:'A relaxed full-length studio portrait.',img:'photo-looking-up',w:800,h:1200,at:'52%',alt:'A woman sitting cross-legged in jeans, smiling upwards'},
+ {t:'The GAB hoodie',g:'Studio portraits',k:'Portrait',d:'A portrait in our own embroidered hoodie.',img:'photo-hoodie',w:767,h:1200,at:'48%',alt:'A young man in a cream hoodie with the GAB logo stitched on the chest'},
+ {t:'Take a seat',g:'Studio portraits',k:'Portrait',d:'A posed studio portrait in warm light.',img:'photo-pink',w:960,h:1200,at:'40%',alt:'A woman in a pink dress sitting sideways on a folding chair'},
+ {t:'A rose for graduation',g:'Outdoors and events',k:'Graduation',d:'A night-time graduation portrait.',img:'photo-rose',w:800,h:1200,at:'42%',alt:'A graduate in a striped stole holding a red rose, with street lights blurred behind'},
+ {t:'Garden light',g:'Outdoors and events',k:'Portrait',d:'An outdoor portrait under the trees.',img:'photo-garden',w:800,h:1200,at:'58%',alt:'A woman in white glasses and a cream dress standing under green trees'},
+ {t:'Out with Virtus Foundation',g:'Outdoors and events',k:'Event',d:'Event coverage for Virtus Foundation.',img:'photo-virtus',w:1200,h:800,alt:'A group in Virtus Foundation T-shirts standing together outdoors'},
+ {t:'Filming the choir',g:'Film',k:'Film',d:'Behind the camera while a choir performs.',img:'film-choir',w:1200,h:800,alt:'A camera operator watching a choir on a phone mounted on a tripod'},
+ {t:'On the tripod',g:'Film',k:'Film',d:'The same choir, framed on screen.',img:'film-tripod',w:1200,h:800,alt:'A phone on a tripod showing a choir in blue and pink dresses, the room blurred behind'},
 ];
 
 /* Featured project: the title must match one in the list above */
@@ -459,8 +462,8 @@ $("reel").innerHTML=flyers.map(f=>`<figure>${svg(f)}<figcaption>${f.t}</figcapti
 
 /* work grid and pop-up */
 let shown=work,list=work,at=0;
-const draw=k=>{shown=k==='All'?work:work.filter(w=>w.k===k);
-  $('grid').innerHTML=shown.map((w,i)=>`<button type="button" class="card" data-i="${i}">${svg(w)}<span><small>${w.k}</small><b>${w.t}</b><em>${w.d}</em></span></button>`).join('')};
+const draw=k=>{shown=k==='All'?work:work.filter(w=>w.g===k);
+  $('grid').innerHTML=[...new Set(shown.map(w=>w.g))].map(g=>`<div class="set${g==='Film'?' wide':''}"><h3>${g}</h3>${shown.map((w,i)=>w.g!==g?'':`<button type="button" class="card" data-i="${i}">${svg(w)}<span><small>${w.k}</small><b>${w.t}</b><em>${w.d}</em></span></button>`).join('')}</div>`).join('')};
 const filters=all('.filters button');
 filters.forEach(b=>b.onclick=()=>{filters.forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.textContent)});
 draw('All');
