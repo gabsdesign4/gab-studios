@@ -67,7 +67,8 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .light{background:#f1f1ee;color:#0b0b0b}
 .light .soft,.light .note{color:#4a4a46}
 .light :focus-visible{outline-color:#0b0b0b}
-#about{padding-top:0}
+.intro{padding-top:0}
+#about{scroll-margin-top:32px}
 #quick{position:relative;z-index:2;max-width:1040px;margin:-74px auto clamp(56px,8vw,104px);padding:28px;background:#fff;border-radius:4px;box-shadow:0 18px 50px #0003;display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:18px;align-items:end}
 #quick h2{font-size:25px;align-self:center}
 #quick label{font-size:15px}
@@ -246,12 +247,12 @@ dialog .row{margin-top:20px}
   </div>
 </section>
 
-<section class="band light" id="about">
+<section class="band light intro">
   <form id="quick"><h2>Plan your session</h2>
     <div><label for="q-service">Service</label><select id="q-service"><option>Design</option><option selected>Photography</option><option>Film</option><option>A mix</option></select></div>
     <div><label for="q-day">Date</label><input type="date" id="q-day" required></div>
     <button class="main">Continue</button></form>
-  <div class="in split">
+  <div class="in split" id="about">
     <svg viewBox="0 0 800 520" role="img" aria-label="A design desk with a screen, a camera and a lamp">
       <rect width="800" height="520" fill="#f8cc00"/><path d="M0 410h800v110H0Z" fill="#0b0b0b"/>
       <path d="M640 96L770 410H430Z" fill="#ffe169"/>
