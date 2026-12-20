@@ -118,6 +118,9 @@ header nav a:hover{color:var(--yellow)}
 #grid button:hover{border-color:var(--yellow)}
 #grid img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 #grid .wide img{aspect-ratio:3/2}
+#grid .shot{display:block;position:relative}
+#grid .shot img{display:block}
+#grid .shot::after{content:"";position:absolute;right:16px;bottom:16px;width:60px;height:60px;border-radius:50%;background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231D1D1D' d='M9 6.500v11l9-5.500z'/%3E%3C/svg%3E") center/40px no-repeat}
 #grid span{display:block;padding:18px 20px 20px}
 #grid small{color:var(--tag);font-size:15px;font-weight:600}
 #grid b{display:block;font:800 22px/1.2 var(--head);margin:2px 0 4px}
@@ -399,7 +402,7 @@ dialog .row{margin-top:20px}
 <nav id="bar" class="k" aria-label="Quick actions"><a class="btn line" id="b-call" hidden>Call</a><a class="btn line" id="b-wa" hidden>WhatsApp</a><a class="btn line" id="b-work" href="#work">See the work</a><a class="btn main" href="#book">Book</a></nav>
 
 <dialog id="view" class="k" aria-labelledby="v-title"><div id="v-art"></div><div class="txt"><h3 id="v-title"></h3><p class="soft" id="v-text"></p>
-  <div class="row"><a class="btn main" id="watch" hidden>Watch the film</a><button type="button" class="btn line" id="prev">Previous</button><button type="button" class="btn line" id="next">Next</button><button type="button" class="btn main" id="shut">Close</button></div></div></dialog>
+  <div class="row"><a class="btn main" id="watch" target="_blank" rel="noopener" hidden>Watch the film</a><button type="button" class="btn line" id="prev">Previous</button><button type="button" class="btn line" id="next">Next</button><button type="button" class="btn main" id="shut">Close</button></div></div></dialog>
 
 <script>
 {
@@ -423,6 +426,7 @@ const work=[
  {t:'All together',g:'Events',k:'GNAAS Congress 2026',d:'A relaxed group portrait outdoors.',img:'event-congress-group',w:1200,h:800,alt:'Seven smartly dressed men smiling and making peace signs outdoors at GNAAS Congress'},
  {t:'Behind the scenes',g:'Events',k:'GNAAS Congress 2026',d:'The people who keep an event moving.',img:'event-congress-media',w:1200,h:800,alt:'Two men in GNAAS Media vests talking beside two others outside the congress hall'},
  {t:'Out with Virtus Foundation',g:'Events',k:'Event',d:'Event coverage for Virtus Foundation.',img:'photo-virtus',w:1200,h:800,alt:'A group in Virtus Foundation T-shirts standing together outdoors'},
+ {t:'Start with a smile',g:'Film',k:'Short film, 37 seconds',d:'Beginning the month with a smile.',film:'https://www.tiktok.com/@gabs_studios7/video/7612449482646555924',img:'film-smile',w:900,h:1600,at:'13%',alt:'A woman in sunglasses and a blue headband laughing in the sun'},
  {t:'Filming the choir',g:'Film',k:'Film',d:'Behind the camera while a choir performs.',img:'film-choir',w:1200,h:800,alt:'A camera operator watching a choir on a phone mounted on a tripod'},
  {t:'On the tripod',g:'Film',k:'Film',d:'The same choir, framed on screen.',img:'film-tripod',w:1200,h:800,alt:'A phone on a tripod showing a choir in blue and pink dresses, the room blurred behind'},
 ];
@@ -455,12 +459,12 @@ $("reel").innerHTML=flyers.map(f=>`<figure>${svg(f)}<figcaption>${f.t}</figcapti
 /* work grid and pop-up */
 let shown=work,list=work,at=0;
 const draw=k=>{shown=k==='All'?work:work.filter(w=>w.g===k);
-  $('grid').innerHTML=[...new Set(shown.map(w=>w.g))].map(g=>`<div class="set${g==='Film'||g==='Events'?' wide':''}"><h3>${g}</h3>${shown.map((w,i)=>w.g!==g?'':`<button type="button" class="card" data-i="${i}">${svg(w)}<span><small>${w.k}</small><b>${w.t}</b><em>${w.d}</em></span></button>`).join('')}</div>`).join('')};
+  $('grid').innerHTML=[...new Set(shown.map(w=>w.g))].map(g=>`<div class="set${g==='Film'||g==='Events'?' wide':''}"><h3>${g}</h3>${shown.map((w,i)=>w.g!==g?'':`<button type="button" class="card" data-i="${i}">${w.film?`<i class="shot">${svg(w)}</i>`:svg(w)}<span><small>${w.k}</small><b>${w.t}</b><em>${w.d}</em></span></button>`).join('')}</div>`).join('')};
 const filters=all('.filters button');
 filters.forEach(b=>b.onclick=()=>{filters.forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.textContent)});
 draw('All');
 const view=$('view');
-const show=i=>{at=(i+list.length)%list.length;const w=list[at];$("watch").hidden=!w.film;$("watch").href=w.film||"#";$('v-art').innerHTML=svg(w);$('v-title').textContent=w.t;$('v-text').textContent=w.k+'. '+w.d};
+const show=i=>{at=(i+list.length)%list.length;const w=list[at];$("watch").hidden=!w.film;$("watch").href=w.film||"#";$("watch").textContent=/tiktok\.com/.test(w.film)?"Watch on TikTok":"Watch the film";$("shut").className=w.film?"btn line":"btn main";$('v-art').innerHTML=svg(w);$('v-title').textContent=w.t;$('v-text').textContent=w.k+'. '+w.d};
 $('grid').onclick=e=>{const b=e.target.closest('button');if(b){list=shown;show(+b.dataset.i);view.showModal()}};
 $('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);$('shut').onclick=()=>view.close();
 view.onclick=e=>{if(e.target===view)view.close()};
