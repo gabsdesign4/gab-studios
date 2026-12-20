@@ -298,7 +298,7 @@ dialog .row{margin-top:20px}
 
 <section class="band k alt" id="work"><div class="in">
   <div class="top"><h2 class="two">See the work. <span>Picture yours.</span></h2>
-    <div class="row filters" role="group" aria-label="Filter work"><button type="button" class="btn line" aria-pressed="true">All</button><button type="button" class="btn line" aria-pressed="false">Studio portraits</button><button type="button" class="btn line" aria-pressed="false">Outdoors and events</button><button type="button" class="btn line" aria-pressed="false">Film</button><a class="btn line" href="#flyers">Flyers &darr;</a></div></div>
+    <div class="row filters" role="group" aria-label="Filter work"><button type="button" class="btn line" aria-pressed="true">All</button><button type="button" class="btn line" aria-pressed="false">Studio portraits</button><button type="button" class="btn line" aria-pressed="false">Outdoors</button><button type="button" class="btn line" aria-pressed="false">Events</button><button type="button" class="btn line" aria-pressed="false">Film</button><a class="btn line" href="#flyers">Flyers &darr;</a></div></div>
   <div id="grid"></div>
 </div></section>
 
@@ -365,7 +365,7 @@ dialog .row{margin-top:20px}
         <label><input type="radio" name="where" id="w-unsure" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
       <div class="full" id="area-box" hidden><label for="area">Which area or venue?</label><input id="area" name="area" disabled required></div>
       <div><label for="who">Your name</label><input id="who" name="who" autocomplete="name" required></div>
-      <div><label for="reach">Email or phone</label><input id="reach" name="reach" required></div>
+      <div><label for="reach">Ghana phone or email</label><input id="reach" name="reach" required></div>
       <div class="full"><label for="brief">About the project (optional)</label><textarea id="brief" name="brief"></textarea></div>
       <div class="full row"><button class="btn main" id="go-wa" value="wa">Continue on WhatsApp</button><button class="btn line" id="go-mail" value="mail">Use email instead</button></div>
     </form>
@@ -417,9 +417,12 @@ const work=[
  {t:'Looking up',g:'Studio portraits',k:'Portrait',d:'A relaxed full-length studio portrait.',img:'photo-looking-up',w:800,h:1200,at:'52%',alt:'A woman sitting cross-legged in jeans, smiling upwards'},
  {t:'The GAB hoodie',g:'Studio portraits',k:'Portrait',d:'A portrait in our own embroidered hoodie.',img:'photo-hoodie',w:767,h:1200,at:'48%',alt:'A young man in a cream hoodie with the GAB logo stitched on the chest'},
  {t:'Take a seat',g:'Studio portraits',k:'Portrait',d:'A posed studio portrait in warm light.',img:'photo-pink',w:960,h:1200,at:'40%',alt:'A woman in a pink dress sitting sideways on a folding chair'},
- {t:'A rose for graduation',g:'Outdoors and events',k:'Graduation',d:'A night-time graduation portrait.',img:'photo-rose',w:800,h:1200,at:'42%',alt:'A graduate in a striped stole holding a red rose, with street lights blurred behind'},
- {t:'Garden light',g:'Outdoors and events',k:'Portrait',d:'An outdoor portrait under the trees.',img:'photo-garden',w:800,h:1200,at:'58%',alt:'A woman in white glasses and a cream dress standing under green trees'},
- {t:'Out with Virtus Foundation',g:'Outdoors and events',k:'Event',d:'Event coverage for Virtus Foundation.',img:'photo-virtus',w:1200,h:800,alt:'A group in Virtus Foundation T-shirts standing together outdoors'},
+ {t:'A rose for graduation',g:'Outdoors',k:'Graduation',d:'A night-time graduation portrait.',img:'photo-rose',w:800,h:1200,at:'42%',alt:'A graduate in a striped stole holding a red rose, with street lights blurred behind'},
+ {t:'Garden light',g:'Outdoors',k:'Portrait',d:'An outdoor portrait under the trees.',img:'photo-garden',w:800,h:1200,at:'58%',alt:'A woman in white glasses and a cream dress standing under green trees'},
+ {t:'A smile in the crowd',g:'Events',k:'GNAAS Congress 2026',d:'Faces in the hall at the 44th edition.',img:'event-congress-smile',w:1200,h:800,alt:'A woman in a white lace dress smiling at the camera from a row of seated guests at GNAAS Congress'},
+ {t:'All together',g:'Events',k:'GNAAS Congress 2026',d:'A relaxed group portrait outdoors.',img:'event-congress-group',w:1200,h:800,alt:'Seven smartly dressed men smiling and making peace signs outdoors at GNAAS Congress'},
+ {t:'Behind the scenes',g:'Events',k:'GNAAS Congress 2026',d:'The people who keep an event moving.',img:'event-congress-media',w:1200,h:800,alt:'Two men in GNAAS Media vests talking beside two others outside the congress hall'},
+ {t:'Out with Virtus Foundation',g:'Events',k:'Event',d:'Event coverage for Virtus Foundation.',img:'photo-virtus',w:1200,h:800,alt:'A group in Virtus Foundation T-shirts standing together outdoors'},
  {t:'Filming the choir',g:'Film',k:'Film',d:'Behind the camera while a choir performs.',img:'film-choir',w:1200,h:800,alt:'A camera operator watching a choir on a phone mounted on a tripod'},
  {t:'On the tripod',g:'Film',k:'Film',d:'The same choir, framed on screen.',img:'film-tripod',w:1200,h:800,alt:'A phone on a tripod showing a choir in blue and pink dresses, the room blurred behind'},
 ];
@@ -452,7 +455,7 @@ $("reel").innerHTML=flyers.map(f=>`<figure>${svg(f)}<figcaption>${f.t}</figcapti
 /* work grid and pop-up */
 let shown=work,list=work,at=0;
 const draw=k=>{shown=k==='All'?work:work.filter(w=>w.g===k);
-  $('grid').innerHTML=[...new Set(shown.map(w=>w.g))].map(g=>`<div class="set${g==='Film'?' wide':''}"><h3>${g}</h3>${shown.map((w,i)=>w.g!==g?'':`<button type="button" class="card" data-i="${i}">${svg(w)}<span><small>${w.k}</small><b>${w.t}</b><em>${w.d}</em></span></button>`).join('')}</div>`).join('')};
+  $('grid').innerHTML=[...new Set(shown.map(w=>w.g))].map(g=>`<div class="set${g==='Film'||g==='Events'?' wide':''}"><h3>${g}</h3>${shown.map((w,i)=>w.g!==g?'':`<button type="button" class="card" data-i="${i}">${svg(w)}<span><small>${w.k}</small><b>${w.t}</b><em>${w.d}</em></span></button>`).join('')}</div>`).join('')};
 const filters=all('.filters button');
 filters.forEach(b=>b.onclick=()=>{filters.forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.textContent)});
 draw('All');
@@ -532,13 +535,13 @@ float();
 const now=new Date(),two=n=>String(n).padStart(2,'0');
 $('day').min=$('q-day').min=`${now.getFullYear()}-${two(now.getMonth()+1)}-${two(now.getDate())}`;
 $('yr').textContent=now.getFullYear();
-/* the contact box must hold an email address or a phone number: 10 digits starting with 0, or 9 to 15 digits with a country code */
+/* the contact box must hold an email address or a Ghana phone number: 10 digits starting 02, 03 or 05, or the same with 233 in front */
 const isEmail=s=>/^[^\s@,;]+@[^\s@,;.]+(\.[^\s@,;.]+)*\.[a-z]{2,}$/i.test(s);
-const isPhone=s=>{const n=s.replace(/\D/g,'');return /^\+?[\d\s().-]+$/.test(s)&&!/^(\d)\1+$/.test(n)&&(/^0[1-9]/.test(n)?n.length===10:n.length>=9&&n.length<=15)};
+const isPhone=s=>/^\+?[\d\s().-]+$/.test(s)&&/^(0|(00)?2330?)[235]\d{8}$/.test(s.replace(/\D/g,''));
 const check=()=>{const who=$('who').value.trim(),r=$('reach').value.trim();
   $('area').setCustomValidity($('area').value.trim()?'':'Please tell us the area or venue.');
   $('who').setCustomValidity(/\p{L}/u.test(who)?'':'Please enter your name.');
-  $('reach').setCustomValidity(!r?'Please enter your email or phone number.':isEmail(r)||isPhone(r)?'':r.includes('@')?'That email looks incomplete. Use one like name@example.com.':'Please enter a full phone number, like 054 123 4567, or an email address.')};
+  $('reach').setCustomValidity(!r?'Please enter your email or phone number.':isEmail(r)||isPhone(r)?'':r.includes('@')?'That email looks incomplete. Use one like name@example.com.':'Please enter a Ghana phone number, like 054 123 4567, or an email address.')};
 for(const i of ['who','reach'])$(i).addEventListener('change',check);
 $('form').addEventListener('input',check);for(const b of all('#form .btn'))b.addEventListener('click',check);check();
 $('form').onsubmit=e=>{e.preventDefault();
