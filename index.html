@@ -78,9 +78,8 @@ header nav a:hover{color:var(--yellow)}
 #d-art{background:linear-gradient(90deg,var(--black) 2%,var(--yellow) 46%);overflow:hidden}
 #d-art::after{background:linear-gradient(90deg,var(--black),#1D1D1D00 34%)}
 #d-art img{position:absolute;width:auto;height:62%;border-radius:8px;box-shadow:0 14px 34px #0007}
-#d-art img:nth-child(1){left:11%;top:24%;transform:rotate(-7deg)}
-#d-art img:nth-child(2){right:3%;top:11%;height:78%;transform:rotate(5deg)}
-#d-art img:nth-child(3){left:28%;top:17%;height:66%}
+#d-art img:nth-child(1){right:5%;top:11%;height:78%;transform:rotate(5deg)}
+#d-art img:nth-child(2){left:20%;top:17%;height:66%;transform:rotate(-4deg)}
 .slide .copy{position:relative;padding:48px max(5vw,16px);width:min(100%,calc(47vw + 5vw))}
 .slide .kind{color:var(--yellow);font-weight:600}
 .slide h2{font-size:clamp(46px,6.4vw,96px);line-height:1;letter-spacing:-.035em;margin:10px 0 18px}
@@ -182,6 +181,11 @@ form.card{display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;padding:clamp
 .after b{display:block;font:800 18px/1.4 var(--head)}
 .after span{color:var(--soft);font-size:16px}
 #done .soft{margin-top:8px}
+summary{cursor:pointer;font-weight:600;padding:12px 0}
+summary:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:4px}
+.extra{display:grid;gap:22px;padding-top:12px}
+.trap{position:absolute;left:-9999px}
+#go-book:disabled{opacity:.7;cursor:progress}
 .full{grid-column:1/-1}
 label,legend{font-weight:600;font-size:16px;margin-bottom:8px;display:block;padding:0}
 input:not([type=radio]),textarea,select{width:100%;min-height:50px;padding:12px 14px;font:16px/1.4 var(--body);color:#fff;background:var(--black);border:1px solid #8a8578;border-radius:9px}
@@ -195,7 +199,8 @@ fieldset{border:0}
 .chips input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
 #picked{border-radius:9px;font-weight:600;padding:12px 16px;margin-bottom:14px;max-width:none}
 #done{padding:24px;margin-top:14px}
-#done pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 var(--body);margin:14px 0 20px}
+#done pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 var(--body);margin:14px 0 0}
+#done .row{margin-top:20px}
 
 /* contact */
 .contact .in{display:grid;grid-template-columns:1.2fr 1fr;gap:32px clamp(32px,6vw,90px);align-items:center}
@@ -235,7 +240,7 @@ dialog .row{margin-top:20px}
   header nav a{padding:13px 0;font-size:20px;border-bottom:1px solid var(--line)}
   .slide{display:block;min-height:0}
   #p-art img{-webkit-mask-image:none;mask-image:none}
-  #d-art{background:linear-gradient(var(--yellow) 60%,var(--black))}#d-art img:nth-child(1){left:-12%}#d-art img:nth-child(2){right:1%}#d-art img:nth-child(3){left:8%}
+  #d-art{background:linear-gradient(var(--yellow) 60%,var(--black))}#d-art img:nth-child(1){right:3%}#d-art img:nth-child(2){left:4%}
   .art{position:relative;inset:auto;height:clamp(230px,38vh,400px)}
   .art::after,#d-art::after{background:linear-gradient(#1D1D1D00 60%,var(--black))}
   .slide .copy{width:100%;padding-block:14px 34px}
@@ -271,7 +276,7 @@ dialog .row{margin-top:20px}
 <path id="com" d="M879 224.3C962 224.3 1017 290 1017 367C1017 421 990 468 946 500C905 532 860 549 806 556C843 541 868 524 876 504.5C800 504 741 443 741 365C741 287 802 224.3 879 224.3Z"/><path id="len" d="M881.34 277.78C833.06 277.78 791.70 317.62 791.70 367.61C791.70 416.20 831.01 457.78 882.46 457.78C930.77 457.78 971.85 416.58 971.85 367.15C971.85 358.02 970.99 345 960.21 345C953.25 345 945.87 349.83 938.49 349.83C915.49 349.83 899.59 331.54 899.59 308.74C899.59 300.78 904.67 296.90 904.67 289.10C904.67 284.22 900.69 279.77 895.02 278.77C890.75 278.02 886.69 277.78 881.34 277.78ZM959.1 304.7C959.1 315.53 950.33 324.30 939.5 324.30C928.67 324.30 919.90 315.53 919.90 304.7C919.90 293.87 928.67 285.10 939.5 285.10C950.33 285.10 959.1 293.87 959.1 304.7Z"/>
 <clipPath id="cc"><use href="#com"/></clipPath>
 </defs></svg>
-<div id="strip" class="k"><a href="#book">Talk to GAB Studios. <b>Plan a shoot &rarr;</b></a><div><span>Photography</span><span>Film</span><span>Design</span></div></div>
+<div id="strip" class="k"><a href="#book">Talk to GAB Studios. <b>Plan a shoot &rarr;</b></a><div><span>Photography</span><span>Video</span><span>Design</span></div></div>
 <header class="k">
   <a href="#home" aria-label="GAB Studios, home"><svg aria-hidden="true"><use href="#word"/></svg></a>
   <nav id="nav" aria-label="Main"><a href="#services">Services</a><a href="#work">Work</a><a href="#flyers">Flyers</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
@@ -282,15 +287,15 @@ dialog .row{margin-top:20px}
 <main>
 <section id="home" aria-label="What we do"><h1 class="sr">GAB Studios: photography and cinematic video</h1>
   <div id="slides" class="k">
-    <div class="slide long on" id="sl0" role="tabpanel" aria-labelledby="tab0"><div class="art" id="f-art"><img src="assets/slide-film.jpg" width="1600" height="1066" alt="A camera operator watching a choir on a phone mounted on a tripod"></div><div class="copy"><p class="kind">Film</p><h2 class="two">Your story, shot and cut <span>to be watched.</span></h2><p>Promo films, music videos and event coverage, from first idea to final cut.</p><div class="row"><button type="button" class="btn main" data-s="Film" data-n="A film">Plan a film</button><a class="btn line" href="#work">See the work</a></div></div></div>
+    <div class="slide long on" id="sl0" role="tabpanel" aria-labelledby="tab0"><div class="art" id="f-art"><img src="assets/slide-film.jpg" width="1600" height="1066" alt="A camera operator watching a choir on a phone mounted on a tripod"></div><div class="copy"><p class="kind">Video</p><h2 class="two">Your story, shot and cut <span>to be watched.</span></h2><p>Promos, music videos and event coverage, from first idea to final cut.</p><div class="row"><button type="button" class="btn main" data-s="Video" data-n="A video">Plan a video</button><a class="btn line" href="#work">See the work</a></div></div></div>
     <div class="slide long" id="sl1" role="tabpanel" aria-labelledby="tab1"><div class="art" id="p-art"><img src="assets/slide-photography.jpg" width="853" height="1280" alt="A studio portrait of a woman in a blue beaded top with lace sleeves, looking up"></div><div class="copy"><p class="kind">Photography</p><h2 class="two">Pictures with presence. <span>People will look twice.</span></h2><p>Portraits, products and events, lit and directed in the studio or on location.</p><div class="row"><button type="button" class="btn main" data-s="Photography" data-n="A photo shoot">Book a shoot</button><a class="btn line" href="#work">See the work</a></div></div></div>
-    <div class="slide long" id="sl2" role="tabpanel" aria-labelledby="tab2"><div class="art" id="d-art"><img src="assets/flyer-communion.jpg" width="1200" height="1200" alt="Communion Service flyer"><img src="assets/flyer-graduate.jpg" width="900" height="1200" alt="Graduate with us flyer"><img src="assets/flyer-pcm.jpg" width="1200" height="1200" alt="PCM Overview flyer"></div><div class="copy"><p class="kind">Design</p><h2 class="two">Look like the business <span>you want to be.</span></h2><p>Logos, flyers, packaging and social graphics that hold together wherever they appear.</p><div class="row"><button type="button" class="btn main" data-s="Design" data-n="Design work">Start a design</button><a class="btn line" href="#flyers">See flyers</a></div></div></div>
+    <div class="slide long" id="sl2" role="tabpanel" aria-labelledby="tab2"><div class="art" id="d-art"><img src="assets/flyer-graduate.jpg" width="900" height="1200" alt="Graduate with us flyer"><img src="assets/flyer-pcm.jpg" width="1200" height="1200" alt="PCM Overview flyer"></div><div class="copy"><p class="kind">Design</p><h2 class="two">Look like the business <span>you want to be.</span></h2><p>Logos, flyers, packaging and social graphics that hold together wherever they appear.</p><div class="row"><button type="button" class="btn main" data-s="Design" data-n="Design work">Start a design</button><a class="btn line" href="#flyers">See flyers</a></div></div></div>
   </div>
-  <div id="tabs" class="k"><div role="tablist" aria-label="Opening banner"><button type="button" role="tab" id="tab0" aria-controls="sl0"><small>01</small>Film</button><button type="button" role="tab" id="tab1" aria-controls="sl1"><small>02</small>Photography</button><button type="button" role="tab" id="tab2" aria-controls="sl2"><small>03</small>Design</button></div><button type="button" id="play">Pause</button></div>
+  <div id="tabs" class="k"><div role="tablist" aria-label="Opening banner"><button type="button" role="tab" id="tab0" aria-controls="sl0"><small>01</small>Video</button><button type="button" role="tab" id="tab1" aria-controls="sl1"><small>02</small>Photography</button><button type="button" role="tab" id="tab2" aria-controls="sl2"><small>03</small>Design</button></div><button type="button" id="play">Pause</button></div>
 </section>
 
 <form id="quick" class="k"><div class="in"><h2>Plan your session</h2>
-  <div><label for="q-service">Service</label><select id="q-service"><option selected>Photography</option><option>Film</option><option>Design</option><option>A mix</option></select></div>
+  <div><label for="q-service">Service</label><select id="q-service"><option selected>Photography</option><option>Video</option><option>Design</option><option>A mix</option></select></div>
   <div><label for="q-day">Date</label><input type="date" id="q-day" required></div>
   <button class="btn main">Continue</button></div></form>
 
@@ -301,7 +306,7 @@ dialog .row{margin-top:20px}
 
 <section class="band k alt" id="work"><div class="in">
   <div class="top"><h2 class="two">See the work. <span>Picture yours.</span></h2>
-    <div class="row filters" role="group" aria-label="Filter work"><button type="button" class="btn line" aria-pressed="true">All</button><button type="button" class="btn line" aria-pressed="false">Studio portraits</button><button type="button" class="btn line" aria-pressed="false">Outdoors</button><button type="button" class="btn line" aria-pressed="false">Events</button><button type="button" class="btn line" aria-pressed="false">Film</button><a class="btn line" href="#flyers">Flyers &darr;</a></div></div>
+    <div class="row filters" role="group" aria-label="Filter work"><button type="button" class="btn line" aria-pressed="true">All</button><button type="button" class="btn line" aria-pressed="false">Studio portraits</button><button type="button" class="btn line" aria-pressed="false">Outdoors</button><button type="button" class="btn line" aria-pressed="false">Events</button><button type="button" class="btn line" aria-pressed="false">Video</button><a class="btn line" href="#flyers">Flyers &darr;</a></div></div>
   <div id="grid"></div>
 </div></section>
 
@@ -309,7 +314,7 @@ dialog .row{margin-top:20px}
   <div class="top"><h2 class="two">One studio, <span>start to finish.</span></h2><p>Clear plans, plain words and no surprises on the day.</p></div>
   <div class="trio">
     <div class="card"><h3>Photography</h3><p>One clear light, real shadows, honest skin tones.</p><ul><li><button type="button" class="pick" data-s="Photography">Portraits and headshots</button></li><li><button type="button" class="pick" data-s="Photography">Weddings and events</button></li><li><button type="button" class="pick" data-s="Photography">Products and campaigns</button></li></ul></div>
-    <div class="card"><h3>Film</h3><p>Open wide, move close, then hold.</p><ul><li><button type="button" class="pick" data-s="Film">Company and promo films</button></li><li><button type="button" class="pick" data-s="Film">Music videos</button></li><li><button type="button" class="pick" data-s="Film">Editing and colour</button></li></ul></div>
+    <div class="card"><h3>Video</h3><p>Open wide, move close, then hold.</p><ul><li><button type="button" class="pick" data-s="Video">Company and promo videos</button></li><li><button type="button" class="pick" data-s="Video">Music videos</button></li><li><button type="button" class="pick" data-s="Video">Editing and colour</button></li></ul></div>
     <div class="card"><h3>Design</h3><p>The words and shapes around the pictures.</p><ul><li><button type="button" class="pick" data-s="Design">Flyers and posters</button></li><li><button type="button" class="pick" data-s="Design">Logos and brand identity</button></li><li><button type="button" class="pick" data-s="Design">Social and web graphics</button></li></ul></div>
   </div>
   <div class="ask y"><div><h3>Need more than one of these?</h3><p>Tell us what it's for and we'll suggest the right mix.</p></div><button type="button" class="btn main" data-s="A mix" data-n="A mix of services">Plan a mix</button></div>
@@ -347,33 +352,36 @@ dialog .row{margin-top:20px}
 </div></section>
 
 <section class="band k alt book" id="book"><div class="in">
-  <div><h2 id="b-head" class="two" tabindex="-1">Book a session. <span>Bring the idea.</span></h2><p class="soft" style="margin-top:18px">Tell us what you need and when. Your request opens in WhatsApp as a message, ready for you to send.</p></div>
+  <div><h2 id="b-head" class="two" tabindex="-1">Book a session. <span>Bring the idea.</span></h2><p class="soft" id="b-intro" style="margin-top:18px">Tell us what you need and when. Your request opens in WhatsApp as a message, ready for you to send.</p></div>
   <div>
     <p id="picked" class="y" role="status" hidden></p>
     <form id="form" class="card">
       <fieldset class="full"><legend>What do you need?</legend><div class="chips">
         <label><input type="radio" name="service" id="s-photo" value="Photography" checked required><span>Photography</span></label>
-        <label><input type="radio" name="service" id="s-film" value="Film"><span>Film</span></label>
+        <label><input type="radio" name="service" id="s-film" value="Video"><span>Video</span></label>
         <label><input type="radio" name="service" id="s-design" value="Design"><span>Design</span></label>
         <label><input type="radio" name="service" id="s-mix" value="A mix"><span>A mix</span></label></div></fieldset>
       <fieldset class="full" id="kind-box"><legend>What kind?</legend><div class="chips" id="kinds"></div></fieldset>
       <div class="full"><label for="day" id="day-label">Preferred date</label><input type="date" id="day" name="day" required></div>
+      <div><label for="who">Your name</label><input id="who" name="who" autocomplete="name" required></div>
+      <div><label for="reach">Phone number</label><input type="tel" id="reach" name="reach" autocomplete="tel" placeholder="054 123 4567" required></div>
+      <details class="full" id="more"><summary>Add more details (optional)</summary><div class="extra">
       <fieldset class="full" id="time-box"><legend>Time of day</legend><div class="chips">
-        <label><input type="radio" name="time" id="t-am" value="Morning" checked><span>Morning</span></label>
+        <label><input type="radio" name="time" id="t-am" value="Morning"><span>Morning</span></label>
         <label><input type="radio" name="time" id="t-pm" value="Afternoon"><span>Afternoon</span></label>
         <label><input type="radio" name="time" id="t-eve" value="Evening"><span>Evening</span></label></div></fieldset>
       <fieldset class="full" id="where-box"><legend>Where?</legend><div class="chips">
-        <label><input type="radio" name="where" id="w-studio" value="In the studio" required><span>In the studio</span></label>
+        <label><input type="radio" name="where" id="w-studio" value="In the studio"><span>In the studio</span></label>
         <label><input type="radio" name="where" id="w-loc" value="On location"><span>On location</span></label>
         <label><input type="radio" name="where" id="w-unsure" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
-      <div class="full" id="area-box" hidden><label for="area">Which area or venue?</label><input id="area" name="area" disabled required></div>
-      <div><label for="who">Your name</label><input id="who" name="who" autocomplete="name" required></div>
-      <div><label for="reach">Ghana phone or email</label><input id="reach" name="reach" required></div>
-      <div class="full"><label for="brief">About the project (optional)</label><textarea id="brief" name="brief"></textarea></div>
-      <div class="full row"><button class="btn main" id="go-wa" value="wa">Continue on WhatsApp</button><button class="btn line" id="go-mail" value="mail">Use email instead</button></div>
+      <div class="full" id="area-box" hidden><label for="area">Which area or venue?</label><input id="area" name="area" disabled></div>
+      <div class="full"><label for="brief">About the project</label><textarea id="brief" name="brief"></textarea></div>
+      </div></details>
+      <p class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></p>
+      <div class="full row"><button class="btn main" id="go-book" value="book" hidden disabled>Book now</button><button class="btn main" id="go-wa" value="wa">Continue on WhatsApp</button><button class="btn line" id="go-mail" value="mail">Use email instead</button></div>
     </form>
     <div id="done" class="card" tabindex="-1" hidden><h3 id="done-head"></h3><p id="hint" class="soft" role="status"></p><pre id="msg"></pre>
-      <div class="row"><a class="btn main" id="wa" target="_blank" rel="noopener" hidden>Open WhatsApp</a><a class="btn line" id="mail">Open email</a><button type="button" class="btn line" id="copy">Copy message</button></div></div>
+      <div class="row"><a class="btn main" id="wa" target="_blank" rel="noopener" hidden>Open WhatsApp</a><a class="btn line" id="mail">Open email</a><button type="button" class="btn line" id="copy">Copy message</button><button type="button" class="btn line" id="again" hidden>Make another request</button></div></div>
   </div>
   <div class="after"><h3>What happens next</h3><ol>
     <li><b>We reply</b><span>We check the date and answer your questions.</span></li>
@@ -402,14 +410,15 @@ dialog .row{margin-top:20px}
 <nav id="bar" class="k" aria-label="Quick actions"><a class="btn line" id="b-call" hidden>Call</a><a class="btn line" id="b-wa" hidden>WhatsApp</a><a class="btn line" id="b-work" href="#work">See the work</a><a class="btn main" href="#book">Book</a></nav>
 
 <dialog id="view" class="k" aria-labelledby="v-title"><div id="v-art"></div><div class="txt"><h3 id="v-title"></h3><p class="soft" id="v-text"></p>
-  <div class="row"><a class="btn main" id="watch" target="_blank" rel="noopener" hidden>Watch the film</a><button type="button" class="btn line" id="prev">Previous</button><button type="button" class="btn line" id="next">Next</button><button type="button" class="btn main" id="shut">Close</button></div></div></dialog>
+  <div class="row"><a class="btn main" id="watch" target="_blank" rel="noopener" hidden>Watch the video</a><button type="button" class="btn line" id="prev">Previous</button><button type="button" class="btn line" id="next">Next</button><button type="button" class="btn main" id="shut">Close</button></div></div></dialog>
 
 <script>
 {
 /* ---- Edit these ----
    whatsapp: full number with country code, digits only, for example 233200000000.
+   bookings: the web app address of booking-script.gs, for one-tap booking. While it is empty the form opens WhatsApp instead.
    phoneReady: change to true once phone is the real number, to show the Call button on phones. */
-const studio={whatsapp:'233543790909',phoneReady:true,email:'gabsdesign4@gmail.com',phone:'+233 54 379 0909',instagram:'gabstudios7',tiktok:'gabs_studios7'};
+const studio={whatsapp:'233543790909',phoneReady:true,email:'gabsdesign4@gmail.com',phone:'+233 54 379 0909',instagram:'gabstudios7',tiktok:'gabs_studios7',bookings:'https://script.google.com/macros/s/AKfycbzuN_MrcViFiFG7XM5LhGoBp8EhGvmH8LTAs_snhmISOWgS2zxAMzwp1KZ4aBj9JA/exec'};
 
 /* The studio's own photos and films, shown in groups (g). Flyers go in the flyers list below. img is a file in assets; at moves the crop on the card (0% top, 100% bottom).
    For a film, add film:"https://youtu.be/..." to its line and a Watch button appears. */
@@ -426,9 +435,9 @@ const work=[
  {t:'All together',g:'Events',k:'GNAAS Congress 2026',d:'A relaxed group portrait outdoors.',img:'event-congress-group',w:1200,h:800,alt:'Seven smartly dressed men smiling and making peace signs outdoors at GNAAS Congress'},
  {t:'Behind the scenes',g:'Events',k:'GNAAS Congress 2026',d:'The people who keep an event moving.',img:'event-congress-media',w:1200,h:800,alt:'Two men in GNAAS Media vests talking beside two others outside the congress hall'},
  {t:'Out with Virtus Foundation',g:'Events',k:'Event',d:'Event coverage for Virtus Foundation.',img:'photo-virtus',w:1200,h:800,alt:'A group in Virtus Foundation T-shirts standing together outdoors'},
- {t:'Start with a smile',g:'Film',k:'Short film, 37 seconds',d:'Beginning the month with a smile.',film:'https://www.tiktok.com/@gabs_studios7/video/7612449482646555924',img:'film-smile',w:900,h:1600,at:'13%',alt:'A woman in sunglasses and a blue headband laughing in the sun'},
- {t:'Filming the choir',g:'Film',k:'Film',d:'Behind the camera while a choir performs.',img:'film-choir',w:1200,h:800,alt:'A camera operator watching a choir on a phone mounted on a tripod'},
- {t:'On the tripod',g:'Film',k:'Film',d:'The same choir, framed on screen.',img:'film-tripod',w:1200,h:800,alt:'A phone on a tripod showing a choir in blue and pink dresses, the room blurred behind'},
+ {t:'Start with a smile',g:'Video',k:'Short video, 37 seconds',d:'Beginning the month with a smile.',film:'https://www.tiktok.com/@gabs_studios7/video/7612449482646555924',img:'film-smile',w:900,h:1600,at:'13%',alt:'A woman in sunglasses and a blue headband laughing in the sun'},
+ {t:'Filming the choir',g:'Video',k:'Video',d:'Behind the camera while a choir performs.',img:'film-choir',w:1200,h:800,alt:'A camera operator watching a choir on a phone mounted on a tripod'},
+ {t:'On the tripod',g:'Video',k:'Video',d:'The same choir, framed on screen.',img:'film-tripod',w:1200,h:800,alt:'A phone on a tripod showing a choir in blue and pink dresses, the room blurred behind'},
 ];
 
 /* Featured project: the title must match one in the list above */
@@ -436,16 +445,14 @@ const story={t:"A rose for graduation",who:"Night shoot",c:["Outdoors, after dar
 
 const flyers=[
  {t:"Graduate with us",img:'flyer-graduate',w:900,h:1200,alt:'Graduation photo packages flyer by GABs and Don Cyrus Media'},
- {t:"Communion service",img:'flyer-communion',w:1200,h:1200,alt:'Communion Service flyer with a silver cup, bread and wheat'},
- {t:"PCM Overview",img:'flyer-pcm',w:1200,h:1200,alt:'PCM Overview flyer in pink, purple and blue with a smiling speaker'},
- {t:"Onward in Sacrifice",img:'flyer-quote',w:1200,h:1200,alt:'Daily quote design for the Coastal Ignite Pathfinder Club camp'}];
+ {t:"PCM Overview",img:'flyer-pcm',w:1200,h:1200,alt:'PCM Overview flyer in pink, purple and blue with a smiling speaker'}];
 /* Cards under "What do you need today?" */
 const needs=[
  ["Take my portrait","Headshots, graduation and personal shoots.","Photography","Book a portrait|Portraits and headshots",'<circle cx="12" cy="8" r="4.5"/><path d="M3.5 21.5c1-5 4.5-7 8.5-7s7.500 2 8.500 7"/>'],
- ["Cover my wedding or event","The moments that matter, in pictures or film.","A mix","Book event cover",'<path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5M9 15l2 2 4-4"/>'],
- ["Make a company film","Show the people doing the job.","Film","Plan a film|Company and promo films",'<path d="M2 5h14v14H2zM16 10l6-4v12l-6-4z"/>'],
+ ["Cover my wedding or event","The moments that matter, in pictures or video.","A mix","Book event cover",'<path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5M9 15l2 2 4-4"/>'],
+ ["Make a company video","Show the people doing the job.","Video","Plan a video|Company and promo videos",'<path d="M2 5h14v14H2zM16 10l6-4v12l-6-4z"/>'],
  ["Photograph my products","Clear pictures for your shop and social pages.","Photography","Book a product shoot|Products and campaigns",'<path d="M3 8l2-5h14l2 5v13H3zM3 8h18M9 12h6"/>'],
- ["Film a music video","From the first idea to the final cut.","Film","Plan a video|Music videos",'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],
+ ["Shoot a music video","From the first idea to the final cut.","Video","Plan a music video|Music videos",'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],
  ["Design a flyer","For your event, offer or church programme.","Design","Order a flyer|Flyers and posters",'<path d="M5 2h14v20H5zM9 7h6M9 11h6M9 15h3"/>']];
 
 const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)];
@@ -459,12 +466,12 @@ $("reel").innerHTML=flyers.map(f=>`<figure>${svg(f)}<figcaption>${f.t}</figcapti
 /* work grid and pop-up */
 let shown=work,list=work,at=0;
 const draw=k=>{shown=k==='All'?work:work.filter(w=>w.g===k);
-  $('grid').innerHTML=[...new Set(shown.map(w=>w.g))].map(g=>`<div class="set${g==='Film'||g==='Events'?' wide':''}"><h3>${g}</h3>${shown.map((w,i)=>w.g!==g?'':`<button type="button" class="card" data-i="${i}">${w.film?`<i class="shot">${svg(w)}</i>`:svg(w)}<span><small>${w.k}</small><b>${w.t}</b><em>${w.d}</em></span></button>`).join('')}</div>`).join('')};
+  $('grid').innerHTML=[...new Set(shown.map(w=>w.g))].map(g=>`<div class="set${g==='Video'||g==='Events'?' wide':''}"><h3>${g}</h3>${shown.map((w,i)=>w.g!==g?'':`<button type="button" class="card" data-i="${i}">${w.film?`<i class="shot">${svg(w)}</i>`:svg(w)}<span><small>${w.k}</small><b>${w.t}</b><em>${w.d}</em></span></button>`).join('')}</div>`).join('')};
 const filters=all('.filters button');
 filters.forEach(b=>b.onclick=()=>{filters.forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.textContent)});
 draw('All');
 const view=$('view');
-const show=i=>{at=(i+list.length)%list.length;const w=list[at];$("watch").hidden=!w.film;$("watch").href=w.film||"#";$("watch").textContent=/tiktok\.com/.test(w.film)?"Watch on TikTok":"Watch the film";$("shut").className=w.film?"btn line":"btn main";$('v-art').innerHTML=svg(w);$('v-title').textContent=w.t;$('v-text').textContent=w.k+'. '+w.d};
+const show=i=>{at=(i+list.length)%list.length;const w=list[at];$("watch").hidden=!w.film;$("watch").href=w.film||"#";$("watch").textContent=/tiktok\.com/.test(w.film)?"Watch on TikTok":"Watch the video";$("shut").className=w.film?"btn line":"btn main";$('v-art').innerHTML=svg(w);$('v-title').textContent=w.t;$('v-text').textContent=w.k+'. '+w.d};
 $('grid').onclick=e=>{const b=e.target.closest('button');if(b){list=shown;show(+b.dataset.i);view.showModal()}};
 $('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);$('shut').onclick=()=>view.close();
 view.onclick=e=>{if(e.target===view)view.close()};
@@ -486,6 +493,7 @@ $("play").onclick=()=>play(!timer);go(0);play(!still);
 
 const slide=d=>{const r=$("reel");r.scrollBy({left:d*(r.firstChild.offsetWidth+16),behavior:still?"auto":"smooth"})};
 $("back").onclick=()=>slide(-1);$("fwd").onclick=()=>slide(1);
+new ResizeObserver(()=>{const r=$("reel");$("back").hidden=$("fwd").hidden=r.scrollWidth<=r.clientWidth+1}).observe($("reel"));
 
 /* phone menu */
 const menu=o=>{$("nav").classList.toggle("open",o);$("menu").setAttribute("aria-expanded",o);$("menu").textContent=o?"Close":"Menu"};
@@ -494,7 +502,7 @@ $("nav").onclick=e=>{if(e.target.closest("a"))menu(false)};
 addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
 
 /* booking form: the kinds match the services list; questions change with the job */
-const kinds={Photography:["Portraits and headshots","Weddings and events","Products and campaigns"],Film:["Company and promo films","Music videos","Editing and colour"],Design:["Flyers and posters","Logos and brand identity","Social and web graphics"]};
+const kinds={Photography:["Portraits and headshots","Weddings and events","Products and campaigns"],Video:["Company and promo videos","Music videos","Editing and colour"],Design:["Flyers and posters","Logos and brand identity","Social and web graphics"]};
 const on=n=>(document.querySelector(`[name=${n}]:checked`)||{}).value||"";
 let drawn="";
 const use=(box,yes)=>{box.hidden=!yes;box.disabled=!yes};
@@ -508,11 +516,11 @@ $("form").addEventListener("change",shape);shape();
 
 /* service shortcuts fill in the booking form */
 let auto="";
-const choose=s=>{for(const r of all("[name=service]"))if(r.value===s)r.click()};
+const choose=s=>{fresh();for(const r of all("[name=service]"))if(r.value===s)r.click()};
 all("[data-s]").forEach(b=>b.onclick=()=>{
   const name=b.dataset.n||b.textContent,kind=b.dataset.n?b.dataset.k:name,n=kind?"":"I need: "+name+".",br=$("brief");choose(b.dataset.s);shape();
   const pick=all("[name=kind]").find(r=>r.value===kind);if(pick){pick.checked=true;shape()}
-  if(!br.value.trim()||br.value===auto){br.value=auto=n;br.dispatchEvent(new Event("input",{bubbles:true}))}
+  if(!br.value.trim()||br.value===auto){br.value=auto=n;if(n)$("more").open=true;br.dispatchEvent(new Event("input",{bubbles:true}))}
   $("picked").textContent="Your request: "+name+". Now fill in the rest.";$("picked").hidden=false;
   (innerWidth>900?$("book"):$("picked")).scrollIntoView();$("b-head").focus({preventScroll:true})});
 $("quick").onsubmit=e=>{e.preventDefault();
@@ -539,33 +547,53 @@ float();
 const now=new Date(),two=n=>String(n).padStart(2,'0');
 $('day').min=$('q-day').min=`${now.getFullYear()}-${two(now.getMonth()+1)}-${two(now.getDate())}`;
 $('yr').textContent=now.getFullYear();
-/* the contact box must hold an email address or a Ghana phone number: 10 digits starting 02, 03 or 05, or the same with 233 in front */
-const isEmail=s=>/^[^\s@,;]+@[^\s@,;.]+(\.[^\s@,;.]+)*\.[a-z]{2,}$/i.test(s);
-const isPhone=s=>/^\+?[\d\s().-]+$/.test(s)&&/^(0|(00)?2330?)[235]\d{8}$/.test(s.replace(/\D/g,''));
+/* Ghana numbers: 10 digits starting 02, 03 or 05, or the same with 233 in front. Other countries: + or 00, then 8 to 15 digits */
+const isPhone=s=>{const n=s.replace(/\D/g,"");if(!/^\+?[\d\s().-]+$/.test(s))return false;if(/^(0|(00)?2330?)[235]\d{8}$/.test(n))return true;const x=s[0]==="+"?n:n.startsWith("00")?n.slice(2):"";return /^[1-9]\d{7,14}$/.test(x)&&!x.startsWith("233")};
 const check=()=>{const who=$('who').value.trim(),r=$('reach').value.trim();
-  $('area').setCustomValidity($('area').value.trim()?'':'Please tell us the area or venue.');
   $('who').setCustomValidity(/\p{L}/u.test(who)?'':'Please enter your name.');
-  $('reach').setCustomValidity(!r?'Please enter your email or phone number.':isEmail(r)||isPhone(r)?'':r.includes('@')?'That email looks incomplete. Use one like name@example.com.':'Please enter a Ghana phone number, like 054 123 4567, or an email address.')};
+  $('reach').setCustomValidity(!r?'Please enter your phone number.':isPhone(r)?'':'Please check your phone number. Use 054 123 4567, or start with + and the country code if it is not a Ghana number.')};
 for(const i of ['who','reach'])$(i).addEventListener('change',check);
 $('form').addEventListener('input',check);for(const b of all('#form .btn'))b.addEventListener('click',check);check();
-$('form').onsubmit=e=>{e.preventDefault();
+/* one-tap booking when studio.bookings is set; WhatsApp and email stay as the backup */
+const oneTap=!!studio.bookings;
+if(oneTap){$('go-book').hidden=$('go-book').disabled=false;$('go-wa').className='btn line';$('go-wa').textContent='Use WhatsApp instead';$('go-mail').hidden=$('go-mail').disabled=true;
+  $('b-intro').textContent="Tell us what you need and when, then tap Book now. We'll reply to confirm your date."}
+const fresh=()=>{$('form').hidden=false;$('done').hidden=true};
+let sent='',ticket='';
+/* head, text, then what to show: the message, the send buttons, another request */
+const say=(head,text,send)=>{$('done-head').textContent=head;$('hint').textContent=text;
+  $('msg').hidden=$('mail').hidden=$('copy').hidden=!send;$('wa').hidden=!studio.whatsapp||!send;$('again').hidden=send;
+  $('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center'})};
+$('form').onsubmit=async e=>{e.preventDefault();
+  const by=e.submitter?e.submitter.value:oneTap?'book':'wa';
   const f=Object.fromEntries(new FormData(e.target)),[y,m,d]=f.day.split('-').map(Number);
   const date=new Date(y,m-1,d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const kind=f.kind&&f.kind!=='Something else'?f.kind:'',shoot=!!f.time,viaMail=!studio.whatsapp||(e.submitter&&e.submitter.value==='mail');
+  const kind=f.kind&&f.kind!=='Something else'?f.kind:'',shoot=!$('time-box').hidden,name=f.who.trim(),reach=f.reach.trim();
+  const where=f.where?f.where+(f.area&&f.area.trim()?', '+f.area.trim():''):'';
   const text=['Hi GAB Studios,','',
     `I need: ${f.service}${kind?', '+kind.toLowerCase():f.kind?', something else':''}`,
-    shoot?`Preferred date: ${date}, ${f.time.toLowerCase()}`:`Needed by: ${date}`,
-    ...(shoot?[`Where: ${f.where}${f.area?', '+f.area.trim():''}`]:[]),
-    `Name: ${f.who.trim()}`,`Contact: ${f.reach.trim()}`,
+    `${shoot?'Preferred date':'Needed by'}: ${date}${f.time?', '+f.time.toLowerCase():''}`,
+    ...(where?[`Where: ${where}`]:[]),`Name: ${name}`,`Contact: ${reach}`,
     ...(f.brief.trim()?['',f.brief.trim()]:[])].join('\n');
   $('msg').textContent=text;
   $('mail').href=`mailto:${studio.email}?subject=${encodeURIComponent('Booking request: '+(kind||f.service))}&body=${encodeURIComponent(text)}`;
   if(studio.whatsapp)$('wa').href=wa(text);
-  $('done-head').textContent=viaMail?'Now press send in your email':'Now press send in WhatsApp';
-  $('hint').textContent=`Your request reaches us once you press send. If ${viaMail?'your email':'WhatsApp'} didn't open, use a button below.`;
-  $('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center'});
-  $(viaMail?'mail':'wa').click()};$('form').oninput=()=>{$('done').hidden=true};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('hint').textContent=`Copied. Paste it into a message to ${studio.email}.`}catch{$('hint').textContent='Copying was blocked. Select the text above and copy it.'}};
+  if(by==='book'&&oneTap){
+    const go=$('go-book');if(go.disabled)return;go.disabled=true;go.textContent='Sending...';
+    /* the same request keeps its ticket, so trying again cannot save it twice */
+    if(text!==sent){sent=text;ticket=Date.now().toString(36)+Math.random().toString(36).slice(2)}
+    let ok=false;
+    try{const r=await fetch(studio.bookings,{method:'POST',body:JSON.stringify({id:ticket,service:f.service,kind:f.kind||'',date:f.day,time:f.time||'',where,name,contact:reach,details:f.brief.trim(),website:f.website}),signal:AbortSignal.timeout(25000)});ok=(await r.json()).ok===true}catch{}
+    go.disabled=false;go.textContent='Book now';
+    if(ok){$('form').reset();auto='';drawn='';sent='';shape();check();$('more').open=false;$('picked').hidden=true;$('form').hidden=true;
+      say('Request received',`Thank you, ${name}. We'll reply on ${reach} to confirm your date. If that isn't right, please make another request.`,false)}
+    else say("We couldn't confirm your booking",'Please try Book now again, or send it to us with a button below.',true);
+    return}
+  const viaMail=!studio.whatsapp||by==='mail';
+  say(viaMail?'Now press send in your email':'Now press send in WhatsApp',`Your request reaches us once you press send. If ${viaMail?'your email':'WhatsApp'} didn't open, use a button below.`,true);
+  $(viaMail?'mail':'wa').click()};
+$('form').oninput=()=>{$('done').hidden=true};
+$('again').onclick=()=>{fresh();$('form').scrollIntoView();$('s-photo').focus({preventScroll:true})};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('hint').textContent=`Copied. Paste it into a message to ${studio.email}.`}catch{$('hint').textContent='Copying was blocked. Select the text above and copy it.'}};
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
