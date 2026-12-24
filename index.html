@@ -5,268 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GAB Studios</title>
 <meta name="claude:search" content="Website for GAB Studios, a photography and video production company that also offers design. Visitors pick what they need from service cards, browse and filter a portfolio and flyers, see how the studio works and prepare a booking request. Bold yellow, black and paper look with pictures framed in a large comma. Also: photographer site, film studio portfolio, landing page.">
+<script>/* old one-page links go to their new pages */
+{const to={'#book':'book.html','#work':'work.html','#flyers':'work.html#flyers','#about':'about.html','#contact':'contact.html','#services':'services.html'}[location.hash];if(to)location.replace(to)}</script>
 <meta name="description" content="GAB Studios: photography and cinematic video for people and companies.">
 <!-- Remove this line when the site is ready for Google -->
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Outfit:wght@500;800&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='709 220 340 340'%3E%3Crect x='709' y='220' width='340' height='340' fill='%23FED020'/%3E%3Cpath fill='%231D1D1D' fill-rule='evenodd' d='M879 224.3C962 224.3 1017 290 1017 367C1017 421 990 468 946 500C905 532 860 549 806 556C843 541 868 524 876 504.5C800 504 741 443 741 365C741 287 802 224.3 879 224.3ZM881.34 277.78C833.06 277.78 791.70 317.62 791.70 367.61C791.70 416.20 831.01 457.78 882.46 457.78C930.77 457.78 971.85 416.58 971.85 367.15C971.85 358.02 970.99 345 960.21 345C953.25 345 945.87 349.83 938.49 349.83C915.49 349.83 899.59 331.54 899.59 308.74C899.59 300.78 904.67 296.90 904.67 289.10C904.67 284.22 900.69 279.77 895.02 278.77C890.75 278.02 886.69 277.78 881.34 277.78ZM959.1 304.7C959.1 315.53 950.33 324.30 939.5 324.30C928.67 324.30 919.90 315.53 919.90 304.7C919.90 293.87 928.67 285.10 939.5 285.10C950.33 285.10 959.1 293.87 959.1 304.7Z'/%3E%3C/svg%3E">
-<style>
-/* Colours from the GAB Studios brand guidelines */
-:root{
-  --yellow:#FED020;   /* Flash Yellow */
-  --black:#1D1D1D;    /* Body Black */
-  --paper:#F5F2EA;    /* Print Paper */
-  --head:Outfit,system-ui,sans-serif;
-  --body:Figtree,system-ui,sans-serif;
-}
-.y{--bg:var(--yellow);--ink:var(--black);--soft:var(--black);--line:#1D1D1D66;--card:#fff;--mbg:var(--black);--mfg:#fff;--tag:var(--black)}
-.k{--bg:var(--black);--ink:#fff;--soft:#D9D2C0;--line:#ffffff40;--card:#2b2b2b;--mbg:var(--yellow);--mfg:var(--black);--tag:var(--yellow);color-scheme:dark}
-.p{--bg:var(--paper);--ink:var(--black);--soft:#514c40;--line:#1D1D1D33;--card:#fff;--mbg:var(--black);--mfg:#fff;--tag:var(--black)}
-.alt{--bg:#272727;--card:#333}
-.y,.k,.p{background:var(--bg);color:var(--ink)}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--black);color:var(--black);font:17px/1.55 var(--body);overflow-x:clip}
-a{color:inherit}
-h1,h2,h3,p,ul,ol,dl,dd,fieldset,figure{margin:0;padding:0}
-ul,ol{list-style:none}
-p{max-width:62ch}
-h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:clamp(33px,4.4vw,54px)}
-h3{font-size:22px;letter-spacing:-.01em}
-svg,img{display:block}
-:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.band{padding:clamp(56px,7.5vw,104px) max(5vw,16px)}
-.in{max-width:1240px;margin:auto}
-.soft,.note{color:var(--soft)}
-.note{font-size:14px;margin-top:18px}
-.k .two span{color:var(--yellow)}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:34px}
-.top>p{max-width:25em;color:var(--soft)}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
-.btn{font:500 17px/1.2 var(--head);min-height:50px;padding:13px 22px;border:2px solid transparent;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
-.main{background:var(--mbg);color:var(--mfg)}.main:hover{background:var(--ink);color:var(--bg)}
-.y .main:hover,.p .main:hover{background:#3b3b3b;color:#fff}
-.line{border-color:#8a8578;color:var(--ink)}.line:hover{background:var(--ink);color:var(--bg)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
-
-/* top strip and header */
-#strip{font-size:15px;padding:8px max(5vw,16px);display:flex;justify-content:space-between;gap:20px}
-#strip{background:#141414}
-#strip a{text-decoration:none;padding-block:3px;white-space:nowrap}
-#strip b{color:var(--yellow);font-weight:600}
-#strip div{display:flex;gap:24px;color:var(--soft)}
-header{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px)}
-header svg{color:var(--yellow);width:112px;height:auto;aspect-ratio:1191/502}
-header nav{display:flex;gap:clamp(4px,1.6vw,22px);margin:0 auto}
-header nav a{text-decoration:none;padding:10px 8px;font:500 17px var(--head)}
-header nav a:hover{color:var(--yellow)}
-#menu{display:none}
-
-/* opening banner */
-#slides{display:grid;overflow:hidden}
-.slide{grid-area:1/1;position:relative;min-height:clamp(500px,calc(100vh - 260px),660px);display:flex;align-items:center;visibility:hidden;opacity:0;transition:opacity .6s,visibility .6s}
-.slide.on{visibility:visible;opacity:1}
-.art{position:absolute;inset:0 0 0 38%}
-.art svg,.art img{width:100%;height:100%;object-fit:cover}
-.art::after{content:"";position:absolute;inset:-2px;background:linear-gradient(90deg,var(--black),#1D1D1D00 46%)}
-#p-art img{width:min(100%,900px);margin-left:auto;object-position:50% 22%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
-#f-art img{object-position:12% 60%}
-#d-art{background:linear-gradient(90deg,var(--black) 2%,var(--yellow) 46%);overflow:hidden}
-#d-art::after{background:linear-gradient(90deg,var(--black),#1D1D1D00 34%)}
-#d-art img{position:absolute;width:auto;height:62%;border-radius:8px;box-shadow:0 14px 34px #0007}
-#d-art img:nth-child(1){right:5%;top:11%;height:78%;transform:rotate(5deg)}
-#d-art img:nth-child(2){left:20%;top:17%;height:66%;transform:rotate(-4deg)}
-.slide .copy{position:relative;padding:48px max(5vw,16px);width:min(100%,calc(47vw + 5vw))}
-.slide .kind{color:var(--yellow);font-weight:600}
-.slide h2{font-size:clamp(46px,6.4vw,96px);line-height:1;letter-spacing:-.035em;margin:10px 0 18px}
-.slide.long h2{font-size:clamp(37px,4.6vw,68px)}
-.slide p:not(.kind){font-size:clamp(18px,1.5vw,20px);max-width:29em}
-.slide .row{margin-top:28px}
-#tabs small{display:block;font:600 14px/1.3 var(--body);color:var(--yellow)}
-#tabs{padding:0 max(5vw,16px);display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
-#tabs div{display:flex;flex:1}
-#tabs [role=tab]{flex:1;min-height:64px;border-top:4px solid transparent;font:500 17px var(--head);color:var(--soft)}
-#tabs [aria-selected=true]{border-color:var(--yellow);color:#fff}
-#play{min-height:44px;padding:0 10px;color:var(--soft)}
-
-/* quick booking strip */
-#quick{--bg:#272727;border-block:1px solid var(--line);padding:24px max(5vw,16px)}
-#quick .in{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:18px;align-items:end}
-#quick h2{font-size:26px;align-self:center}
-
-/* need cards */
-#needs,.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}
-#needs button{display:grid;grid-template-columns:54px 1fr;gap:4px 18px;padding:24px;align-content:start;transition:border-color .2s,transform .2s}
-#needs button:hover{border-color:var(--yellow);transform:translateY(-3px)}
-#needs svg{grid-row:1/4;width:54px;height:54px;padding:13px;border-radius:11px;background:var(--yellow);fill:none;stroke:var(--black);stroke-width:2}
-#needs b{font:800 20px/1.2 var(--head);letter-spacing:-.01em}
-#needs span{font-size:16px}
-#needs i{font-style:normal;font-weight:600;margin-top:6px;color:var(--yellow)}
-
-/* work */
-.filters .btn[aria-pressed=true]{background:#fff;color:var(--black)}
-.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:16px}
-.set+.set{margin-top:48px}
-.set h3{grid-column:1/-1;font-size:28px}
-.set.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))}
-#grid button{display:flex;flex-direction:column;overflow:hidden;transition:border-color .2s}
-#grid button:hover{border-color:var(--yellow)}
-#grid img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-#grid .wide img{aspect-ratio:3/2}
-#grid .shot{display:block;position:relative}
-#grid .shot img{display:block}
-#grid .shot::after{content:"";position:absolute;right:16px;bottom:16px;width:60px;height:60px;border-radius:50%;background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231D1D1D' d='M9 6.500v11l9-5.500z'/%3E%3C/svg%3E") center/40px no-repeat}
-#grid span{display:block;padding:18px 20px 20px}
-#grid small{color:var(--tag);font-size:15px;font-weight:600}
-#grid b{display:block;font:800 22px/1.2 var(--head);margin:2px 0 4px}
-#grid em{font-style:normal;color:var(--soft);font-size:16px}
-
-/* services */
-.trio .card{padding:26px 24px 12px}
-.trio h3{font-size:28px;margin-bottom:8px}
-.trio p{font-size:16px;margin-bottom:16px}
-.pick{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);font-weight:600}
-.pick::after{content:"\2192";color:var(--yellow);font-size:20px;transition:transform .2s}
-.pick:hover{text-decoration:underline;text-underline-offset:4px}.pick:hover::after{transform:translateX(5px)}
-.ask{margin-top:16px;border-radius:14px;padding:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-.ask h3{margin-bottom:6px}
-
-/* featured project */
-.case{display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden}
-#c-art{position:relative;min-height:clamp(360px,38vw,500px)}#c-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.case>div:last-child{align-self:center;padding:clamp(24px,3.4vw,44px)}
-.case h3{font-size:clamp(27px,2.8vw,36px);margin:6px 0 10px}
-.case dl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-block:1px solid var(--line);padding:20px 0;margin:22px 0}
-.case dt{color:var(--yellow);font:800 17px var(--head)}
-.case dd{font-size:15px;line-height:1.5;color:var(--soft)}
-
-/* flyers */
-#reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;scrollbar-color:#8a8578 transparent}
-#reel figure{flex:none;scroll-snap-align:start}
-#reel img{height:clamp(290px,29vw,370px);width:auto;border-radius:12px}
-#reel figcaption{margin-top:10px;font-weight:600}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:26px;counter-reset:s;margin-top:38px}
-.steps li{counter-increment:s;position:relative}
-.steps li::before{content:counter(s);width:50px;height:50px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--yellow);color:var(--yellow);font:800 20px/1 var(--head);margin-bottom:18px}
-.steps li:first-child::before{background:var(--yellow);color:var(--black)}
-.steps li:not(:last-child)::after{content:"";position:absolute;left:62px;right:-14px;top:24px;border-top:2px dashed #8a8578}
-.steps b{display:block;font:800 19px/1.25 var(--head);margin-bottom:4px}
-.steps span{color:var(--soft);font-size:16px}
-
-/* about */
-.story{display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,5vw,76px);align-items:center}
-.panel{background:var(--yellow);border-radius:14px;padding:clamp(28px,4vw,52px)}
-.panel svg{width:100%;height:clamp(240px,28vw,380px)}
-.story p{margin-top:16px}.story>div>p:first-of-type{font-size:clamp(18px,1.6vw,21px)}
-.who{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}
-.who p{margin-top:6px}
-@keyframes look{0%,55%,100%{transform:none}65%,80%{transform:translateX(-26px)}}
-.look{animation:look 4.5s ease-in-out infinite}
-
-/* booking */
-.book .in{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,90px)}
-#b-head:focus{outline:0}
-form.card{display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;padding:clamp(18px,3vw,34px)}
-.book .in{grid-template-rows:auto 1fr;row-gap:36px}
-.book .in>:nth-child(2){grid-column:2;grid-row:1/3}
-.after ol{list-style:none;padding:0;margin-top:16px;counter-reset:n}
-.after li{counter-increment:n;position:relative;padding:0 0 20px 48px}
-.after li::before{content:counter(n);position:absolute;left:0;top:0;width:32px;height:32px;display:grid;place-items:center;border:2px solid var(--yellow);border-radius:50%;color:var(--yellow);font:800 15px/1 var(--head)}
-.after b{display:block;font:800 18px/1.4 var(--head)}
-.after span{color:var(--soft);font-size:16px}
-#done .soft{margin-top:8px}
-summary{cursor:pointer;font-weight:600;padding:12px 0}
-summary:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:4px}
-.extra{display:grid;gap:22px;padding-top:12px}
-.trap{position:absolute;left:-9999px}
-#go-book:disabled{opacity:.7;cursor:progress}
-.full{grid-column:1/-1}
-label,legend{font-weight:600;font-size:16px;margin-bottom:8px;display:block;padding:0}
-input:not([type=radio]),textarea,select{width:100%;min-height:50px;padding:12px 14px;font:16px/1.4 var(--body);color:#fff;background:var(--black);border:1px solid #8a8578;border-radius:9px}
-textarea{min-height:110px;resize:vertical}
-fieldset{border:0}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips label{position:relative;margin:0}
-.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.chips span{display:flex;align-items:center;min-height:46px;padding:8px 18px;border:1px solid #8a8578;border-radius:9px}
-.chips input:checked+span{background:var(--yellow);color:var(--black);border-color:var(--yellow)}
-.chips input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
-#picked{border-radius:9px;font-weight:600;padding:12px 16px;margin-bottom:14px;max-width:none}
-#done{padding:24px;margin-top:14px}
-#done pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 var(--body);margin:14px 0 0}
-#done .row{margin-top:20px}
-
-/* contact */
-.contact .in{display:grid;grid-template-columns:1.2fr 1fr;gap:32px clamp(32px,6vw,90px);align-items:center}
-.contact h2{margin-bottom:24px}
-.contact dl{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.contact dt{font:800 18px var(--head)}
-.contact dd{font-size:19px;overflow-wrap:anywhere}
-
-footer{--bg:#141414!important;padding:56px max(5vw,16px) 28px}
-footer .in{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:34px}
-footer .in svg{width:190px;height:auto;aspect-ratio:1191/662;color:var(--yellow);margin-bottom:20px}
-footer h3{font-size:18px;margin-bottom:8px}
-footer li a{display:inline-flex;align-items:center;min-height:38px;text-decoration:none;color:var(--soft)}
-footer li a:hover{color:#fff;text-decoration:underline}
-#help{position:fixed;right:22px;bottom:22px;z-index:4;border-color:#fff}
-#help:hover{background:#fff;color:var(--black)}
-#bar{display:none}
-.away{transform:translateY(160%);visibility:hidden}
-#help,#bar{transition:transform .25s,visibility .25s,background .2s}
-
-dialog{border-radius:14px;width:min(960px,94vw);max-height:92vh;padding:0;border:0;overflow:auto}
-dialog::backdrop{background:#1D1D1De8}
-dialog img{width:100%;height:auto;max-height:66vh;object-fit:contain;background:#141414}
-dialog div.txt{padding:24px}
-dialog h3{font-size:32px;margin-bottom:8px}
-dialog .row{margin-top:20px}
-
-@media(max-width:1100px){.steps{grid-template-columns:repeat(3,1fr);row-gap:36px}.steps li:nth-child(3)::after{display:none}}
-@media(max-width:900px){
-  .steps li:nth-child(3)::after{display:block}
-  #strip div{display:none}
-  header{justify-content:space-between}
-  header .btn:not(#menu){display:none}
-  #menu{display:inline-flex}
-  header nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--black);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px;flex-direction:column;gap:0}
-  header nav.open{display:flex}
-  header nav a{padding:13px 0;font-size:20px;border-bottom:1px solid var(--line)}
-  .slide{display:block;min-height:0}
-  #p-art img{-webkit-mask-image:none;mask-image:none}
-  #d-art{background:linear-gradient(var(--yellow) 60%,var(--black))}#d-art img:nth-child(1){right:3%}#d-art img:nth-child(2){left:4%}
-  .art{position:relative;inset:auto;height:clamp(230px,38vh,400px)}
-  .art::after,#d-art::after{background:linear-gradient(#1D1D1D00 60%,var(--black))}
-  .slide .copy{width:100%;padding-block:14px 34px}
-  #quick .in{grid-template-columns:1fr 1fr}
-  #quick h2,#quick .btn{grid-column:1/-1}
-  .case,.story,.book .in,.contact .in{grid-template-columns:minmax(0,1fr)}
-  .book .in>:nth-child(2){grid-column:auto;grid-row:auto}
-  .steps{grid-template-columns:1fr;gap:0}
-  .steps li{padding:0 0 28px 70px;min-height:84px}
-  .steps li::before{position:absolute;left:0;top:0}
-  .steps li:not(:last-child)::after{left:24px;right:auto;top:50px;bottom:0;border-top:0;border-left:2px dashed #8a8578}
-  #help{display:none}
-  #bar{position:fixed;inset:auto 0 0;z-index:6;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
-  #bar a{flex:1;padding-inline:8px}
-  footer{padding-bottom:104px}
-}
-@media(max-width:560px){
-  #strip{font-size:14px}
-  form.card,#quick .in,.contact dl,.case dl,.who{grid-template-columns:minmax(0,1fr)}
-  footer .in{grid-template-columns:1fr 1fr}
-  footer .in>div:first-child{grid-column:1/-1}
-  .slide .btn{flex:1}
-  #tabs [role=tab]{font-size:16px;min-height:58px}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -276,20 +22,20 @@ dialog .row{margin-top:20px}
 <path id="com" d="M879 224.3C962 224.3 1017 290 1017 367C1017 421 990 468 946 500C905 532 860 549 806 556C843 541 868 524 876 504.5C800 504 741 443 741 365C741 287 802 224.3 879 224.3Z"/><path id="len" d="M881.34 277.78C833.06 277.78 791.70 317.62 791.70 367.61C791.70 416.20 831.01 457.78 882.46 457.78C930.77 457.78 971.85 416.58 971.85 367.15C971.85 358.02 970.99 345 960.21 345C953.25 345 945.87 349.83 938.49 349.83C915.49 349.83 899.59 331.54 899.59 308.74C899.59 300.78 904.67 296.90 904.67 289.10C904.67 284.22 900.69 279.77 895.02 278.77C890.75 278.02 886.69 277.78 881.34 277.78ZM959.1 304.7C959.1 315.53 950.33 324.30 939.5 324.30C928.67 324.30 919.90 315.53 919.90 304.7C919.90 293.87 928.67 285.10 939.5 285.10C950.33 285.10 959.1 293.87 959.1 304.7Z"/>
 <clipPath id="cc"><use href="#com"/></clipPath>
 </defs></svg>
-<div id="strip" class="k"><a href="#book">Talk to GAB Studios. <b>Plan a shoot &rarr;</b></a><div><span>Photography</span><span>Video</span><span>Design</span></div></div>
+<div id="strip" class="k"><a href="book.html">Talk to GAB Studios. <b>Plan a shoot &rarr;</b></a><div><span>Photography</span><span>Video</span><span>Design</span></div></div>
 <header class="k">
-  <a href="#home" aria-label="GAB Studios, home"><svg aria-hidden="true"><use href="#word"/></svg></a>
-  <nav id="nav" aria-label="Main"><a href="#services">Services</a><a href="#work">Work</a><a href="#flyers">Flyers</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-  <a class="btn line" href="#contact">Contact</a><a class="btn main" href="#book">Book a session</a>
+  <a href="index.html" aria-label="GAB Studios, home"><svg aria-hidden="true"><use href="#word"/></svg></a>
+  <nav id="nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <a class="btn line" href="contact.html">Contact</a><a class="btn main" href="book.html">Book a session</a>
   <button type="button" class="btn line" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 
 <main>
 <section id="home" aria-label="What we do"><h1 class="sr">GAB Studios: photography and cinematic video</h1>
   <div id="slides" class="k">
-    <div class="slide long on" id="sl0" role="tabpanel" aria-labelledby="tab0"><div class="art" id="f-art"><img src="assets/slide-film.jpg" width="1600" height="1066" alt="A camera operator watching a choir on a phone mounted on a tripod"></div><div class="copy"><p class="kind">Video</p><h2 class="two">Your story, shot and cut <span>to be watched.</span></h2><p>Promos, music videos and event coverage, from first idea to final cut.</p><div class="row"><button type="button" class="btn main" data-s="Video" data-n="A video">Plan a video</button><a class="btn line" href="#work">See the work</a></div></div></div>
-    <div class="slide long" id="sl1" role="tabpanel" aria-labelledby="tab1"><div class="art" id="p-art"><img src="assets/slide-photography.jpg" width="853" height="1280" alt="A studio portrait of a woman in a blue beaded top with lace sleeves, looking up"></div><div class="copy"><p class="kind">Photography</p><h2 class="two">Pictures with presence. <span>People will look twice.</span></h2><p>Portraits, products and events, lit and directed in the studio or on location.</p><div class="row"><button type="button" class="btn main" data-s="Photography" data-n="A photo shoot">Book a shoot</button><a class="btn line" href="#work">See the work</a></div></div></div>
-    <div class="slide long" id="sl2" role="tabpanel" aria-labelledby="tab2"><div class="art" id="d-art"><img src="assets/flyer-graduate.jpg" width="900" height="1200" alt="Graduate with us flyer"><img src="assets/flyer-pcm.jpg" width="1200" height="1200" alt="PCM Overview flyer"></div><div class="copy"><p class="kind">Design</p><h2 class="two">Look like the business <span>you want to be.</span></h2><p>Logos, flyers, packaging and social graphics that hold together wherever they appear.</p><div class="row"><button type="button" class="btn main" data-s="Design" data-n="Design work">Start a design</button><a class="btn line" href="#flyers">See flyers</a></div></div></div>
+    <div class="slide long on" id="sl0" role="tabpanel" aria-labelledby="tab0"><div class="art" id="f-art"><img src="assets/slide-film.jpg" width="1600" height="1066" alt="A camera operator watching a choir on a phone mounted on a tripod"></div><div class="copy"><p class="kind">Video</p><h2 class="two">Your story, shot and cut <span>to be watched.</span></h2><p>Promos, music videos and event coverage, from first idea to final cut.</p><div class="row"><a class="btn main" href="book.html#service=Video">Plan a video</a><a class="btn line" href="work.html">See the work</a></div></div></div>
+    <div class="slide long" id="sl1" role="tabpanel" aria-labelledby="tab1"><div class="art" id="p-art"><img src="assets/slide-photography.jpg" width="853" height="1280" alt="A studio portrait of a woman in a blue beaded top with lace sleeves, looking up"></div><div class="copy"><p class="kind">Photography</p><h2 class="two">Pictures with presence. <span>People will look twice.</span></h2><p>Portraits, products and events, lit and directed in the studio or on location.</p><div class="row"><a class="btn main" href="book.html#service=Photography">Book a shoot</a><a class="btn line" href="work.html">See the work</a></div></div></div>
+    <div class="slide long" id="sl2" role="tabpanel" aria-labelledby="tab2"><div class="art" id="d-art"><img src="assets/flyer-graduate.jpg" width="900" height="1200" alt="Graduate with us flyer"><img src="assets/flyer-pcm.jpg" width="1200" height="1200" alt="PCM Overview flyer"></div><div class="copy"><p class="kind">Design</p><h2 class="two">Look like the business <span>you want to be.</span></h2><p>Logos, flyers, packaging and social graphics that hold together wherever they appear.</p><div class="row"><a class="btn main" href="book.html#service=Design">Start a design</a><a class="btn line" href="work.html#flyers">See flyers</a></div></div></div>
   </div>
   <div id="tabs" class="k"><div role="tablist" aria-label="Opening banner"><button type="button" role="tab" id="tab0" aria-controls="sl0"><small>01</small>Video</button><button type="button" role="tab" id="tab1" aria-controls="sl1"><small>02</small>Photography</button><button type="button" role="tab" id="tab2" aria-controls="sl2"><small>03</small>Design</button></div><button type="button" id="play">Pause</button></div>
 </section>
@@ -299,303 +45,60 @@ dialog .row{margin-top:20px}
   <div><label for="q-day">Date</label><input type="date" id="q-day" required></div>
   <button class="btn main">Continue</button></div></form>
 
-<section class="band k" id="services"><div class="in">
+<section class="band k"><div class="in">
   <div class="top"><h2>What do you need today?</h2><p>Pick one and we'll start your request with it filled in.</p></div>
-  <div id="needs"></div>
+  <div id="needs">
+    <a class="card" href="book.html#service=Photography&amp;kind=Portraits%20and%20headshots&amp;need=Take%20my%20portrait"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21.5c1-5 4.5-7 8.5-7s7.500 2 8.500 7"/></svg><b>Take my portrait</b><span>Headshots, graduation and personal shoots.</span><i>Book a portrait &rarr;</i></a>
+    <a class="card" href="book.html#service=A%20mix&amp;need=Cover%20my%20wedding%20or%20event"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5M9 15l2 2 4-4"/></svg><b>Cover my wedding or event</b><span>The moments that matter, in pictures or video.</span><i>Book event cover &rarr;</i></a>
+    <a class="card" href="book.html#service=Video&amp;kind=Company%20and%20promo%20videos&amp;need=Make%20a%20company%20video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h14v14H2zM16 10l6-4v12l-6-4z"/></svg><b>Make a company video</b><span>Show the people doing the job.</span><i>Plan a video &rarr;</i></a>
+    <a class="card" href="book.html#service=Photography&amp;kind=Products%20and%20campaigns&amp;need=Photograph%20my%20products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l2-5h14l2 5v13H3zM3 8h18M9 12h6"/></svg><b>Photograph my products</b><span>Clear pictures for your shop and social pages.</span><i>Book a product shoot &rarr;</i></a>
+    <a class="card" href="book.html#service=Video&amp;kind=Music%20videos&amp;need=Shoot%20a%20music%20video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><b>Shoot a music video</b><span>From the first idea to the final cut.</span><i>Plan a music video &rarr;</i></a>
+    <a class="card" href="book.html#service=Design&amp;kind=Flyers%20and%20posters&amp;need=Design%20a%20flyer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20H5zM9 7h6M9 11h6M9 15h3"/></svg><b>Design a flyer</b><span>For your event, offer or church programme.</span><i>Order a flyer &rarr;</i></a>
+  </div>
 </div></section>
 
-<section class="band k alt" id="work"><div class="in">
-  <div class="top"><h2 class="two">See the work. <span>Picture yours.</span></h2>
-    <div class="row filters" role="group" aria-label="Filter work"><button type="button" class="btn line" aria-pressed="true">All</button><button type="button" class="btn line" aria-pressed="false">Studio portraits</button><button type="button" class="btn line" aria-pressed="false">Outdoors</button><button type="button" class="btn line" aria-pressed="false">Events</button><button type="button" class="btn line" aria-pressed="false">Video</button><a class="btn line" href="#flyers">Flyers &darr;</a></div></div>
-  <div id="grid"></div>
-</div></section>
+<section class="k alt"><div class="band lead"><div class="in">
+  <div class="top"><h2 class="two">See the work. <span>Picture yours.</span></h2><a class="btn line" href="work.html">All work</a></div></div></div>
+  <div class="strips">
+    <a href="work.html#studio-portraits"><img src="assets/photo-shoulder.jpg" width="800" height="1200" alt="" loading="lazy" style="object-position:50% 26%"><b>Studio portraits</b></a>
+    <a href="work.html#outdoors"><img src="assets/photo-garden.jpg" width="800" height="1200" alt="" loading="lazy" style="object-position:50% 58%"><b>Outdoors</b></a>
+    <a href="work.html#events"><img src="assets/event-congress-smile.jpg" width="1200" height="800" alt="" loading="lazy" style="object-position:50% 50%"><b>Events</b></a>
+    <a href="work.html#video"><img src="assets/film-choir.jpg" width="1200" height="800" alt="" loading="lazy" style="object-position:20% 50%"><b>Video</b></a>
+  </div>
+</section>
 
 <section class="band k"><div class="in">
-  <div class="top"><h2 class="two">One studio, <span>start to finish.</span></h2><p>Clear plans, plain words and no surprises on the day.</p></div>
-  <div class="trio">
-    <div class="card"><h3>Photography</h3><p>One clear light, real shadows, honest skin tones.</p><ul><li><button type="button" class="pick" data-s="Photography">Portraits and headshots</button></li><li><button type="button" class="pick" data-s="Photography">Weddings and events</button></li><li><button type="button" class="pick" data-s="Photography">Products and campaigns</button></li></ul></div>
-    <div class="card"><h3>Video</h3><p>Open wide, move close, then hold.</p><ul><li><button type="button" class="pick" data-s="Video">Company and promo videos</button></li><li><button type="button" class="pick" data-s="Video">Music videos</button></li><li><button type="button" class="pick" data-s="Video">Editing and colour</button></li></ul></div>
-    <div class="card"><h3>Design</h3><p>The words and shapes around the pictures.</p><ul><li><button type="button" class="pick" data-s="Design">Flyers and posters</button></li><li><button type="button" class="pick" data-s="Design">Logos and brand identity</button></li><li><button type="button" class="pick" data-s="Design">Social and web graphics</button></li></ul></div>
-  </div>
-  <div class="ask y"><div><h3>Need more than one of these?</h3><p>Tell us what it's for and we'll suggest the right mix.</p></div><button type="button" class="btn main" data-s="A mix" data-n="A mix of services">Plan a mix</button></div>
-</div></section>
-
-<section class="band k alt"><div class="in">
-  <div class="top"><h2>Featured project</h2><a class="btn line" href="#work">All work</a></div>
+  <div class="top"><h2>Featured project</h2><a class="btn line" href="work.html">All work</a></div>
   <div class="card case"><div id="c-art"></div><div><p class="soft" id="c-kind"></p><h3 id="c-title"></h3><p id="c-text"></p>
     <dl><div><dt>Setting</dt><dd id="c-1"></dd></div><div><dt>Light</dt><dd id="c-2"></dd></div><div><dt>Details</dt><dd id="c-3"></dd></div></dl>
     <button type="button" class="btn main" id="c-open">View the project</button></div></div>
 </div></section>
 
-<section class="band k" id="flyers"><div class="in">
-  <div class="top"><h2>Flyers and posters</h2><div class="row"><button type="button" class="btn line" id="back">Previous</button><button type="button" class="btn line" id="fwd">Next</button></div></div>
-  <div id="reel" tabindex="0" role="region" aria-label="Flyers, scroll sideways"></div>
-</div></section>
-
-<section class="band k alt"><div class="in">
-  <h2 class="two">Clear from first message <span>to finished files.</span></h2>
-  <ol class="steps">
-    <li><b>Agree the plan and price</b><span>Tell us what it's for and we settle both together.</span></li>
-    <li><b>Pay a deposit</b><span>Work starts once your deposit is made.</span></li>
-    <li><b>We shoot or design</b><span>In the studio or on location.</span></li>
-    <li><b>You review</b><span>Look the work over and tell us what you think.</span></li>
-    <li><b>Make the final payment</b><span>Pay the balance once you've reviewed the work.</span></li>
-    <li><b>Get your final files</b><span>Finished and ready to use.</span></li>
-  </ol>
-</div></section>
-
-<section class="band k" id="about"><div class="in story">
+<section class="band k alt"><div class="in story">
   <div><h2 class="two">To gab <span>is to talk.</span></h2>
-    <p>GAB began as initials. It is also a word, and it describes what we want a picture to do. We make high-quality photography and cinematic video with feeling in the work and order in the job.</p>
-    <div class="who"><div><h3>For individuals</h3><p>You're marking something that matters to you. If you've never hired a photographer, we'll explain how it works.</p></div><div><h3>For companies</h3><p>You need to be understood quickly. We start with who is watching and what they should take away.</p></div></div></div>
-  <div class="panel"><svg viewBox="735 218 288 344" aria-hidden="true"><use href="#com" fill="#1D1D1D"/><g class="look"><use href="#len" fill="#FED020"/></g></svg></div>
+    <p>GAB began as initials. It is also a word, and it describes what we want a picture to do.</p>
+    <div class="row" style="margin-top:28px"><a class="btn line" href="about.html">About the studio</a><a class="btn line" href="services.html">How we work</a></div></div>
+    <div class="panel"><svg viewBox="735 218 288 344" aria-hidden="true"><use href="#com" fill="#1D1D1D"/><g class="look"><use href="#len" fill="#FED020"/></g></svg></div>
 </div></section>
 
-<section class="band k alt book" id="book"><div class="in">
-  <div><h2 id="b-head" class="two" tabindex="-1">Book a session. <span>Bring the idea.</span></h2><p class="soft" id="b-intro" style="margin-top:18px">Tell us what you need and when. Your request opens in WhatsApp as a message, ready for you to send.</p></div>
-  <div>
-    <p id="picked" class="y" role="status" hidden></p>
-    <form id="form" class="card">
-      <fieldset class="full"><legend>What do you need?</legend><div class="chips">
-        <label><input type="radio" name="service" id="s-photo" value="Photography" checked required><span>Photography</span></label>
-        <label><input type="radio" name="service" id="s-film" value="Video"><span>Video</span></label>
-        <label><input type="radio" name="service" id="s-design" value="Design"><span>Design</span></label>
-        <label><input type="radio" name="service" id="s-mix" value="A mix"><span>A mix</span></label></div></fieldset>
-      <fieldset class="full" id="kind-box"><legend>What kind?</legend><div class="chips" id="kinds"></div></fieldset>
-      <div class="full"><label for="day" id="day-label">Preferred date</label><input type="date" id="day" name="day" required></div>
-      <div><label for="who">Your name</label><input id="who" name="who" autocomplete="name" required></div>
-      <div><label for="reach">Phone number</label><input type="tel" id="reach" name="reach" autocomplete="tel" placeholder="054 123 4567" required></div>
-      <details class="full" id="more"><summary>Add more details (optional)</summary><div class="extra">
-      <fieldset class="full" id="time-box"><legend>Time of day</legend><div class="chips">
-        <label><input type="radio" name="time" id="t-am" value="Morning"><span>Morning</span></label>
-        <label><input type="radio" name="time" id="t-pm" value="Afternoon"><span>Afternoon</span></label>
-        <label><input type="radio" name="time" id="t-eve" value="Evening"><span>Evening</span></label></div></fieldset>
-      <fieldset class="full" id="where-box"><legend>Where?</legend><div class="chips">
-        <label><input type="radio" name="where" id="w-studio" value="In the studio"><span>In the studio</span></label>
-        <label><input type="radio" name="where" id="w-loc" value="On location"><span>On location</span></label>
-        <label><input type="radio" name="where" id="w-unsure" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
-      <div class="full" id="area-box" hidden><label for="area">Which area or venue?</label><input id="area" name="area" disabled></div>
-      <div class="full"><label for="brief">About the project</label><textarea id="brief" name="brief"></textarea></div>
-      </div></details>
-      <p class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></p>
-      <div class="full row"><button class="btn main" id="go-book" value="book" hidden disabled>Book now</button><button class="btn main" id="go-wa" value="wa">Continue on WhatsApp</button><button class="btn line" id="go-mail" value="mail">Use email instead</button></div>
-    </form>
-    <div id="done" class="card" tabindex="-1" hidden><h3 id="done-head"></h3><p id="hint" class="soft" role="status"></p><pre id="msg"></pre>
-      <div class="row"><a class="btn main" id="wa" target="_blank" rel="noopener" hidden>Open WhatsApp</a><a class="btn line" id="mail">Open email</a><button type="button" class="btn line" id="copy">Copy message</button><button type="button" class="btn line" id="again" hidden>Make another request</button></div></div>
-  </div>
-  <div class="after"><h3>What happens next</h3><ol>
-    <li><b>We reply</b><span>We check the date and answer your questions.</span></li>
-    <li><b>We agree the plan and price</b><span>You know the cost before you pay anything.</span></li>
-    <li><b>You pay the deposit</b><span>Your date is held once your deposit is made.</span></li></ol></div>
-</div></section>
-
-<section class="band y contact" id="contact"><div class="in">
-  <div><h2>What would you like to say?</h2><div class="row"><a class="btn main" id="k-wa" hidden>WhatsApp us</a><a class="btn main" href="#book">Book a session</a></div></div>
-  <div><dl>
-    <div><dt>Email</dt><dd><a id="c-mail"></a></dd></div>
-    <div><dt>Phone</dt><dd><a id="c-tel"></a></dd></div>
-    <div><dt>Instagram</dt><dd><a id="c-ig" target="_blank" rel="noopener"></a></dd></div>
-    <div><dt>TikTok</dt><dd><a id="c-tt" target="_blank" rel="noopener"></a></dd></div>
-  </dl></div>
+<section class="band y contact"><div class="in">
+  <div><h2 style="margin:0">What would you like to say?</h2></div><div class="row"><a class="btn main" data-link="wa">WhatsApp us</a><a class="btn main" href="book.html">Book a session</a><a class="btn line" href="contact.html">Contact details</a></div>
 </div></section>
 </main>
 
 <footer class="k"><div class="in">
-  <div><a href="#home" aria-label="GAB Studios, back to top"><svg aria-hidden="true"><use href="#logo"/></svg></a><p style="font:800 24px/1.1 var(--head)">Pictures that talk.</p></div>
-  <div><h3>Explore</h3><ul><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#flyers">Flyers</a></li><li><a href="#about">About</a></li></ul></div>
-  <div><h3>Start a project</h3><ul><li><a href="#book">Book a session</a></li><li><a href="#contact">Contact</a></li><li><a id="f-mail">Email us</a></li><li><a id="f-ig" target="_blank" rel="noopener">Instagram</a></li><li><a id="f-tt" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+  <div><a href="index.html" aria-label="GAB Studios, home"><svg aria-hidden="true"><use href="#logo"/></svg></a><p style="font:800 24px/1.1 var(--head)">Pictures that talk.</p></div>
+  <div><h3>Explore</h3><ul><li><a href="services.html">Services</a></li><li><a href="work.html">Work</a></li><li><a href="work.html#flyers">Flyers</a></li><li><a href="about.html">About</a></li></ul></div>
+  <div><h3>Start a project</h3><ul><li><a href="book.html">Book a session</a></li><li><a href="contact.html">Contact</a></li><li><a data-link="mail">Email us</a></li><li><a data-link="ig" target="_blank" rel="noopener">Instagram</a></li><li><a data-link="tt" target="_blank" rel="noopener">TikTok</a></li></ul></div>
   </div><p class="note" style="max-width:1240px;margin:30px auto 0">&copy; <span id="yr"></span> GAB Studios</p></footer>
 
-<a class="btn k" id="help" href="#book">Need help?</a>
-<nav id="bar" class="k" aria-label="Quick actions"><a class="btn line" id="b-call" hidden>Call</a><a class="btn line" id="b-wa" hidden>WhatsApp</a><a class="btn line" id="b-work" href="#work">See the work</a><a class="btn main" href="#book">Book</a></nav>
+<a class="btn k" id="help" data-link="wa" target="_blank" rel="noopener">Need help?</a>
+<nav id="bar" class="k" aria-label="Quick actions"><a class="btn line" data-link="tel">Call</a><a class="btn line" data-link="wa">WhatsApp</a><a class="btn main" href="book.html">Book</a></nav>
 
 <dialog id="view" class="k" aria-labelledby="v-title"><div id="v-art"></div><div class="txt"><h3 id="v-title"></h3><p class="soft" id="v-text"></p>
   <div class="row"><a class="btn main" id="watch" target="_blank" rel="noopener" hidden>Watch the video</a><button type="button" class="btn line" id="prev">Previous</button><button type="button" class="btn line" id="next">Next</button><button type="button" class="btn main" id="shut">Close</button></div></div></dialog>
 
-<script>
-{
-/* ---- Edit these ----
-   whatsapp: full number with country code, digits only, for example 233200000000.
-   bookings: the web app address of booking-script.gs, for one-tap booking. While it is empty the form opens WhatsApp instead.
-   phoneReady: change to true once phone is the real number, to show the Call button on phones. */
-const studio={whatsapp:'233543790909',phoneReady:true,email:'gabsdesign4@gmail.com',phone:'+233 54 379 0909',instagram:'gabstudios7',tiktok:'gabs_studios7',bookings:'https://script.google.com/macros/s/AKfycbzuN_MrcViFiFG7XM5LhGoBp8EhGvmH8LTAs_snhmISOWgS2zxAMzwp1KZ4aBj9JA/exec'};
-
-/* The studio's own photos and films, shown in groups (g). Flyers go in the flyers list below. img is a file in assets; at moves the crop on the card (0% top, 100% bottom).
-   For a film, add film:"https://youtu.be/..." to its line and a Watch button appears. */
-const work=[
- {t:'Over the shoulder',g:'Studio portraits',k:'Portrait',d:'A studio portrait with a turn and a smile.',img:'photo-shoulder',w:800,h:1200,at:'26%',alt:'A woman in glasses smiling back over her shoulder against a warm brown backdrop'},
- {t:'Blue and lace',g:'Studio portraits',k:'Portrait',d:'A studio portrait against a dark backdrop.',img:'photo-lace',w:800,h:1200,at:'36%',alt:'A woman in a blue beaded top with lace sleeves, one hand raised to her hair'},
- {t:'White shirt, purple tie',g:'Studio portraits',k:'Headshot',d:'A clean headshot for work and profiles.',img:'photo-tie',w:800,h:1200,at:'52%',alt:'A smiling man in a white shirt and purple tie with his arms folded'},
- {t:'Looking up',g:'Studio portraits',k:'Portrait',d:'A relaxed full-length studio portrait.',img:'photo-looking-up',w:800,h:1200,at:'52%',alt:'A woman sitting cross-legged in jeans, smiling upwards'},
- {t:'The GAB hoodie',g:'Studio portraits',k:'Portrait',d:'A portrait in our own embroidered hoodie.',img:'photo-hoodie',w:767,h:1200,at:'48%',alt:'A young man in a cream hoodie with the GAB logo stitched on the chest'},
- {t:'Take a seat',g:'Studio portraits',k:'Portrait',d:'A posed studio portrait in warm light.',img:'photo-pink',w:960,h:1200,at:'40%',alt:'A woman in a pink dress sitting sideways on a folding chair'},
- {t:'A rose for graduation',g:'Outdoors',k:'Graduation',d:'A night-time graduation portrait.',img:'photo-rose',w:800,h:1200,at:'42%',alt:'A graduate in a striped stole holding a red rose, with street lights blurred behind'},
- {t:'Garden light',g:'Outdoors',k:'Portrait',d:'An outdoor portrait under the trees.',img:'photo-garden',w:800,h:1200,at:'58%',alt:'A woman in white glasses and a cream dress standing under green trees'},
- {t:'A smile in the crowd',g:'Events',k:'GNAAS Congress 2026',d:'Faces in the hall at the 44th edition.',img:'event-congress-smile',w:1200,h:800,alt:'A woman in a white lace dress smiling at the camera from a row of seated guests at GNAAS Congress'},
- {t:'All together',g:'Events',k:'GNAAS Congress 2026',d:'A relaxed group portrait outdoors.',img:'event-congress-group',w:1200,h:800,alt:'Seven smartly dressed men smiling and making peace signs outdoors at GNAAS Congress'},
- {t:'Behind the scenes',g:'Events',k:'GNAAS Congress 2026',d:'The people who keep an event moving.',img:'event-congress-media',w:1200,h:800,alt:'Two men in GNAAS Media vests talking beside two others outside the congress hall'},
- {t:'Out with Virtus Foundation',g:'Events',k:'Event',d:'Event coverage for Virtus Foundation.',img:'photo-virtus',w:1200,h:800,alt:'A group in Virtus Foundation T-shirts standing together outdoors'},
- {t:'Start with a smile',g:'Video',k:'Short video, 37 seconds',d:'Beginning the month with a smile.',film:'https://www.tiktok.com/@gabs_studios7/video/7612449482646555924',img:'film-smile',w:900,h:1600,at:'13%',alt:'A woman in sunglasses and a blue headband laughing in the sun'},
- {t:'Filming the choir',g:'Video',k:'Video',d:'Behind the camera while a choir performs.',img:'film-choir',w:1200,h:800,alt:'A camera operator watching a choir on a phone mounted on a tripod'},
- {t:'On the tripod',g:'Video',k:'Video',d:'The same choir, framed on screen.',img:'film-tripod',w:1200,h:800,alt:'A phone on a tripod showing a choir in blue and pink dresses, the room blurred behind'},
-];
-
-/* Featured project: the title must match one in the list above */
-const story={t:"A rose for graduation",who:"Night shoot",c:["Outdoors, after dark.","Soft on the face, with street lamps blurred behind.","The graduation stole and a single red rose."]};
-
-const flyers=[
- {t:"Graduate with us",img:'flyer-graduate',w:900,h:1200,alt:'Graduation photo packages flyer by GABs and Don Cyrus Media'},
- {t:"PCM Overview",img:'flyer-pcm',w:1200,h:1200,alt:'PCM Overview flyer in pink, purple and blue with a smiling speaker'}];
-/* Cards under "What do you need today?" */
-const needs=[
- ["Take my portrait","Headshots, graduation and personal shoots.","Photography","Book a portrait|Portraits and headshots",'<circle cx="12" cy="8" r="4.5"/><path d="M3.5 21.5c1-5 4.5-7 8.5-7s7.500 2 8.500 7"/>'],
- ["Cover my wedding or event","The moments that matter, in pictures or video.","A mix","Book event cover",'<path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5M9 15l2 2 4-4"/>'],
- ["Make a company video","Show the people doing the job.","Video","Plan a video|Company and promo videos",'<path d="M2 5h14v14H2zM16 10l6-4v12l-6-4z"/>'],
- ["Photograph my products","Clear pictures for your shop and social pages.","Photography","Book a product shoot|Products and campaigns",'<path d="M3 8l2-5h14l2 5v13H3zM3 8h18M9 12h6"/>'],
- ["Shoot a music video","From the first idea to the final cut.","Video","Plan a music video|Music videos",'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],
- ["Design a flyer","For your event, offer or church programme.","Design","Order a flyer|Flyers and posters",'<path d="M5 2h14v20H5zM9 7h6M9 11h6M9 15h3"/>']];
-
-const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)];
-const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const svg=w=>w.img?`<img src="assets/${w.img}.jpg" width="${w.w}" height="${w.h}" alt="${w.alt}" loading="lazy" style="object-position:50% ${w.at||"50%"}">`:`<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${w.art}</svg>`;
-
-$("needs").innerHTML=needs.map(n=>`<button type="button" class="card" data-s="${n[2]}" data-n="${n[0]}" data-k="${n[3].split("|")[1]||""}"><svg viewBox="0 0 24 24" aria-hidden="true">${n[4]}</svg><b>${n[0]}</b><span>${n[1]}</span><i>${n[3].split("|")[0]} &rarr;</i></button>`).join("");
-
-$("reel").innerHTML=flyers.map(f=>`<figure>${svg(f)}<figcaption>${f.t}</figcaption></figure>`).join("");
-
-/* work grid and pop-up */
-let shown=work,list=work,at=0;
-const draw=k=>{shown=k==='All'?work:work.filter(w=>w.g===k);
-  $('grid').innerHTML=[...new Set(shown.map(w=>w.g))].map(g=>`<div class="set${g==='Video'||g==='Events'?' wide':''}"><h3>${g}</h3>${shown.map((w,i)=>w.g!==g?'':`<button type="button" class="card" data-i="${i}">${w.film?`<i class="shot">${svg(w)}</i>`:svg(w)}<span><small>${w.k}</small><b>${w.t}</b><em>${w.d}</em></span></button>`).join('')}</div>`).join('')};
-const filters=all('.filters button');
-filters.forEach(b=>b.onclick=()=>{filters.forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.textContent)});
-draw('All');
-const view=$('view');
-const show=i=>{at=(i+list.length)%list.length;const w=list[at];$("watch").hidden=!w.film;$("watch").href=w.film||"#";$("watch").textContent=/tiktok\.com/.test(w.film)?"Watch on TikTok":"Watch the video";$("shut").className=w.film?"btn line":"btn main";$('v-art').innerHTML=svg(w);$('v-title').textContent=w.t;$('v-text').textContent=w.k+'. '+w.d};
-$('grid').onclick=e=>{const b=e.target.closest('button');if(b){list=shown;show(+b.dataset.i);view.showModal()}};
-$('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);$('shut').onclick=()=>view.close();
-view.onclick=e=>{if(e.target===view)view.close()};
-view.onkeydown=e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)};
-
-/* featured project */
-const si=work.findIndex(w=>w.t===story.t),sw=work[si];
-$("c-art").innerHTML=svg(sw);$("c-kind").textContent=story.who+", "+sw.k.toLowerCase();$("c-title").textContent=sw.t;$("c-text").textContent=sw.d;
-story.c.forEach((x,i)=>$("c-"+(i+1)).textContent=x);
-$("c-open").onclick=()=>{list=work;show(si);view.showModal()};
-
-/* opening banner */
-const slides=all(".slide"),tabs=all("#tabs [role=tab]");let cur=0,timer=0;
-const go=i=>{cur=(i+slides.length)%slides.length;slides.forEach((s,n)=>s.classList.toggle("on",n===cur));tabs.forEach((b,n)=>{b.setAttribute("aria-selected",n===cur);b.tabIndex=n===cur?0:-1})};
-const play=on=>{clearInterval(timer);timer=on?setInterval(()=>{if(!document.hidden&&!view.open&&!$("slides").matches(":hover,:focus-within"))go(cur+1)},7000):0;$("play").textContent=on?"Pause":"Play"};
-tabs.forEach((b,i)=>b.onclick=()=>{go(i);play(false)});
-$("tabs").onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&e.target.role==="tab"){go(cur+d);play(false);tabs[cur].focus()}};
-$("play").onclick=()=>play(!timer);go(0);play(!still);
-
-const slide=d=>{const r=$("reel");r.scrollBy({left:d*(r.firstChild.offsetWidth+16),behavior:still?"auto":"smooth"})};
-$("back").onclick=()=>slide(-1);$("fwd").onclick=()=>slide(1);
-new ResizeObserver(()=>{const r=$("reel");$("back").hidden=$("fwd").hidden=r.scrollWidth<=r.clientWidth+1}).observe($("reel"));
-
-/* phone menu */
-const menu=o=>{$("nav").classList.toggle("open",o);$("menu").setAttribute("aria-expanded",o);$("menu").textContent=o?"Close":"Menu"};
-$("menu").onclick=()=>menu(!$("nav").classList.contains("open"));
-$("nav").onclick=e=>{if(e.target.closest("a"))menu(false)};
-addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
-
-/* booking form: the kinds match the services list; questions change with the job */
-const kinds={Photography:["Portraits and headshots","Weddings and events","Products and campaigns"],Video:["Company and promo videos","Music videos","Editing and colour"],Design:["Flyers and posters","Logos and brand identity","Social and web graphics"]};
-const on=n=>(document.querySelector(`[name=${n}]:checked`)||{}).value||"";
-let drawn="";
-const use=(box,yes)=>{box.hidden=!yes;box.disabled=!yes};
-const shape=()=>{const s=on("service");
-  if(s!==drawn){drawn=s;$("kinds").innerHTML=(kinds[s]?[...kinds[s],"Something else"]:[]).map((k,i)=>`<label><input type="radio" name="kind" id="k-${i}" value="${k}" required><span>${k}</span></label>`).join("");use($("kind-box"),!!kinds[s])}
-  const shoot=s!=="Design"&&on("kind")!=="Editing and colour";
-  use($("time-box"),shoot);use($("where-box"),shoot);
-  const loc=shoot&&$("w-loc").checked;$("area-box").hidden=!loc;$("area").disabled=!loc;
-  $("day-label").textContent=shoot?"Preferred date":"When do you need it?"};
-$("form").addEventListener("change",shape);shape();
-
-/* service shortcuts fill in the booking form */
-let auto="";
-const choose=s=>{fresh();for(const r of all("[name=service]"))if(r.value===s)r.click()};
-all("[data-s]").forEach(b=>b.onclick=()=>{
-  const name=b.dataset.n||b.textContent,kind=b.dataset.n?b.dataset.k:name,n=kind?"":"I need: "+name+".",br=$("brief");choose(b.dataset.s);shape();
-  const pick=all("[name=kind]").find(r=>r.value===kind);if(pick){pick.checked=true;shape()}
-  if(!br.value.trim()||br.value===auto){br.value=auto=n;if(n)$("more").open=true;br.dispatchEvent(new Event("input",{bubbles:true}))}
-  $("picked").textContent="Your request: "+name+". Now fill in the rest.";$("picked").hidden=false;
-  (innerWidth>900?$("book"):$("picked")).scrollIntoView();$("b-head").focus({preventScroll:true})});
-$("quick").onsubmit=e=>{e.preventDefault();
-  choose($("q-service").value);shape();$("picked").hidden=true;
-  $("day").value=$("q-day").value;$("day").dispatchEvent(new Event("input",{bubbles:true}));
-  (innerWidth>900?$("book"):$("form")).scrollIntoView();($("k-0")||$("who")).focus({preventScroll:true})};
-
-/* contact details; WhatsApp and Call appear once the real numbers are set */
-const wa=text=>`https://wa.me/${studio.whatsapp}?text=${encodeURIComponent(text)}`;
-$('c-mail').textContent=studio.email;$('c-mail').href=$('f-mail').href='mailto:'+studio.email;
-$('c-tt').textContent='@'+studio.tiktok;$('c-tt').href=$('f-tt').href='https://www.tiktok.com/@'+studio.tiktok;
-$('c-tel').textContent=studio.phone;$('c-tel').href='tel:'+studio.phone.replace(/\s/g,'');
-$('c-ig').textContent='@'+studio.instagram;$('c-ig').href=$('f-ig').href='https://www.instagram.com/'+studio.instagram+'/';
-if(studio.whatsapp){for(const i of["b-wa","wa","k-wa"])$(i).hidden=false;$("b-wa").href=$("k-wa").href=$("help").href=wa("Hello GAB Studios, I would like to ask about a project.")}else{$("go-wa").hidden=true}
-if(studio.phoneReady){$("b-call").hidden=false;$("b-call").href=$('c-tel').href}
-if(studio.whatsapp||studio.phoneReady)$("b-work").hidden=true;
-let atForm=false,past=false;
-const float=()=>{$("bar").classList.toggle("away",atForm);$("help").classList.toggle("away",atForm||!past)};
-new IntersectionObserver(es=>{atForm=es[es.length-1].isIntersecting;float()},{rootMargin:"-30% 0px -20% 0px"}).observe($("book"));
-new IntersectionObserver(es=>{const e=es[es.length-1];past=!e.isIntersecting&&e.boundingClientRect.top<0;float()}).observe($("quick"));
-float();
-
-/* booking message */
-const now=new Date(),two=n=>String(n).padStart(2,'0');
-$('day').min=$('q-day').min=`${now.getFullYear()}-${two(now.getMonth()+1)}-${two(now.getDate())}`;
-$('yr').textContent=now.getFullYear();
-/* Ghana numbers: 10 digits starting 02, 03 or 05, or the same with 233 in front. Other countries: + or 00, then 8 to 15 digits */
-const isPhone=s=>{const n=s.replace(/\D/g,"");if(!/^\+?[\d\s().-]+$/.test(s))return false;if(/^(0|(00)?2330?)[235]\d{8}$/.test(n))return true;const x=s[0]==="+"?n:n.startsWith("00")?n.slice(2):"";return /^[1-9]\d{7,14}$/.test(x)&&!x.startsWith("233")};
-const check=()=>{const who=$('who').value.trim(),r=$('reach').value.trim();
-  $('who').setCustomValidity(/\p{L}/u.test(who)?'':'Please enter your name.');
-  $('reach').setCustomValidity(!r?'Please enter your phone number.':isPhone(r)?'':'Please check your phone number. Use 054 123 4567, or start with + and the country code if it is not a Ghana number.')};
-for(const i of ['who','reach'])$(i).addEventListener('change',check);
-$('form').addEventListener('input',check);for(const b of all('#form .btn'))b.addEventListener('click',check);check();
-/* one-tap booking when studio.bookings is set; WhatsApp and email stay as the backup */
-const oneTap=!!studio.bookings;
-if(oneTap){$('go-book').hidden=$('go-book').disabled=false;$('go-wa').className='btn line';$('go-wa').textContent='Use WhatsApp instead';$('go-mail').hidden=$('go-mail').disabled=true;
-  $('b-intro').textContent="Tell us what you need and when, then tap Book now. We'll reply to confirm your date."}
-const fresh=()=>{$('form').hidden=false;$('done').hidden=true};
-let sent='',ticket='';
-/* head, text, then what to show: the message, the send buttons, another request */
-const say=(head,text,send)=>{$('done-head').textContent=head;$('hint').textContent=text;
-  $('msg').hidden=$('mail').hidden=$('copy').hidden=!send;$('wa').hidden=!studio.whatsapp||!send;$('again').hidden=send;
-  $('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center'})};
-$('form').onsubmit=async e=>{e.preventDefault();
-  const by=e.submitter?e.submitter.value:oneTap?'book':'wa';
-  const f=Object.fromEntries(new FormData(e.target)),[y,m,d]=f.day.split('-').map(Number);
-  const date=new Date(y,m-1,d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const kind=f.kind&&f.kind!=='Something else'?f.kind:'',shoot=!$('time-box').hidden,name=f.who.trim(),reach=f.reach.trim();
-  const where=f.where?f.where+(f.area&&f.area.trim()?', '+f.area.trim():''):'';
-  const text=['Hi GAB Studios,','',
-    `I need: ${f.service}${kind?', '+kind.toLowerCase():f.kind?', something else':''}`,
-    `${shoot?'Preferred date':'Needed by'}: ${date}${f.time?', '+f.time.toLowerCase():''}`,
-    ...(where?[`Where: ${where}`]:[]),`Name: ${name}`,`Contact: ${reach}`,
-    ...(f.brief.trim()?['',f.brief.trim()]:[])].join('\n');
-  $('msg').textContent=text;
-  $('mail').href=`mailto:${studio.email}?subject=${encodeURIComponent('Booking request: '+(kind||f.service))}&body=${encodeURIComponent(text)}`;
-  if(studio.whatsapp)$('wa').href=wa(text);
-  if(by==='book'&&oneTap){
-    const go=$('go-book');if(go.disabled)return;go.disabled=true;go.textContent='Sending...';
-    /* the same request keeps its ticket, so trying again cannot save it twice */
-    if(text!==sent){sent=text;ticket=Date.now().toString(36)+Math.random().toString(36).slice(2)}
-    let ok=false;
-    try{const r=await fetch(studio.bookings,{method:'POST',body:JSON.stringify({id:ticket,service:f.service,kind:f.kind||'',date:f.day,time:f.time||'',where,name,contact:reach,details:f.brief.trim(),website:f.website}),signal:AbortSignal.timeout(25000)});ok=(await r.json()).ok===true}catch{}
-    go.disabled=false;go.textContent='Book now';
-    if(ok){$('form').reset();auto='';drawn='';sent='';shape();check();$('more').open=false;$('picked').hidden=true;$('form').hidden=true;
-      say('Request received',`Thank you, ${name}. We'll reply on ${reach} to confirm your date. If that isn't right, please make another request.`,false)}
-    else say("We couldn't confirm your booking",'Please try Book now again, or send it to us with a button below.',true);
-    return}
-  const viaMail=!studio.whatsapp||by==='mail';
-  say(viaMail?'Now press send in your email':'Now press send in WhatsApp',`Your request reaches us once you press send. If ${viaMail?'your email':'WhatsApp'} didn't open, use a button below.`,true);
-  $(viaMail?'mail':'wa').click()};
-$('form').oninput=()=>{$('done').hidden=true};
-$('again').onclick=()=>{fresh();$('form').scrollIntoView();$('s-photo').focus({preventScroll:true})};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('hint').textContent=`Copied. Paste it into a message to ${studio.email}.`}catch{$('hint').textContent='Copying was blocked. Select the text above and copy it.'}};
-}
-</script>
+<script src="site.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
