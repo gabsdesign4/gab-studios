@@ -50,7 +50,7 @@ view.onkeydown=e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')sho
 /* work page: pictures by group; work.html#events opens on one group */
 if($('grid')){
 const draw=k=>{shown=k==='All'?work:work.filter(w=>w.g===k);
-  $('grid').innerHTML=[...new Set(shown.map(w=>w.g))].map(g=>`<div class="set${g==='Video'||g==='Events'?' wide':''}"><h3>${g}</h3>${shown.map((w,i)=>w.g!==g?'':`<button type="button" class="card" data-i="${i}">${w.film?`<i class="shot">${svg(w)}</i>`:svg(w)}<span><small>${w.k}</small><b>${w.t}</b><em>${w.d}</em></span></button>`).join('')}</div>`).join('')};
+  $('grid').innerHTML=[...new Set(shown.map(w=>w.g))].map(g=>`<div class="set${g==='Video'||g==='Events'?' wide':''}"><h2>${g}</h2>${shown.map((w,i)=>w.g!==g?'':`<button type="button" class="card" data-i="${i}">${w.film?`<i class="shot">${svg(w)}</i>`:svg(w)}<span><small>${w.k}</small><b>${w.t}</b><em>${w.d}</em></span></button>`).join('')}</div>`).join('')};
 const filters=all('.filters button');
 const slug=b=>b.textContent.toLowerCase().replace(/ /g,'-');
 const pickGroup=b=>{filters.forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.textContent)};

@@ -7,7 +7,6 @@
 <meta name="description" content="Tell GAB Studios what you need and when, and book a photo, video or design session.">
 <!-- Remove this line when the site is ready for Google -->
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Outfit:wght@500;800&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='709 220 340 340'%3E%3Crect x='709' y='220' width='340' height='340' fill='%23FED020'/%3E%3Cpath fill='%231D1D1D' fill-rule='evenodd' d='M879 224.3C962 224.3 1017 290 1017 367C1017 421 990 468 946 500C905 532 860 549 806 556C843 541 868 524 876 504.5C800 504 741 443 741 365C741 287 802 224.3 879 224.3ZM881.34 277.78C833.06 277.78 791.70 317.62 791.70 367.61C791.70 416.20 831.01 457.78 882.46 457.78C930.77 457.78 971.85 416.58 971.85 367.15C971.85 358.02 970.99 345 960.21 345C953.25 345 945.87 349.83 938.49 349.83C915.49 349.83 899.59 331.54 899.59 308.74C899.59 300.78 904.67 296.90 904.67 289.10C904.67 284.22 900.69 279.77 895.02 278.77C890.75 278.02 886.69 277.78 881.34 277.78ZM959.1 304.7C959.1 315.53 950.33 324.30 939.5 324.30C928.67 324.30 919.90 315.53 919.90 304.7C919.90 293.87 928.67 285.10 939.5 285.10C950.33 285.10 959.1 293.87 959.1 304.7Z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -19,15 +18,16 @@
 <path id="com" d="M879 224.3C962 224.3 1017 290 1017 367C1017 421 990 468 946 500C905 532 860 549 806 556C843 541 868 524 876 504.5C800 504 741 443 741 365C741 287 802 224.3 879 224.3Z"/><path id="len" d="M881.34 277.78C833.06 277.78 791.70 317.62 791.70 367.61C791.70 416.20 831.01 457.78 882.46 457.78C930.77 457.78 971.85 416.58 971.85 367.15C971.85 358.02 970.99 345 960.21 345C953.25 345 945.87 349.83 938.49 349.83C915.49 349.83 899.59 331.54 899.59 308.74C899.59 300.78 904.67 296.90 904.67 289.10C904.67 284.22 900.69 279.77 895.02 278.77C890.75 278.02 886.69 277.78 881.34 277.78ZM959.1 304.7C959.1 315.53 950.33 324.30 939.5 324.30C928.67 324.30 919.90 315.53 919.90 304.7C919.90 293.87 928.67 285.10 939.5 285.10C950.33 285.10 959.1 293.87 959.1 304.7Z"/>
 <clipPath id="cc"><use href="#com"/></clipPath>
 </defs></svg>
-<div id="strip" class="k"><a href="book.html">Talk to GAB Studios. <b>Plan a shoot &rarr;</b></a><div><span>Photography</span><span>Video</span><span>Design</span></div></div>
+<a class="skip" href="#main">Skip to the main content</a>
+<aside id="strip" class="k" aria-label="Start a project"><a href="book.html">Talk to GAB Studios. <b>Plan a shoot &rarr;</b></a><div><span>Photography</span><span>Video</span><span>Design</span></div></aside>
 <header class="k">
   <a href="index.html" aria-label="GAB Studios, home"><svg aria-hidden="true"><use href="#word"/></svg></a>
   <nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
-  <a class="btn line" href="contact.html">Contact</a><a class="btn main" href="book.html" aria-current="page">Book a session</a>
+  <a class="btn main" href="book.html" aria-current="page">Book a session</a>
   <button type="button" class="btn line" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 
-<main>
+<main id="main" tabindex="-1" style="outline:0">
 <section class="band k book" id="book"><div class="in">
   <div><h1 id="b-head" class="two">Book a session. <span>Bring the idea.</span></h1><p class="soft" id="b-intro" style="margin-top:18px">Tell us what you need and when. Your request opens in WhatsApp as a message, ready for you to send.</p></div>
   <div>
@@ -41,7 +41,7 @@
       <fieldset class="full" id="kind-box"><legend>What kind?</legend><div class="chips" id="kinds"></div></fieldset>
       <div class="full"><label for="day" id="day-label">Preferred date</label><input type="date" id="day" name="day" required></div>
       <div><label for="who">Your name</label><input id="who" name="who" autocomplete="name" required></div>
-      <div><label for="reach">Phone number</label><input type="tel" id="reach" name="reach" autocomplete="tel" placeholder="054 123 4567" required></div>
+      <div><label for="reach">Phone number</label><input type="tel" id="reach" aria-describedby="reach-hint" name="reach" autocomplete="tel" placeholder="054 123 4567" required><p class="fine" id="reach-hint" style="margin-top:6px">Outside Ghana? Start with + and your country code.</p></div>
       <details class="full" id="more"><summary>Add more details (optional)</summary><div class="extra">
       <fieldset class="full" id="time-box"><legend>Time of day</legend><div class="chips">
         <label><input type="radio" name="time" id="t-am" value="Morning"><span>Morning</span></label>
@@ -55,12 +55,13 @@
       <div class="full"><label for="brief">About the project</label><textarea id="brief" name="brief"></textarea></div>
       </div></details>
       <p class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></p>
+      <p class="full fine">We use these details only to answer your request and plan the job, and not for adverts. We need your service, date, name and phone number to reply. The rest is optional. Your request is saved with Google, and only GAB Studios uses it. You can ask to see, correct or delete it. <a href="privacy.html">Read our privacy notice</a> and <a href="terms.html">terms</a>.</p>
       <div class="full row"><button class="btn main" id="go-book" value="book" hidden disabled>Book now</button><button class="btn main" id="go-wa" value="wa">Continue on WhatsApp</button><button class="btn line" id="go-mail" value="mail">Use email instead</button></div>
     </form>
     <div id="done" class="card" tabindex="-1" hidden><h3 id="done-head"></h3><p id="hint" class="soft" role="status"></p><pre id="msg"></pre>
       <div class="row"><a class="btn main" id="wa" target="_blank" rel="noopener" hidden>Open WhatsApp</a><a class="btn line" id="mail">Open email</a><button type="button" class="btn line" id="copy">Copy message</button><button type="button" class="btn line" id="again" hidden>Make another request</button></div></div>
   </div>
-  <div class="after"><h3>What happens next</h3><ol>
+  <div class="after"><h2>What happens next</h2><ol>
     <li><b>We reply</b><span>We check the date and answer your questions.</span></li>
     <li><b>We agree the plan and price</b><span>You know the cost before you pay anything.</span></li>
     <li><b>You pay the deposit</b><span>Your date is held once your deposit is made.</span></li></ol></div>
@@ -69,14 +70,13 @@
 
 <footer class="k"><div class="in">
   <div><a href="index.html" aria-label="GAB Studios, home"><svg aria-hidden="true"><use href="#logo"/></svg></a><p style="font:800 24px/1.1 var(--head)">Pictures that talk.</p></div>
-  <div><h3>Explore</h3><ul><li><a href="services.html">Services</a></li><li><a href="work.html">Work</a></li><li><a href="work.html#flyers">Flyers</a></li><li><a href="about.html">About</a></li></ul></div>
-  <div><h3>Start a project</h3><ul><li><a href="book.html">Book a session</a></li><li><a href="contact.html">Contact</a></li><li><a data-link="mail">Email us</a></li><li><a data-link="ig" target="_blank" rel="noopener">Instagram</a></li><li><a data-link="tt" target="_blank" rel="noopener">TikTok</a></li></ul></div>
-  </div><p class="note" style="max-width:1240px;margin:30px auto 0">&copy; <span id="yr"></span> GAB Studios</p></footer>
+  <div><h2>Explore</h2><ul><li><a href="services.html">Services</a></li><li><a href="work.html">Work</a></li><li><a href="work.html#flyers">Flyers</a></li><li><a href="about.html">About</a></li></ul></div>
+  <div><h2>Start a project</h2><ul><li><a href="book.html">Book a session</a></li><li><a href="contact.html">Contact</a></li><li><a data-link="mail">Email us</a></li><li><a data-link="ig" target="_blank" rel="noopener">Instagram</a></li><li><a data-link="tt" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+  </div><nav class="small" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms and refunds</a><a href="cookies.html">Cookies</a></nav><p class="note" style="max-width:1240px;margin:8px auto 0">&copy; <span id="yr"></span> GAB Studios</p></footer>
 
-<a class="btn k" id="help" data-link="wa" target="_blank" rel="noopener">Need help?</a>
+<aside aria-label="Help"><a class="btn k" id="help" data-link="wa" target="_blank" rel="noopener">Need help?</a></aside>
 <nav id="bar" class="k" aria-label="Quick actions"><a class="btn line" data-link="tel">Call</a><a class="btn line" data-link="wa">WhatsApp</a><a class="btn main" href="book.html">Book</a></nav>
 
 <script src="site.js"></script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

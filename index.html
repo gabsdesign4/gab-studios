@@ -10,7 +10,6 @@
 <meta name="description" content="GAB Studios: photography and cinematic video for people and companies.">
 <!-- Remove this line when the site is ready for Google -->
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Outfit:wght@500;800&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='709 220 340 340'%3E%3Crect x='709' y='220' width='340' height='340' fill='%23FED020'/%3E%3Cpath fill='%231D1D1D' fill-rule='evenodd' d='M879 224.3C962 224.3 1017 290 1017 367C1017 421 990 468 946 500C905 532 860 549 806 556C843 541 868 524 876 504.5C800 504 741 443 741 365C741 287 802 224.3 879 224.3ZM881.34 277.78C833.06 277.78 791.70 317.62 791.70 367.61C791.70 416.20 831.01 457.78 882.46 457.78C930.77 457.78 971.85 416.58 971.85 367.15C971.85 358.02 970.99 345 960.21 345C953.25 345 945.87 349.83 938.49 349.83C915.49 349.83 899.59 331.54 899.59 308.74C899.59 300.78 904.67 296.90 904.67 289.10C904.67 284.22 900.69 279.77 895.02 278.77C890.75 278.02 886.69 277.78 881.34 277.78ZM959.1 304.7C959.1 315.53 950.33 324.30 939.5 324.30C928.67 324.30 919.90 315.53 919.90 304.7C919.90 293.87 928.67 285.10 939.5 285.10C950.33 285.10 959.1 293.87 959.1 304.7Z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -22,15 +21,16 @@
 <path id="com" d="M879 224.3C962 224.3 1017 290 1017 367C1017 421 990 468 946 500C905 532 860 549 806 556C843 541 868 524 876 504.5C800 504 741 443 741 365C741 287 802 224.3 879 224.3Z"/><path id="len" d="M881.34 277.78C833.06 277.78 791.70 317.62 791.70 367.61C791.70 416.20 831.01 457.78 882.46 457.78C930.77 457.78 971.85 416.58 971.85 367.15C971.85 358.02 970.99 345 960.21 345C953.25 345 945.87 349.83 938.49 349.83C915.49 349.83 899.59 331.54 899.59 308.74C899.59 300.78 904.67 296.90 904.67 289.10C904.67 284.22 900.69 279.77 895.02 278.77C890.75 278.02 886.69 277.78 881.34 277.78ZM959.1 304.7C959.1 315.53 950.33 324.30 939.5 324.30C928.67 324.30 919.90 315.53 919.90 304.7C919.90 293.87 928.67 285.10 939.5 285.10C950.33 285.10 959.1 293.87 959.1 304.7Z"/>
 <clipPath id="cc"><use href="#com"/></clipPath>
 </defs></svg>
-<div id="strip" class="k"><a href="book.html">Talk to GAB Studios. <b>Plan a shoot &rarr;</b></a><div><span>Photography</span><span>Video</span><span>Design</span></div></div>
+<a class="skip" href="#main">Skip to the main content</a>
+<aside id="strip" class="k" aria-label="Start a project"><a href="book.html">Talk to GAB Studios. <b>Plan a shoot &rarr;</b></a><div><span>Photography</span><span>Video</span><span>Design</span></div></aside>
 <header class="k">
   <a href="index.html" aria-label="GAB Studios, home"><svg aria-hidden="true"><use href="#word"/></svg></a>
   <nav id="nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
-  <a class="btn line" href="contact.html">Contact</a><a class="btn main" href="book.html">Book a session</a>
+  <a class="btn main" href="book.html">Book a session</a>
   <button type="button" class="btn line" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 
-<main>
+<main id="main" tabindex="-1" style="outline:0">
 <section id="home" aria-label="What we do"><h1 class="sr">GAB Studios: photography and cinematic video</h1>
   <div id="slides" class="k">
     <div class="slide long on" id="sl0" role="tabpanel" aria-labelledby="tab0"><div class="art" id="f-art"><img src="assets/slide-film.jpg" width="1600" height="1066" alt="A camera operator watching a choir on a phone mounted on a tripod"></div><div class="copy"><p class="kind">Video</p><h2 class="two">Your story, shot and cut <span>to be watched.</span></h2><p>Promos, music videos and event coverage, from first idea to final cut.</p><div class="row"><a class="btn main" href="book.html#service=Video">Plan a video</a><a class="btn line" href="work.html">See the work</a></div></div></div>
@@ -43,7 +43,8 @@
 <form id="quick" class="k"><div class="in"><h2>Plan your session</h2>
   <div><label for="q-service">Service</label><select id="q-service"><option selected>Photography</option><option>Video</option><option>Design</option><option>A mix</option></select></div>
   <div><label for="q-day">Date</label><input type="date" id="q-day" required></div>
-  <button class="btn main">Continue</button></div></form>
+  <button class="btn main">Continue</button>
+  <p class="fine">Nothing is sent yet. You add your details on the next page.</p></div></form>
 
 <section class="band k"><div class="in">
   <div class="top"><h2>What do you need today?</h2><p>Pick one and we'll start your request with it filled in.</p></div>
@@ -88,17 +89,16 @@
 
 <footer class="k"><div class="in">
   <div><a href="index.html" aria-label="GAB Studios, home"><svg aria-hidden="true"><use href="#logo"/></svg></a><p style="font:800 24px/1.1 var(--head)">Pictures that talk.</p></div>
-  <div><h3>Explore</h3><ul><li><a href="services.html">Services</a></li><li><a href="work.html">Work</a></li><li><a href="work.html#flyers">Flyers</a></li><li><a href="about.html">About</a></li></ul></div>
-  <div><h3>Start a project</h3><ul><li><a href="book.html">Book a session</a></li><li><a href="contact.html">Contact</a></li><li><a data-link="mail">Email us</a></li><li><a data-link="ig" target="_blank" rel="noopener">Instagram</a></li><li><a data-link="tt" target="_blank" rel="noopener">TikTok</a></li></ul></div>
-  </div><p class="note" style="max-width:1240px;margin:30px auto 0">&copy; <span id="yr"></span> GAB Studios</p></footer>
+  <div><h2>Explore</h2><ul><li><a href="services.html">Services</a></li><li><a href="work.html">Work</a></li><li><a href="work.html#flyers">Flyers</a></li><li><a href="about.html">About</a></li></ul></div>
+  <div><h2>Start a project</h2><ul><li><a href="book.html">Book a session</a></li><li><a href="contact.html">Contact</a></li><li><a data-link="mail">Email us</a></li><li><a data-link="ig" target="_blank" rel="noopener">Instagram</a></li><li><a data-link="tt" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+  </div><nav class="small" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms and refunds</a><a href="cookies.html">Cookies</a></nav><p class="note" style="max-width:1240px;margin:8px auto 0">&copy; <span id="yr"></span> GAB Studios</p></footer>
 
-<a class="btn k" id="help" data-link="wa" target="_blank" rel="noopener">Need help?</a>
+<aside aria-label="Help"><a class="btn k" id="help" data-link="wa" target="_blank" rel="noopener">Need help?</a></aside>
 <nav id="bar" class="k" aria-label="Quick actions"><a class="btn line" data-link="tel">Call</a><a class="btn line" data-link="wa">WhatsApp</a><a class="btn main" href="book.html">Book</a></nav>
 
-<dialog id="view" class="k" aria-labelledby="v-title"><div id="v-art"></div><div class="txt"><h3 id="v-title"></h3><p class="soft" id="v-text"></p>
+<dialog id="view" class="k" aria-labelledby="v-title"><div id="v-art"></div><div class="txt"><h3 id="v-title" aria-live="polite"></h3><p class="soft" id="v-text"></p>
   <div class="row"><a class="btn main" id="watch" target="_blank" rel="noopener" hidden>Watch the video</a><button type="button" class="btn line" id="prev">Previous</button><button type="button" class="btn line" id="next">Next</button><button type="button" class="btn main" id="shut">Close</button></div></div></dialog>
 
 <script src="site.js"></script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

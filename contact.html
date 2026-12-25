@@ -7,7 +7,6 @@
 <meta name="description" content="WhatsApp, call or email GAB Studios, or follow the work on Instagram and TikTok.">
 <!-- Remove this line when the site is ready for Google -->
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Outfit:wght@500;800&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='709 220 340 340'%3E%3Crect x='709' y='220' width='340' height='340' fill='%23FED020'/%3E%3Cpath fill='%231D1D1D' fill-rule='evenodd' d='M879 224.3C962 224.3 1017 290 1017 367C1017 421 990 468 946 500C905 532 860 549 806 556C843 541 868 524 876 504.5C800 504 741 443 741 365C741 287 802 224.3 879 224.3ZM881.34 277.78C833.06 277.78 791.70 317.62 791.70 367.61C791.70 416.20 831.01 457.78 882.46 457.78C930.77 457.78 971.85 416.58 971.85 367.15C971.85 358.02 970.99 345 960.21 345C953.25 345 945.87 349.83 938.49 349.83C915.49 349.83 899.59 331.54 899.59 308.74C899.59 300.78 904.67 296.90 904.67 289.10C904.67 284.22 900.69 279.77 895.02 278.77C890.75 278.02 886.69 277.78 881.34 277.78ZM959.1 304.7C959.1 315.53 950.33 324.30 939.5 324.30C928.67 324.30 919.90 315.53 919.90 304.7C919.90 293.87 928.67 285.10 939.5 285.10C950.33 285.10 959.1 293.87 959.1 304.7Z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -19,15 +18,16 @@
 <path id="com" d="M879 224.3C962 224.3 1017 290 1017 367C1017 421 990 468 946 500C905 532 860 549 806 556C843 541 868 524 876 504.5C800 504 741 443 741 365C741 287 802 224.3 879 224.3Z"/><path id="len" d="M881.34 277.78C833.06 277.78 791.70 317.62 791.70 367.61C791.70 416.20 831.01 457.78 882.46 457.78C930.77 457.78 971.85 416.58 971.85 367.15C971.85 358.02 970.99 345 960.21 345C953.25 345 945.87 349.83 938.49 349.83C915.49 349.83 899.59 331.54 899.59 308.74C899.59 300.78 904.67 296.90 904.67 289.10C904.67 284.22 900.69 279.77 895.02 278.77C890.75 278.02 886.69 277.78 881.34 277.78ZM959.1 304.7C959.1 315.53 950.33 324.30 939.5 324.30C928.67 324.30 919.90 315.53 919.90 304.7C919.90 293.87 928.67 285.10 939.5 285.10C950.33 285.10 959.1 293.87 959.1 304.7Z"/>
 <clipPath id="cc"><use href="#com"/></clipPath>
 </defs></svg>
-<div id="strip" class="k"><a href="book.html">Talk to GAB Studios. <b>Plan a shoot &rarr;</b></a><div><span>Photography</span><span>Video</span><span>Design</span></div></div>
+<a class="skip" href="#main">Skip to the main content</a>
+<aside id="strip" class="k" aria-label="Start a project"><a href="book.html">Talk to GAB Studios. <b>Plan a shoot &rarr;</b></a><div><span>Photography</span><span>Video</span><span>Design</span></div></aside>
 <header class="k">
   <a href="index.html" aria-label="GAB Studios, home"><svg aria-hidden="true"><use href="#word"/></svg></a>
   <nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a></nav>
-  <a class="btn line" href="contact.html">Contact</a><a class="btn main" href="book.html">Book a session</a>
+  <a class="btn main" href="book.html">Book a session</a>
   <button type="button" class="btn line" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 
-<main>
+<main id="main" tabindex="-1" style="outline:0">
 <section class="band y contact"><div class="in">
   <div><h1>What would you like to say?</h1><div class="row"><a class="btn main" data-link="wa">WhatsApp us</a><a class="btn main" data-link="tel">Call us</a></div></div>
   <div><dl>
@@ -44,6 +44,7 @@
     <details open><summary>How do I book?</summary><p>Fill in the <a href="book.html">booking form</a> and tap Book now, or send us a message on WhatsApp. We reply to confirm your date.</p></details>
     <details><summary>When is my date held?</summary><p>Once your deposit is made. We agree the plan and price with you first.</p></details>
     <details><summary>Do I pay everything at the start?</summary><p>No. You pay a deposit, then the balance after you've reviewed the work.</p></details>
+    <details><summary>What if I need to cancel?</summary><p>Tell us as early as you can. If you cancel before the date written in your quote, we refund your deposit. The full rules are in our <a href="terms.html#cancel">terms</a>.</p></details>
     <details><summary>Can you come to us?</summary><p>Yes. We work in the studio or on location. Tell us the area or venue when you book.</p></details>
     <details><summary>What if I need more than one service?</summary><p>Choose <a href="book.html#service=A%20mix">A mix</a> on the booking form and tell us what it's for.</p></details>
     <details><summary>I've never hired a photographer. Is that a problem?</summary><p>Not at all. We'll explain how it works.</p></details>
@@ -53,11 +54,11 @@
 
 <footer class="k"><div class="in">
   <div><a href="index.html" aria-label="GAB Studios, home"><svg aria-hidden="true"><use href="#logo"/></svg></a><p style="font:800 24px/1.1 var(--head)">Pictures that talk.</p></div>
-  <div><h3>Explore</h3><ul><li><a href="services.html">Services</a></li><li><a href="work.html">Work</a></li><li><a href="work.html#flyers">Flyers</a></li><li><a href="about.html">About</a></li></ul></div>
-  <div><h3>Start a project</h3><ul><li><a href="book.html">Book a session</a></li><li><a href="contact.html">Contact</a></li><li><a data-link="mail">Email us</a></li><li><a data-link="ig" target="_blank" rel="noopener">Instagram</a></li><li><a data-link="tt" target="_blank" rel="noopener">TikTok</a></li></ul></div>
-  </div><p class="note" style="max-width:1240px;margin:30px auto 0">&copy; <span id="yr"></span> GAB Studios</p></footer>
+  <div><h2>Explore</h2><ul><li><a href="services.html">Services</a></li><li><a href="work.html">Work</a></li><li><a href="work.html#flyers">Flyers</a></li><li><a href="about.html">About</a></li></ul></div>
+  <div><h2>Start a project</h2><ul><li><a href="book.html">Book a session</a></li><li><a href="contact.html">Contact</a></li><li><a data-link="mail">Email us</a></li><li><a data-link="ig" target="_blank" rel="noopener">Instagram</a></li><li><a data-link="tt" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+  </div><nav class="small" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms and refunds</a><a href="cookies.html">Cookies</a></nav><p class="note" style="max-width:1240px;margin:8px auto 0">&copy; <span id="yr"></span> GAB Studios</p></footer>
 
-<a class="btn k" id="help" data-link="wa" target="_blank" rel="noopener">Need help?</a>
+<aside aria-label="Help"><a class="btn k" id="help" data-link="wa" target="_blank" rel="noopener">Need help?</a></aside>
 <nav id="bar" class="k" aria-label="Quick actions"><a class="btn line" data-link="tel">Call</a><a class="btn line" data-link="wa">WhatsApp</a><a class="btn main" href="book.html">Book</a></nav>
 
 <script src="site.js"></script>
