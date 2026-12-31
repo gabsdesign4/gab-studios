@@ -316,3 +316,13 @@ dialog .row{margin-top:20px}
   #tabs [role=tab]{font-size:16px;min-height:58px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* a special event on the booking page: its packages sit beside the flyer, or under it on a phone */
+.event-offer{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 24px;margin-top:14px}
+.event-offer:not(:has(>:not([hidden]))){display:none}
+.event-offer fieldset{flex:1 1 240px;min-width:0}
+.event-offer .chips label{width:100%}
+.event-flyer{display:block;width:240px;max-width:100%}
+.event-flyer[hidden]{display:none}
+.event-flyer img{display:block;width:100%;height:auto;border-radius:10px}
+.event-flyer span{display:block;padding:10px 0}

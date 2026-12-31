@@ -115,13 +115,20 @@ $('day').min=today;
 /* booking form: the kinds match the services list; questions change with the job */
 const kinds={Photography:["Portraits and headshots","Weddings and events","Products and campaigns"],Video:["Company and promo videos","Music videos","Editing and colour"],Design:["Flyers and posters","Logos and brand identity","Social and web graphics"]};
 const on=n=>(document.querySelector(`[name=${n}]:checked`)||{}).value||"";
-let drawn="",events=[];
+let drawn="",events=[],priced="[]";
+/* one tappable choice; the text comes from the sheet, so it is only ever added as text */
+const chip=(box,name,id,value,text,more)=>{const label=document.createElement('label'),input=Object.assign(document.createElement('input'),{type:'radio',name,id,value,...more}),span=document.createElement('span');span.textContent=text;label.append(input,span);box.append(label)};
 const event=()=>events[on("event")];
 /* 14 January 2027, 14 to 16 January 2027 or 30 January to 2 February 2027 */
 const days=({from,to})=>{const [a,b]=[from,to].map(x=>new Date(x+'T12:00:00')),say=(d,o)=>d.toLocaleDateString('en-GB',o),full={day:'numeric',month:'long',year:'numeric'};
   if(from===to)return say(b,full);
   return say(a,from.slice(0,7)===to.slice(0,7)?{day:'numeric'}:from.slice(0,4)===to.slice(0,4)?{day:'numeric',month:'long'}:full)+' to '+say(b,full)};
 const use=(box,yes)=>{box.hidden=!yes;box.disabled=!yes};
+/* a flyer added from the sheet comes from Google when its event is first picked */
+const loadFlyer=async ev=>{if(ev.loading)return;ev.loading=true;
+  try{const r=await(await fetch(studio.bookings+'?flyer='+ev.flyer,{credentials:'omit',signal:AbortSignal.timeout(20000)})).json();
+    ev.flyer=URL.createObjectURL(new Blob([Uint8Array.from(atob(r.image.split(',')[1]),c=>c.charCodeAt(0))],{type:'image/jpeg'}))}catch{ev.flyer=''}
+  shape()};
 const shape=()=>{const s=on("service"),ev=event();
   if(s!==drawn){drawn=s;$("kinds").innerHTML=(kinds[s]?[...kinds[s],"Something else"]:[]).map((k,i)=>`<label><input type="radio" name="kind" id="k-${i}" value="${k}" required><span>${k}</span></label>`).join("")}
   use($("kind-box"),!!kinds[s]&&!ev);
@@ -131,6 +138,11 @@ const shape=()=>{const s=on("service"),ev=event();
   const day=$("day"),first=ev&&shoot&&ev.from>today?ev.from:today;day.min=first;day.max=ev&&shoot?ev.to:"";
   if(ev&&shoot&&(day.value<first||day.value>ev.to))day.value=first===ev.to?first:"";
   $("event-note").hidden=!ev;$("event-note").textContent=ev?[days(ev)+(ev.place?", "+ev.place:""),ev.note].filter(Boolean).map(x=>/[.!?]$/.test(x)?x:x+".").join(" "):"";
+  const flyer=ev&&ev.flyer,link=$("event-flyer"),pic=link.firstChild;stored=/^flyer-/.test(flyer);link.hidden=!flyer||stored;
+  if(stored)loadFlyer(ev);else if(flyer&&link.getAttribute("href")!==flyer){link.href=flyer;pic.alt=`Flyer for ${ev.name}`;pic.onerror=()=>{link.hidden=true;ev.flyer=""};pic.src=flyer}
+  const packs=ev&&shoot?ev.prices:[],key=JSON.stringify([ev&&ev.name,packs]);
+  if(key!==priced){priced=key;$("prices").textContent="";packs.forEach((p,i)=>chip($("prices"),"price","p-"+i,p,p,{required:true}));chip($("prices"),"price","p-unsure","package not decided","Not sure yet",{required:true})}
+  use($("price-box"),packs.length>0);
   const loc=shoot&&!ev&&$("w-loc").checked;$("area-box").hidden=!loc;$("area").disabled=!loc;
   $("day-label").textContent=shoot?"Preferred date":"When do you need it?"};
 $("form").addEventListener("change",shape);shape();
@@ -155,12 +167,12 @@ $('form').onsubmit=async e=>{e.preventDefault();
   const by=e.submitter?e.submitter.value:oneTap?'book':'wa';
   const f=Object.fromEntries(new FormData(e.target)),[y,m,d]=f.day.split('-').map(Number);
   const date=new Date(y,m-1,d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const ev=event(),kind=ev?ev.name:f.kind&&f.kind!=='Something else'?f.kind:'',shoot=!$('time-box').hidden,name=f.who.trim(),reach=f.reach.trim();
+  const ev=event(),kind=ev?ev.name+(f.price?', '+f.price:''):f.kind&&f.kind!=='Something else'?f.kind:'',shoot=!$('time-box').hidden,name=f.who.trim(),reach=f.reach.trim();
   const where=ev?ev.place:f.where?f.where+(f.area&&f.area.trim()?', '+f.area.trim():''):'';
   const text=['Hi GAB Studios,','',
-    `I need: ${f.service}${ev?' for '+kind:kind?', '+kind.toLowerCase():f.kind?', something else':''}`,
+    `I need: ${f.service}${ev?' for '+ev.name:kind?', '+kind.toLowerCase():f.kind?', something else':''}`,
     `${shoot?'Preferred date':'Needed by'}: ${date}${f.time?', '+f.time.toLowerCase():''}`,
-    ...(where?[`Where: ${where}`]:[]),`Name: ${name}`,`Contact: ${reach}`,
+    ...(f.price?[`Package: ${f.price}`]:[]),...(where?[`Where: ${where}`]:[]),`Name: ${name}`,`Contact: ${reach}`,
     ...(f.brief.trim()?['',f.brief.trim()]:[])].join('\n');
   $('msg').textContent=text;
   $('mail').href=`mailto:${studio.email}?subject=${encodeURIComponent('Booking request: '+(kind||f.service))}&body=${encodeURIComponent(text)}`;
@@ -202,13 +214,13 @@ const openEvent=()=>{const name=new URLSearchParams(location.hash.slice(1)).get(
   $('ev-'+i).checked=true;shape();check();
   $('picked').textContent=`Your request: ${events[i].name}. Now fill in the rest.`};
 const drawEvents=()=>{if(!events.length)return;
-  ['Regular booking',...events.map(e=>`${e.name}, ${days(e)}`)].forEach((text,n)=>{const i=n-1;const label=document.createElement('label'),input=document.createElement('input'),span=document.createElement('span'),none=i<0;
-    input.type='radio';input.name='event';input.id=none?'ev-none':'ev-'+i;input.value=none?'':i;input.defaultChecked=none;span.textContent=text;label.append(input,span);$('events').append(label)});
+  chip($('events'),'event','ev-none','','Regular booking',{defaultChecked:true});
+  events.forEach((e,i)=>chip($('events'),'event','ev-'+i,i,`${e.name}, ${days(e)}`));
   use($('event-box'),true)};
 addEventListener('hashchange',openEvent);openEvent();
 if(studio.bookings)(async()=>{
   try{const r=await(await fetch(studio.bookings,{credentials:'omit',signal:AbortSignal.timeout(15000)})).json();
-    events=(Array.isArray(r.events)?r.events:[]).filter(e=>e&&e.name&&/^\d{4}-\d\d-\d\d$/.test(e.from)&&/^\d{4}-\d\d-\d\d$/.test(e.to)&&e.to>=today)}catch{}
+    events=(Array.isArray(r.events)?r.events:[]).filter(e=>e&&e.name&&/^\d{4}-\d\d-\d\d$/.test(e.from)&&/^\d{4}-\d\d-\d\d$/.test(e.to)&&e.to>=today).map(e=>({...e,prices:(Array.isArray(e.prices)?e.prices:[]).map(String),flyer:/^[\w-]+\.(jpe?g|png|webp)$/i.test(e.flyer)?'assets/'+e.flyer:/^flyer-[0-9a-f]{8}$/.test(e.flyer)?e.flyer:''}))}catch{}
   ready=true;drawEvents();openEvent()})();
 }
 }
