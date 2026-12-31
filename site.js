@@ -115,13 +115,23 @@ $('day').min=today;
 /* booking form: the kinds match the services list; questions change with the job */
 const kinds={Photography:["Portraits and headshots","Weddings and events","Products and campaigns"],Video:["Company and promo videos","Music videos","Editing and colour"],Design:["Flyers and posters","Logos and brand identity","Social and web graphics"]};
 const on=n=>(document.querySelector(`[name=${n}]:checked`)||{}).value||"";
-let drawn="";
+let drawn="",events=[];
+const event=()=>events[on("event")];
+/* 14 January 2027, 14 to 16 January 2027 or 30 January to 2 February 2027 */
+const days=({from,to})=>{const [a,b]=[from,to].map(x=>new Date(x+'T12:00:00')),say=(d,o)=>d.toLocaleDateString('en-GB',o),full={day:'numeric',month:'long',year:'numeric'};
+  if(from===to)return say(b,full);
+  return say(a,from.slice(0,7)===to.slice(0,7)?{day:'numeric'}:from.slice(0,4)===to.slice(0,4)?{day:'numeric',month:'long'}:full)+' to '+say(b,full)};
 const use=(box,yes)=>{box.hidden=!yes;box.disabled=!yes};
-const shape=()=>{const s=on("service");
-  if(s!==drawn){drawn=s;$("kinds").innerHTML=(kinds[s]?[...kinds[s],"Something else"]:[]).map((k,i)=>`<label><input type="radio" name="kind" id="k-${i}" value="${k}" required><span>${k}</span></label>`).join("");use($("kind-box"),!!kinds[s])}
-  const shoot=s!=="Design"&&on("kind")!=="Editing and colour";
-  use($("time-box"),shoot);use($("where-box"),shoot);
-  const loc=shoot&&$("w-loc").checked;$("area-box").hidden=!loc;$("area").disabled=!loc;
+const shape=()=>{const s=on("service"),ev=event();
+  if(s!==drawn){drawn=s;$("kinds").innerHTML=(kinds[s]?[...kinds[s],"Something else"]:[]).map((k,i)=>`<label><input type="radio" name="kind" id="k-${i}" value="${k}" required><span>${k}</span></label>`).join("")}
+  use($("kind-box"),!!kinds[s]&&!ev);
+  const shoot=s!=="Design"&&(!!ev||on("kind")!=="Editing and colour");
+  use($("time-box"),shoot);use($("where-box"),shoot&&!ev);
+  /* a shoot at an event has to fall on the event's days; a flyer for it can be needed sooner */
+  const day=$("day"),first=ev&&shoot&&ev.from>today?ev.from:today;day.min=first;day.max=ev&&shoot?ev.to:"";
+  if(ev&&shoot&&(day.value<first||day.value>ev.to))day.value=first===ev.to?first:"";
+  $("event-note").hidden=!ev;$("event-note").textContent=ev?[days(ev)+(ev.place?", "+ev.place:""),ev.note].filter(Boolean).map(x=>/[.!?]$/.test(x)?x:x+".").join(" "):"";
+  const loc=shoot&&!ev&&$("w-loc").checked;$("area-box").hidden=!loc;$("area").disabled=!loc;
   $("day-label").textContent=shoot?"Preferred date":"When do you need it?"};
 $("form").addEventListener("change",shape);shape();
 /* Ghana numbers: 10 digits starting 02, 03 or 05, or the same with 233 in front. Other countries: + or 00, then 8 to 15 digits */
@@ -145,10 +155,10 @@ $('form').onsubmit=async e=>{e.preventDefault();
   const by=e.submitter?e.submitter.value:oneTap?'book':'wa';
   const f=Object.fromEntries(new FormData(e.target)),[y,m,d]=f.day.split('-').map(Number);
   const date=new Date(y,m-1,d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const kind=f.kind&&f.kind!=='Something else'?f.kind:'',shoot=!$('time-box').hidden,name=f.who.trim(),reach=f.reach.trim();
-  const where=f.where?f.where+(f.area&&f.area.trim()?', '+f.area.trim():''):'';
+  const ev=event(),kind=ev?ev.name:f.kind&&f.kind!=='Something else'?f.kind:'',shoot=!$('time-box').hidden,name=f.who.trim(),reach=f.reach.trim();
+  const where=ev?ev.place:f.where?f.where+(f.area&&f.area.trim()?', '+f.area.trim():''):'';
   const text=['Hi GAB Studios,','',
-    `I need: ${f.service}${kind?', '+kind.toLowerCase():f.kind?', something else':''}`,
+    `I need: ${f.service}${ev?' for '+kind:kind?', '+kind.toLowerCase():f.kind?', something else':''}`,
     `${shoot?'Preferred date':'Needed by'}: ${date}${f.time?', '+f.time.toLowerCase():''}`,
     ...(where?[`Where: ${where}`]:[]),`Name: ${name}`,`Contact: ${reach}`,
     ...(f.brief.trim()?['',f.brief.trim()]:[])].join('\n');
@@ -160,7 +170,7 @@ $('form').onsubmit=async e=>{e.preventDefault();
     /* the same request keeps its ticket, so trying again cannot save it twice */
     if(text!==sent){sent=text;ticket=Date.now().toString(36)+Math.random().toString(36).slice(2)}
     let ok=false;
-    try{const r=await fetch(studio.bookings,{method:'POST',body:JSON.stringify({id:ticket,service:f.service,kind:f.kind||'',date:f.day,time:f.time||'',where,name,contact:reach,details:f.brief.trim(),website:f.website}),signal:AbortSignal.timeout(25000)});ok=(await r.json()).ok===true}catch{}
+    try{const r=await fetch(studio.bookings,{method:'POST',body:JSON.stringify({id:ticket,service:f.service,kind:ev?kind:f.kind||'',date:f.day,time:f.time||'',where,name,contact:reach,details:f.brief.trim(),website:f.website}),signal:AbortSignal.timeout(25000)});ok=(await r.json()).ok===true}catch{}
     go.disabled=false;go.textContent='Book now';
     if(ok){$('form').reset();auto='';history.replaceState(null,'',location.pathname+location.search);drawn='';sent='';shape();check();$('more').open=false;$('picked').hidden=true;$('form').hidden=true;
       say('Request received',`Thank you, ${name}. We'll reply on ${reach} to confirm your date. If that isn't right, please make another request.`,false)}
@@ -182,5 +192,23 @@ const fill=()=>{const q=new URLSearchParams(location.hash.slice(1)),service=all(
   if(!br.value.trim()||br.value===auto){br.value=auto=name&&!pick?`I need: ${name}.`:'';if(auto)$('more').open=true}
   $('picked').textContent=`Your request: ${name||(pick?kind:service.value)}. Now fill in the rest.`;$('picked').hidden=false;check()};
 addEventListener('hashchange',fill);fill();
+
+/* events come from the Events tab of the bookings sheet; book.html#event=Name opens the form on one of them */
+let ready=!studio.bookings;
+const openEvent=()=>{const name=new URLSearchParams(location.hash.slice(1)).get('event');if(!name)return;
+  const i=events.findIndex(e=>e.name.toLowerCase()===name.trim().toLowerCase());
+  fresh();$('picked').hidden=false;
+  if(i<0){$('picked').textContent=ready?"We couldn't find that event. You can still book a session below.":'Finding your event...';return}
+  $('ev-'+i).checked=true;shape();check();
+  $('picked').textContent=`Your request: ${events[i].name}. Now fill in the rest.`};
+const drawEvents=()=>{if(!events.length)return;
+  ['Regular booking',...events.map(e=>`${e.name}, ${days(e)}`)].forEach((text,n)=>{const i=n-1;const label=document.createElement('label'),input=document.createElement('input'),span=document.createElement('span'),none=i<0;
+    input.type='radio';input.name='event';input.id=none?'ev-none':'ev-'+i;input.value=none?'':i;input.defaultChecked=none;span.textContent=text;label.append(input,span);$('events').append(label)});
+  use($('event-box'),true)};
+addEventListener('hashchange',openEvent);openEvent();
+if(studio.bookings)(async()=>{
+  try{const r=await(await fetch(studio.bookings,{credentials:'omit',signal:AbortSignal.timeout(15000)})).json();
+    events=(Array.isArray(r.events)?r.events:[]).filter(e=>e&&e.name&&/^\d{4}-\d\d-\d\d$/.test(e.from)&&/^\d{4}-\d\d-\d\d$/.test(e.to)&&e.to>=today)}catch{}
+  ready=true;drawEvents();openEvent()})();
 }
 }
